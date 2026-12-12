@@ -14,6 +14,7 @@ import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
 import { TimelineMinimap } from './TimelineMinimap';
+import { useDropdownDismiss } from './useDropdownDismiss';
 import { historyGroups, selectHistory } from './history';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
 import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
@@ -61,7 +62,6 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const [initialPlotHref] = useState(() => route.view === 'library' ? DEFAULT_TREE_HREF : window.location.hash || DEFAULT_TREE_HREF);
   const [plotReset, setPlotReset] = useState(0);
   const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
@@ -94,7 +94,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     return relationshipDisplayKinds.filter(kind => available.has(kind));
   }, [view.edges]);
   const filtersHidden = relationshipKinds.filter(kind => hiddenLinks.includes(kind)).length + hiddenEvidence.length;
-  const relationshipMenu = useRef<HTMLDetailsElement>(null);
+  const { dismiss: dismissRelationshipMenu, ...relationshipMenu } = useDropdownDismiss();
   const workspace = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
@@ -117,11 +117,20 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const work = useMemo(() => indexWork(archive.work ?? []), [archive.work]);
   const localities = useMemo(() => localityIndex(archive.localities ?? [], localityMode), [archive.localities, localityMode]);
   const localityPlace = localities.places.some(([id]) => id === route.localityPlace) ? route.localityPlace ?? '' : '';
-  const history = useMemo(() => selectHistory(archive.history, index.people, query, branch).filter(event => {
-    const category = timelineCategory(event.id, event.record.event);
-    return !isTimeline || ((!route.hiddenTimelineCategories?.includes(category))
-      && (!localityPlace || (category === localityMode && matchesLocalityEvent(event, localities.byPerson.get(event.person_id) ?? [], localityPlace))));
-  }), [archive.history, index, query, branch, isTimeline, route.hiddenTimelineCategories, localities, localityMode, localityPlace]);
+  const timelineCandidates = useMemo(() => isTimeline ? selectHistory(archive.history, index.people, query, '') : [],
+    [archive.history, index, isTimeline, query]);
+  const localityCandidates = useMemo(() => timelineCandidates.filter(event => !localityPlace
+    || (timelineCategory(event.id, event.record.event) === localityMode
+      && matchesLocalityEvent(event, localities.byPerson.get(event.person_id) ?? [], localityPlace))),
+  [timelineCandidates, localities, localityMode, localityPlace]);
+  const branchAvailability = new Set(localityCandidates
+    .filter(event => !route.hiddenTimelineCategories?.includes(timelineCategory(event.id, event.record.event)))
+    .map(event => index.people.get(event.person_id)?.person.branch));
+  const branchCandidates = useMemo(() => localityCandidates.filter(event =>
+    !branch || index.people.get(event.person_id)?.person.branch === branch), [localityCandidates, index, branch]);
+  const availableTimelineCategories = new Set(branchCandidates.map(event => timelineCategory(event.id, event.record.event)));
+  const history = useMemo(() => branchCandidates.filter(event => !route.hiddenTimelineCategories
+    ?.includes(timelineCategory(event.id, event.record.event))), [branchCandidates, route.hiddenTimelineCategories]);
   const groups = useMemo(() => historyGroups(history), [history]);
   const timelineSelection = route.event ? history.find(event => event.id === route.event
     || event.references?.some(reference => reference.id === route.event)) : undefined;
@@ -184,15 +193,6 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); window.removeEventListener('resize', updateViewport); };
   }, [defaultDetails, openDirectory]);
 
-  useEffect(() => {
-    const closeMenu = (event: PointerEvent) => {
-      const menu = relationshipMenu.current;
-      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-    };
-    document.addEventListener('pointerdown', closeMenu);
-    return () => document.removeEventListener('pointerdown', closeMenu);
-  }, []);
-
   const selectPerson = useCallback((id: string) => {
     navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: isWideTree(scope) });
     if (compact) setDirectoryVisible(false);
@@ -202,20 +202,23 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     setFocus(0);
     navigate({ ...(isWideTree(scope) ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
   }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
-  const resetPlot = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (isLibrary || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const initial = readRoute(initialPlotHref, defaultDetails);
-    if (window.location.hash !== initialPlotHref) window.location.hash = initialPlotHref;
-    setRoute(initial);
+    if (window.location.hash !== DEFAULT_TREE_HREF) window.location.hash = DEFAULT_TREE_HREF;
+    setRoute(readRoute(DEFAULT_TREE_HREF, defaultDetails));
     setFocus(0);
     setCopied(false);
     setDirectoryVisible(!compact);
     setTimelineDetailsOpen(window.innerWidth > 1000);
     setTrayWidths({ left: 260, right: compact ? 270 : 320 });
-    setFiltersExpanded(Boolean(initial.lifeFilter || initial.cousins || initial.reported));
-    if (relationshipMenu.current) relationshipMenu.current.open = false;
+    setFiltersExpanded(false);
+    dismissRelationshipMenu();
     setPlotReset(value => value + 1);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      workspace.current?.querySelectorAll('aside').forEach(tray => tray.scrollTo(0, 0));
+    });
   };
   const downloadPng = async () => {
     if (!workspace.current || exporting) return;
@@ -242,7 +245,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
     <header className="app-header"><div className="app-header__inner">
-      <a className="brand" href={isLibrary ? DEFAULT_TREE_HREF : initialPlotHref} onClick={resetPlot} aria-label={isLibrary ? "Kinship home" : "Reset Kinship view"}><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
+      <a className="brand" href={DEFAULT_TREE_HREF} onClick={goHome} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} aria-hidden="true" /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
@@ -303,11 +306,20 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             onClick={() => void share()}>{copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}</button>}
           <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
-          : isTimeline ? <><div className="map-toolbar" role="group" aria-label="Timeline locality filters">
-            <LocalityControls timeline mode={localityMode} place={localityPlace} places={localities.places}
-              onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace, year: '', event: '' })} />
-            {localityPlace && <span className="quiet-note">Only dated, cited observations in this location.</span>}
-          </div><Timeline key={plotReset} archive={archive} index={index} groups={groups} route={route} /></> : <>
+          : isTimeline ? <Timeline key={plotReset} archive={archive} index={index} groups={groups} route={route}
+            availableCategories={availableTimelineCategories} filters={<>
+              <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
+                <select aria-label="Timeline family branch" value={branch}
+                  disabled={!branch && branchAvailability.size === 0}
+                  onChange={event => navigate({ branch: event.target.value, event: '', year: '' })}>
+                  <option value="">All branches</option>
+                  {branches.map(id => <option key={id} value={id} disabled={!branchAvailability.has(id)}>{branchNames[id] ?? id}</option>)}
+                </select><ChevronDown size={14} aria-hidden="true" />
+              </label>
+              <LocalityControls timeline mode={localityMode} place={localityPlace} places={localities.places}
+                onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace, year: '', event: '' })} />
+              {localityPlace && <span className="quiet-note">Only dated, cited observations in this location.</span>}
+            </>} /> : <>
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree'], ['extended', 'Extended tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
@@ -330,17 +342,11 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
             <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
-            <label><input type="checkbox" checked={route.workLayer ?? false}
+            <label className="branch-select map-names"><input type="checkbox" checked={route.workLayer ?? false}
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />
-            {relationshipKinds.length > 0 && <details ref={relationshipMenu} className="relationship-display"
-              onKeyDown={event => {
-                if (event.key !== 'Escape' || !event.currentTarget.open) return;
-                event.stopPropagation();
-                event.currentTarget.open = false;
-                event.currentTarget.querySelector('summary')?.focus();
-              }}>
+            {relationshipKinds.length > 0 && <details {...relationshipMenu} className="relationship-display">
               <summary className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
                 Relationship filters{filtersHidden ? ` (${filtersHidden} hidden)` : ''}<ChevronDown size={14} aria-hidden="true" />
               </summary>
@@ -384,7 +390,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               Couldn’t prepare the PNG. Try again.
             </span>}
           </div>
-          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and ancestry with nearby family' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
+          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and direct ancestors' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
           <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
@@ -397,7 +403,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
           {route.workLayer && <div className="map-legend" role="group" aria-label="Life's work outline colors">
             <strong>Life's work (node outlines)</strong>
             {Object.entries(workColors).map(([label, color]) => <span key={label}>
-              <i aria-hidden="true" style={{ background: 'transparent', border: `2px solid ${color}` }} />{label}</span>)}
+              <i aria-hidden="true" style={{ background: 'transparent', border: `4px solid ${color}` }} />{label}</span>)}
             <span>No colored outline: no public documented work shown</span>
           </div>}
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
@@ -409,13 +415,8 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
       {isTimeline && <aside id="timeline-details-tray" className="timeline-details" hidden={!timelineDetailsOpen}
         aria-label="Timeline details" onKeyDown={event => { if (event.key === 'Escape') closeRight(); }}>
         <div className="timeline-details-content">
-          <span className="eyebrow">TIMELINE VIEW</span><h2>Details & filters</h2>
-          <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Timeline family branch" value={branch}
-            onChange={event => navigate({ branch: event.target.value, event: '', year: '' })}><option value="">All branches</option>
-            {branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
-          {timelineSelection ? <p><strong>{index.people.get(timelineSelection.person_id)?.person.name}</strong><br />{timelineSelection.record.date}</p>
-            : timelineYear ? <p><strong>{timelineYear.key === 'undated' ? 'Undated records' : timelineYear.key}</strong><br />{timelineYear.events.length} observations</p>
-              : <p>{history.length} {history.length === 1 ? 'observation' : 'observations'} across {groups.length} date {groups.length === 1 ? 'group' : 'groups'}. Choose a date or observation to follow its sources.</p>}
+          {timelineSelection ? <p className="timeline-selection-detail"><strong>{index.people.get(timelineSelection.person_id)?.person.name}</strong><br />{timelineSelection.record.date}</p>
+            : timelineYear ? <p className="timeline-selection-detail"><strong>{timelineYear.key === 'undated' ? 'Undated records' : timelineYear.key}</strong><br />{timelineYear.events.length} observations</p> : null}
           <TimelineMinimap workspace={workspace} />
         </div>
       </aside>}

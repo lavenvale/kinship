@@ -13,13 +13,13 @@ type Geometry = { contentHeight: number; contentWidth: number; visibleHeight: nu
 const initial: Geometry = { contentHeight: 0, contentWidth: 0, visibleHeight: 0,
   trackHeight: 0, trackWidth: 0, background: '', bands: [] };
 const clamp = (value: number, high: number) => Math.max(0, Math.min(value, high));
-const yearBadgeHeight = 14;
+const yearBadgeHeight = 19;
 
 function MinimapYear({ title, x, y, width }: { title: string; x: number; y: number; width: number }) {
   return <g className="timeline-minimap-year-label">
     <rect x={x - width / 2} y={y} width={width} height={yearBadgeHeight}
       rx="3" className="timeline-minimap-year" />
-    <text x={x} y={y + 10} textAnchor="middle">{title}</text>
+    <text x={x} y={y + 14} textAnchor="middle">{title}</text>
   </g>;
 }
 
@@ -119,7 +119,10 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
   const maxScroll = Math.max(0, contentHeight - visibleHeight);
   // On long timelines, preview a moving slice so cards don't collapse into hairlines.
   // The viewport still travels the full rail and represents the visible reader exactly.
-  const thumbHeight = Math.min(trackHeight, Math.max(trackHeight * .32, trackHeight * visibleHeight / Math.max(contentHeight, 1)));
+  // Keep some surrounding records on the map even when the controls leave
+  // only a short reader viewport. Scale the thumb with the same geometry.
+  const previewHeight = Math.max(visibleHeight / .32, 640);
+  const thumbHeight = trackHeight * visibleHeight / Math.max(visibleHeight, Math.min(contentHeight, previewHeight), 1);
   const travel = Math.max(0, trackHeight - thumbHeight);
   const thumbTop = maxScroll > 0 ? travel * clamp(scrollTop, maxScroll) / maxScroll : 0;
   const scaleY = thumbHeight / Math.max(1, visibleHeight);
@@ -132,7 +135,7 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
   const percentage = maxScroll > 0 ? Math.round(100 * clamp(scrollTop, maxScroll) / maxScroll) : 0;
   const activeBand = bands.find(band => band.top + band.height > scrollTop);
   const nearby = activeBand?.key;
-  const badgeWidth = (title: string) => Math.min(trackWidth - 4, Math.max(36, title.length * 6 + 10));
+  const badgeWidth = (title: string) => Math.min(trackWidth - 4, Math.max(46, title.length * 8 + 12));
   const visibleLabels: { band: Band; left: number; top: number; width: number }[] = [];
   let nextLabelTop = yearBadgeHeight + 7;
   for (const band of previewBands) {
@@ -206,12 +209,12 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
                 strokeOpacity={card.selected ? .9 : .35} strokeWidth={card.selected ? 1.3 : .65} />
               <line x1={card.x * scaleX + 2} x2={(card.x + card.width) * scaleX - 2}
                 y1={y(card.y) + 1} y2={y(card.y) + 1} stroke={card.accent} strokeWidth="1.4" />
-              {card.name && card.width * scaleX >= 22 && card.height * scaleY >= 12 &&
+              {card.name && card.width * scaleX >= 29 && card.height * scaleY >= 17 &&
                 <foreignObject x={card.x * scaleX + 3} y={y(card.y) + 2}
                   width={card.width * scaleX - 6} height={card.height * scaleY - 3}>
                   <div className="timeline-minimap-card-label"
                     title={`${card.name} · ${timelineCategories.find(({ id }) => id === card.category)?.label}`}>
-                    <TimelineCategoryIcon category={card.category} size={9} />
+                    <TimelineCategoryIcon category={card.category} size={12} />
                     <span>{card.name}</span>
                   </div>
                 </foreignObject>}

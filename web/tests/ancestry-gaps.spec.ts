@@ -14,7 +14,8 @@ test('Sadie’s shared whole-tree view shows the cited gap without turning it in
     return {
       colors: ids.map(id => trace?.marker?.color[trace.customdata?.indexOf(id) ?? -1]),
       highlightedGap: chart.data?.some(item => item.name === 'Cited link across generations'
-        && item.line?.dash === 'dash' && item.line.width === 2.4),
+        && item.line?.dash === 'dash' && item.line.width === 4.8),
+      visibleGap: chart.data?.some(item => item.name === 'Cited link across generations'),
     };
   });
   await expect.poll(async () => (await sample()).highlightedGap).toBe(true);
@@ -28,5 +29,5 @@ test('Sadie’s shared whole-tree view shows the cited gap without turning it in
   await page.goto(`${path}&hide-links=ancestry`);
   await expect(plot).toHaveAttribute('aria-label', /Selected ancestral line highlighted/);
   await expect(plot).not.toHaveAttribute('aria-label', /Dashed links skip generations/);
-  await expect.poll(async () => (await sample()).highlightedGap).toBe(false);
+  await expect.poll(async () => (await sample()).visibleGap).toBe(false);
 });

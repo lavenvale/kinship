@@ -79,7 +79,597 @@
       "id": "ca",
       "name": "Canada",
       "kind": "country",
-      "local_type": "federal"
+      "local_type": "federal",
+      "portals": [
+        {
+          "id": "ca-lac-genealogy",
+          "authority": "Library and Archives Canada / Bibliothèque et Archives Canada",
+          "url": "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history.html",
+          "access": "finding-aid",
+          "records": [
+            "census-household",
+            "migration-citizenship",
+            "military",
+            "personal-papers"
+          ],
+          "limits": "Federal genealogy guide points to census, immigration, citizenship and military collections. Check release years and specific historical jurisdictions; not a national civil register."
+        },
+        {
+          "id": "ca-lac-selected-vitals",
+          "authority": "Library and Archives Canada / Bibliothèque et Archives Canada",
+          "url": "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/birth-marriage-death-records.html",
+          "access": "finding-aid",
+          "records": [
+            "civil-birth",
+            "civil-marriage",
+            "civil-death",
+            "religious"
+          ],
+          "limits": "Small, selected historical civil and religious holdings only. Most civil records are provincial or territorial; parish custody varies."
+        }
+      ],
+      "children": [
+        {
+          "id": "ca-bc",
+          "name": "British Columbia",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "Colombie-Britannique",
+            "BC"
+          ],
+          "portals": [
+            {
+              "id": "bc-archives",
+              "authority": "BC Archives / Royal BC Museum",
+              "url": "https://genealogy.royalbcmuseum.bc.ca/Genealogy",
+              "access": "public-index",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Historical vital-event index; linked scans where present, otherwise use the cited microfilm. Verify collection years and do not treat an absent hit as missing registration."
+            }
+          ]
+        },
+        {
+          "id": "ca-ab",
+          "name": "Alberta",
+          "kind": "regional",
+          "local_type": "province",
+          "portals": [
+            {
+              "id": "ab-provincial-archives",
+              "authority": "Provincial Archives of Alberta",
+              "url": "https://www.provincialarchives.alberta.ca/how-to/find-birth-marriage-and-death-records",
+              "access": "public-index",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Check available scanned years separately. Alberta's typical public-release thresholds are birth at 120 years (earlier with proof of death at least 50 years ago), marriage at 75, death at 50. Record copies use a separate request."
+            },
+            {
+              "id": "ab-vital-statistics",
+              "authority": "Alberta Vital Statistics",
+              "url": "https://www.alberta.ca/historical-vital-statistics-records",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Records not yet eligible for historical release require an authorized applicant. Restricted birth release can depend on proof of death."
+            }
+          ]
+        },
+        {
+          "id": "ca-sk",
+          "name": "Saskatchewan",
+          "kind": "regional",
+          "local_type": "province",
+          "portals": [
+            {
+              "id": "sk-genealogy",
+              "authority": "eHealth Saskatchewan",
+              "url": "https://www.ehealthsask.ca/residents/birth-marriage-death-certificates/genealogy",
+              "access": "public-index",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Free name index: births more than 100 years old, deaths more than 70 years old, marriages more than 75 years old, subject to coverage and law. The separate paid copy workflow uses CAPTCHA; do not invoke or bypass it."
+            }
+          ]
+        },
+        {
+          "id": "ca-mb",
+          "name": "Manitoba",
+          "kind": "regional",
+          "local_type": "province",
+          "portals": [
+            {
+              "id": "mb-vital-statistics",
+              "authority": "Manitoba Vital Statistics Branch / Bureau de l’état civil",
+              "url": "https://vitalstats.gov.mb.ca/Genealogy.html",
+              "access": "public-index",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Historical genealogy index has event-specific disclosure windows; coverage is not complete and certificates are separate."
+            }
+          ]
+        },
+        {
+          "id": "ca-on",
+          "name": "Ontario",
+          "kind": "regional",
+          "local_type": "province",
+          "portals": [
+            {
+              "id": "on-archives",
+              "authority": "Archives of Ontario / Archives publiques de l’Ontario",
+              "url": "https://www.archives.gov.on.ca/topic/birth-marriage-and-death/",
+              "access": "finding-aid",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Historical public access varies by collection, year and provider. Some years are on microfilm or being digitized; use the official guide to distinguish remote access from reading-room access."
+            },
+            {
+              "id": "on-registrar",
+              "authority": "Office of the Registrar General (ServiceOntario)",
+              "url": "https://services.ontario.ca/oca-web/main/before-you-begin",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Certificate application for events registered in Ontario, not a public historical index. Eligibility and proof vary by certificate."
+            }
+          ]
+        },
+        {
+          "id": "ca-qc",
+          "name": "Québec",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "Quebec",
+            "Province de Québec"
+          ],
+          "portals": [
+            {
+              "id": "qc-banq",
+              "authority": "Bibliothèque et Archives nationales du Québec (BAnQ)",
+              "url": "https://www.banq.qc.ca/sites/default/files/2023-09/arbre-genealogique.pdf",
+              "access": "finding-aid",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death",
+                "religious",
+                "probate-notarial",
+                "court-prison",
+                "census-household",
+                "press-directories"
+              ],
+              "limits": "Guide to BAnQ numérique civil/parish registers, notarial collections, named indexes and historical press. Use the collection's own locality and date bounds; no guarantee of scans for a specific event."
+            },
+            {
+              "id": "qc-etat-civil",
+              "authority": "Directeur de l’état civil",
+              "url": "https://www.etatcivil.gouv.qc.ca/fr/certificats-copies/Qui_demandeur.html",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Le certificat ou la copie d’acte est réservé aux personnes mentionnées à l’acte ou qui justifient leur intérêt. Ce n’est pas un index public."
+            }
+          ],
+          "children": [
+            {
+              "id": "ca-qc-montreal",
+              "name": "Montréal",
+              "kind": "local",
+              "local_type": "ville",
+              "aliases": [
+                "Montreal",
+                "Ville de Montréal"
+              ],
+              "portals": [
+                {
+                  "id": "montreal-city-archives",
+                  "authority": "Archives de Montréal (Ville de Montréal)",
+                  "url": "https://montreal.ca/services/archives-de-montreal",
+                  "access": "finding-aid",
+                  "records": [
+                    "personal-papers"
+                  ],
+                  "limits": "Municipal archive descriptions and selected digitized materials; this is not a municipal civil-registration index. Use BAnQ or the Directeur de l’état civil for their respective collections."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ca-nb",
+          "name": "Nouveau-Brunswick",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "New Brunswick",
+            "NB"
+          ],
+          "portals": [
+            {
+              "id": "nb-provincial-archives",
+              "authority": "Archives provinciales du Nouveau-Brunswick / Provincial Archives of New Brunswick",
+              "url": "https://www.gnb.ca/en/topic/your-gov/data-records/archives/database-research.html",
+              "access": "public-index",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Historical releases and coverage vary by event and year; early registration is incomplete. Check the county guide and collection before relying on a search."
+            },
+            {
+              "id": "nb-etat-civil",
+              "authority": "Statistiques de l’état civil (Service Nouveau-Brunswick) / Vital Statistics",
+              "url": "https://www.gnb.ca/fr/sujet/famille-foyer-collectivite/statistiques-etat-civil/genealogie.html",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "A staff genealogy search needs identifying information and a fee. This is not an open certificate index; no purchase or request is triggered."
+            }
+          ]
+        },
+        {
+          "id": "ca-ns",
+          "name": "Nova Scotia",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "Nouvelle-Écosse",
+            "NS"
+          ],
+          "portals": [
+            {
+              "id": "ns-archives",
+              "authority": "Nova Scotia Archives",
+              "url": "https://archives.novascotia.ca/genealogy/",
+              "access": "public-index",
+              "records": [
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Historical vital-statistics indexes with released registrations; published dates, municipality coverage and gaps vary across record types."
+            },
+            {
+              "id": "ns-routine-births",
+              "authority": "Nova Scotia Archives",
+              "url": "https://archives.novascotia.ca/vital-statistics/birth-registrations/",
+              "access": "public-index",
+              "records": [
+                "civil-birth"
+              ],
+              "years": [
+                [
+                  1864,
+                  1877
+                ],
+                [
+                  1908,
+                  null
+                ]
+              ],
+              "limits": "The Archives records the regular civil-registration lapse after 1877 until October 1, 1908. Earlier registers are incomplete; check the portal for currently digitized years."
+            },
+            {
+              "id": "ns-delayed-births",
+              "authority": "Nova Scotia Archives",
+              "url": "https://archives.novascotia.ca/vital-statistics/birth-registrations/",
+              "access": "public-index",
+              "records": [
+                "civil-birth"
+              ],
+              "years": [
+                [
+                  1830,
+                  1909
+                ]
+              ],
+              "limits": "Route 1882 births to delayed registrations rather than assuming routine coverage. These are voluntary late filings, incomplete; the guide gives 1830–1909 as the documented birth years."
+            },
+            {
+              "id": "ns-church-records",
+              "authority": "Nova Scotia Archives",
+              "url": "https://archives.novascotia.ca/church-records/",
+              "access": "finding-aid",
+              "records": [
+                "religious"
+              ],
+              "limits": "Search by parish/faith community for baptism, marriage and burial. Many registers are unindexed or on onsite microfilm; congregations retain ownership."
+            },
+            {
+              "id": "ns-vital-statistics",
+              "authority": "Vital Statistics (Service Nova Scotia)",
+              "url": "https://www.novascotia.ca/records-search-vital-statistics",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Application search confirms registration or absence only; it is not an open historical data source."
+            }
+          ]
+        },
+        {
+          "id": "ca-pe",
+          "name": "Prince Edward Island",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "Île-du-Prince-Édouard",
+            "PEI"
+          ],
+          "portals": [
+            {
+              "id": "pe-public-archives",
+              "authority": "Public Archives and Records Office",
+              "url": "https://www.princeedwardisland.ca/en/information/education-and-early-years/genealogy-at-the-public-archives",
+              "access": "finding-aid",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death",
+                "religious",
+                "cemetery",
+                "census-household",
+                "migration-citizenship",
+                "press-directories"
+              ],
+              "limits": "Guide to provincial holdings, not proof all series are online. The linked government notices report online database-dependent services paused; check service restoration before querying."
+            },
+            {
+              "id": "pe-public-archives-online",
+              "authority": "Public Archives and Records Office",
+              "url": "https://www.princeedwardisland.ca/en/service/search-public-archives-material-online",
+              "access": "public-index",
+              "status": "paused",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death",
+                "religious",
+                "census-household"
+              ],
+              "limits": "The province reports database-dependent services paused. Do not classify an unavailable search as a negative; use its holdings guide and verify an independent source or restoration."
+            },
+            {
+              "id": "pe-vital-statistics",
+              "authority": "Vital Statistics",
+              "url": "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/search-vital-records",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "A request-based search, not a public index; historical transfers follow the province's access rules."
+            }
+          ]
+        },
+        {
+          "id": "ca-nl",
+          "name": "Newfoundland and Labrador",
+          "kind": "regional",
+          "local_type": "province",
+          "aliases": [
+            "Terre-Neuve-et-Labrador",
+            "Newfoundland",
+            "NL"
+          ],
+          "portals": [
+            {
+              "id": "nl-the-rooms",
+              "authority": "The Rooms Provincial Archives",
+              "url": "https://therooms.ca/collections-records-and-research/genealogy-research",
+              "access": "finding-aid",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death",
+                "religious",
+                "census-household"
+              ],
+              "limits": "Public holdings guide for parish, census and selected vital materials. Online images and date coverage vary; source-specific terms govern requests and copying."
+            },
+            {
+              "id": "nl-certified-death-1950-1968",
+              "authority": "The Rooms Provincial Archives",
+              "url": "https://therooms.ca/collections-records-and-research/vital-statistics-database-deaths-1950-68",
+              "access": "public-index",
+              "records": [
+                "civil-death"
+              ],
+              "limits": "Public searchable collection for deaths from 1950 through 1968 only. Use each result's registration details and treat identity as unverified until corroborated."
+            },
+            {
+              "id": "nl-vital-statistics",
+              "authority": "Vital Statistics Division (Service NL)",
+              "url": "https://www.gov.nl.ca/gs/vitalstats/",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Vital Statistics custody of official registrations begins in 1892; prior leads go to The Rooms. A certificate request is not a public query."
+            }
+          ]
+        },
+        {
+          "id": "ca-yt",
+          "name": "Yukon",
+          "kind": "regional",
+          "local_type": "territory",
+          "aliases": [
+            "Territoire du Yukon",
+            "YT"
+          ],
+          "portals": [
+            {
+              "id": "yt-archives",
+              "authority": "Yukon Archives",
+              "url": "https://yukon.ca/sites/default/files/tc/tc-genealogical-research-at-the-yukon-archives.pdf",
+              "access": "finding-aid",
+              "records": [
+                "religious",
+                "civil-marriage",
+                "probate-notarial",
+                "personal-papers"
+              ],
+              "limits": "Finding aid for selected genealogical sources including marriage registers, parish and estate material. Some files need staff review or are restricted; not a full index."
+            },
+            {
+              "id": "yt-registrar",
+              "authority": "Office of the Registrar of Vital Statistics",
+              "url": "https://yukon.ca/en/application-certificate-or-search",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Mail or drop off the official search/certificate application; requested documents and eligibility vary. No public person-level feed."
+            }
+          ]
+        },
+        {
+          "id": "ca-nt",
+          "name": "Northwest Territories",
+          "kind": "regional",
+          "local_type": "territory",
+          "aliases": [
+            "Territoires du Nord-Ouest",
+            "NWT"
+          ],
+          "portals": [
+            {
+              "id": "nt-archives",
+              "authority": "NWT Archives (Prince of Wales Northern Heritage Centre)",
+              "url": "https://www.ece.gov.nt.ca/en/services/nwt-archives/search",
+              "access": "finding-aid",
+              "records": [
+                "personal-papers"
+              ],
+              "limits": "Public catalogue and selected photo collections; some archive research uses the reading room. No territorial vital index verified."
+            },
+            {
+              "id": "nt-birth",
+              "authority": "Vital Statistics (Health and Social Services)",
+              "url": "https://www.hss.gov.nt.ca/en/services/order-birth-certificate",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth"
+              ],
+              "limits": "Certificate request, not a public index. Apply only if entitled to the record; check proof, event jurisdiction and order terms."
+            },
+            {
+              "id": "nt-marriage",
+              "authority": "Vital Statistics (Health and Social Services)",
+              "url": "https://www.hss.gov.nt.ca/en/services/order-marriage-certificate",
+              "access": "restricted-request",
+              "records": [
+                "civil-marriage"
+              ],
+              "limits": "Certificate request, not a public index. Apply only if entitled to the record; check proof, event jurisdiction and order terms."
+            },
+            {
+              "id": "nt-death",
+              "authority": "Vital Statistics (Health and Social Services)",
+              "url": "https://www.hss.gov.nt.ca/en/services/order-death-certificate",
+              "access": "restricted-request",
+              "records": [
+                "civil-death"
+              ],
+              "limits": "Certificate request, not a public index. Apply only if entitled to the record; check proof, event jurisdiction and order terms."
+            }
+          ]
+        },
+        {
+          "id": "ca-nu",
+          "name": "Nunavut",
+          "kind": "regional",
+          "local_type": "territory",
+          "aliases": [
+            "ᓄᓇᕗᑦ",
+            "NU"
+          ],
+          "portals": [
+            {
+              "id": "nu-archives",
+              "authority": "Nunavut Archives Program",
+              "url": "https://www.gov.nu.ca/en/culture-language-heritage-and-art/archives",
+              "access": "finding-aid",
+              "records": [
+                "personal-papers"
+              ],
+              "limits": "Archival custody, not a full online genealogy index. Use the territorial Inuit family-history guidance and respect community or collection access limits."
+            },
+            {
+              "id": "nu-vital-statistics",
+              "authority": "Nunavut Vital Statistics",
+              "url": "https://www.gov.nu.ca/en/forms/512-application-certificate",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth",
+                "civil-marriage",
+                "civil-death"
+              ],
+              "limits": "Application only for events in Nunavut on or after April 1, 1999; fees and eligibility depend on the request. For earlier events check predecessor custody; do not assume current boundaries apply.",
+              "years": [
+                [
+                  1999,
+                  null
+                ]
+              ]
+            },
+            {
+              "id": "nu-pre-1999-nwt-birth",
+              "authority": "Northwest Territories Vital Statistics (predecessor custody referral)",
+              "url": "https://www.gov.nu.ca/en/identification-and-certificates/birth-certificate",
+              "access": "restricted-request",
+              "records": [
+                "civil-birth"
+              ],
+              "years": [
+                [
+                  1,
+                  1999
+                ]
+              ],
+              "limits": "Nunavut explicitly refers births before April 1, 1999 to NWT Vital Statistics. Verify historical jurisdiction and entitlement. This is not a general pre-1999 guarantee or a public index."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "it",
@@ -188,7 +778,8 @@
       ],
       "source": "https://health.data.ny.gov/resource/vafa-pf2s.json",
       "access": "public-api",
-      "limits": "Exact surname and eligible published year only; bounded pages. Index matches are leads, not certificates or identity proof."
+      "limits": "Exact surname and eligible published year only; bounded pages. Index matches are leads, not certificates or identity proof.",
+      "module": "kinship.research.vitals.ny_death"
     },
     {
       "id": "suffolk-book-page",

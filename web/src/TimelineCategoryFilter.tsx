@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, FileQuestion, Footprints, HeartHandshake, House, MapPinHouse, Shield, Sprout, Sunset, Tags } from 'lucide-react';
 import { timelineCategories } from './timelineCategories.ts';
 import type { TimelineCategory } from './timelineCategories.ts';
+import { useDropdownDismiss } from './useDropdownDismiss';
 import './timeline-categories.css';
 
 const categoryIcons = {
@@ -26,22 +27,25 @@ export function TimelineCategoryLabel({ category }: { category: TimelineCategory
   </span>;
 }
 
-export function TimelineCategoryFilter({ hidden, onChange }: {
+export function TimelineCategoryFilter({ hidden, available, onChange }: {
   hidden: readonly TimelineCategory[];
+  available: ReadonlySet<TimelineCategory>;
   onChange: (hidden: TimelineCategory[]) => void;
 }) {
-  return <details className="timeline-category-filter">
+  const { ref, onKeyDown } = useDropdownDismiss();
+  return <details ref={ref} onKeyDown={onKeyDown} className="timeline-category-filter">
     <summary><Tags size={16} aria-hidden="true" /> Event types
       <span className="quiet-note">{timelineCategories.length - hidden.length}/{timelineCategories.length}</span>
     </summary>
     <fieldset>
       <legend>Include event types</legend>
       <div className="timeline-category-actions">
-        <button type="button" onClick={() => onChange([])}>Show all types</button>
-        <button type="button" onClick={() => onChange(timelineCategories.map(({ id }) => id))}>Hide all types</button>
+        <button type="button" disabled={!hidden.length} onClick={() => onChange([])}>Show all types</button>
+        <button type="button" disabled={![...available].some(id => !hidden.includes(id))}
+          onClick={() => onChange(timelineCategories.map(({ id }) => id))}>Hide all types</button>
       </div>
       {timelineCategories.map(({ id }) => <label key={id}>
-        <input type="checkbox" checked={!hidden.includes(id)}
+        <input type="checkbox" checked={!hidden.includes(id)} disabled={!available.has(id)}
           onChange={event => onChange(event.currentTarget.checked ? hidden.filter(value => value !== id) : [...hidden, id])} />
         <TimelineCategoryLabel category={id} />
       </label>)}

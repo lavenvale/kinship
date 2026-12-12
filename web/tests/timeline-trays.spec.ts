@@ -39,7 +39,11 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
   const closedRight = page.getByRole('button', { name: 'Open timeline details' });
   if (mobile) await closedRight.press('Enter');
   else await closedRight.hover();
-  await expect(details.getByRole('combobox', { name: 'Timeline family branch' })).toBeVisible();
+  await expect(details.getByRole('region', { name: 'Timeline minimap' })).toBeVisible();
+  await expect(details.getByRole('combobox', { name: 'Timeline family branch' })).toHaveCount(0);
+  if (mobile) await page.getByRole('separator', { name: 'Resize timeline details' }).press('Escape');
+  await expect(page.getByRole('group', { name: 'Timeline filters', exact: true })
+    .getByRole('combobox', { name: 'Timeline family branch' })).toBeVisible();
   await expect(page).toHaveURL(/#view=timeline&person=tree-proband&scope=all$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
 
@@ -124,4 +128,21 @@ test('tree, timeline and records routes have just the corporate footer', async (
     await expect(page.getByRole('contentinfo')).toHaveClass('lavenvale-footer');
     await expect(page.locator('.map-toolbar button[aria-controls=directory-tray]')).toHaveCount(0);
   }
+});
+
+test('timeline controls stay together and unavailable options remain visible', async ({ page }) => {
+  await page.goto('/#view=timeline&q=zzzzzz-no-record-matches');
+  const controls = page.getByRole('group', { name: 'Timeline filters', exact: true });
+  const reader = page.getByLabel('Complete family timeline');
+  await expect(controls).toBeVisible();
+  await expect(controls.getByRole('combobox', { name: 'Timeline family branch' })).toBeDisabled();
+  await expect(controls.getByRole('combobox', { name: 'Timeline locality', exact: true })).toBeDisabled();
+  await expect(controls.getByRole('checkbox', { name: 'Detailed view' })).toBeDisabled();
+  await expect(controls.getByText('0 observations across 0 date groups.')).toBeVisible();
+  const bounds = await controls.boundingBox();
+  const readerBounds = await reader.boundingBox();
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(readerBounds!.y + 1);
+  await controls.locator('.timeline-category-filter > summary').click();
+  await expect(controls.getByRole('button', { name: 'Hide all types' })).toBeDisabled();
+  await expect(controls.getByRole('checkbox', { name: 'Birth and baptism' })).toBeDisabled();
 });

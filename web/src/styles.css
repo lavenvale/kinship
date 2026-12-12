@@ -570,14 +570,15 @@ button:hover {
 }
 .map-legend i {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
 }
 .map-legend .uncertain-line {
   width: 15px;
   height: 0;
-  border-top: 2px dotted var(--lv-primary);
+  border-top: 4px dotted var(--lv-primary);
   border-radius: 0;
 }
 .map-footnote {
@@ -865,6 +866,7 @@ button:hover {
   border-bottom: 1px solid var(--line);
 }
 .history-reader {
+  background: var(--timeline-canvas);
   overflow: auto;
   isolation: isolate;
   flex: 1;
@@ -874,18 +876,11 @@ button:hover {
 }
 .history-intro {
   max-width: 720px;
-  padding-top: 28px;
-  margin: 0 auto 36px;
+  padding: 12px 0;
+  margin: 0 auto;
   text-align: center;
 }
-.history-intro h2 {
-  color: var(--lv-plum);
-  font-size: calc(28px * var(--display-text-scale));
-  margin: 14px 0;
-}
-.history-intro > a {
-  font-size: 0.85rem;
-}
+.history-intro p { margin: 0; }
 .history-year {
   position: relative;
 }
@@ -903,7 +898,7 @@ button:hover {
   text-align: center;
   margin: 0;
   padding: 4px 0;
-  background: var(--lv-canvas);
+  background: var(--timeline-canvas);
 }
 .history-year-label a {
   display: inline-block;

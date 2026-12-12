@@ -20,8 +20,9 @@ export function LocalityControls({ mode, place, places, timeline = false, onChan
         {localityModes.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select><ChevronDown size={14} aria-hidden="true" />
     </label>
-    {mode && <label className="branch-select">Locality
+    {(mode || timeline) && <label className="branch-select">Locality
       <select aria-label={timeline ? 'Timeline locality' : 'Tree locality'} value={place}
+        disabled={!mode || (timeline && places.length === 0)}
         onChange={event => onChange(mode, event.target.value)}>
         <option value="">All localities</option>
         {places.map(([id, name]) => <option key={id} value={id}>{name}</option>)}

@@ -30,11 +30,12 @@ const optionLabels: ReadonlyArray<[keyof TimelineRecordPreferences, string]> = [
   ['originals', 'Detailed view'],
 ];
 
-export function TimelineRecordOptions({ options, onChange }: {
+export function TimelineRecordOptions({ options, onChange, disabled = false }: {
   options: TimelineRecordPreferences;
+  disabled?: boolean;
   onChange: (options: TimelineRecordPreferences) => void;
 }) {
-  return <fieldset className="timeline-record-options">
+  return <fieldset className="timeline-record-options" disabled={disabled}>
     <legend>Show on timeline</legend>
     {optionLabels.map(([key, label]) => <label key={key}>
       <input type="checkbox" checked={options[key]}

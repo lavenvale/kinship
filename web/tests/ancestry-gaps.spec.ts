@@ -14,7 +14,7 @@ test('Sadie’s shared whole-tree view shows the cited gap without turning it in
     return {
       colors: ids.map(id => trace?.marker?.color[trace.customdata?.indexOf(id) ?? -1]),
       highlightedGap: chart.data?.some(item => item.name === 'Cited link across generations'
-        && item.line?.dash === 'dash' && item.line.width === 4.8),
+        && item.line?.dash === 'dash' && item.line.width === 2.4),
       visibleGap: chart.data?.some(item => item.name === 'Cited link across generations'),
     };
   });

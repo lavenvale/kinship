@@ -350,6 +350,8 @@ button:hover {
   padding: 28px 28px 20px;
   gap: 18px;
 }
+.view-heading > :first-child { min-inline-size: 0; }
+.view-heading .view-actions { align-self: flex-start; }
 .view-heading h1 {
   font-size: calc(30px * var(--display-text-scale));
   margin: 11px 0 0;
@@ -373,6 +375,9 @@ button:hover {
   gap: 12px;
   flex-wrap: wrap;
 }
+.map-toolbar > * { max-inline-size: 100%; }
+.map-toolbar > label { min-inline-size: 0; }
+.map-toolbar > label > select { min-inline-size: 0; }
 .scope-control {
   display: flex;
   flex-wrap: wrap;
@@ -578,7 +583,7 @@ button:hover {
 .map-legend .uncertain-line {
   width: 15px;
   height: 0;
-  border-top: 4px dotted var(--lv-primary);
+  border-top: 2px dotted var(--lv-primary);
   border-radius: 0;
 }
 .map-footnote {

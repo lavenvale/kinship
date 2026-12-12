@@ -19,6 +19,7 @@ from kinship_questions.cli.commands.catalog import (
     schema_command,
 )
 from kinship_questions.cli.commands.evidence import evidence_command, record_command
+from kinship_questions.cli.commands.gaps import register_gap_parser
 from kinship_questions.cli.commands.marriage import marriage_command
 from kinship_questions.cli.commands.private import private_plan_command
 from kinship_questions.cli.commands.progress import history_command, list_command, seed_command, show_command, status_command, sync_command
@@ -74,6 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument(
         "--status", choices=["missing", "stale", "pending", "partial", "blocked", "answered", "dead-end", "not-applicable", "scope-limited"]
     )
+    register_gap_parser(commands)
     private = commands.add_parser("private-plan", help="List scoped questions for a privately confirmed adult; never writes")
     private.add_argument("--person", required=True)
     private.add_argument("--question")

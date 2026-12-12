@@ -1,10 +1,8 @@
 .timeline-minimap {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
   flex-direction: column;
-  border-top: 1px solid var(--line);
-  margin-top: .9rem;
-  padding-top: .75rem;
+  min-height: 0;
 }
 .timeline-minimap h3 {
   margin: 0 0 .45rem;
@@ -39,9 +37,9 @@
   gap: 2px;
   overflow: hidden;
   color: var(--ink, #342e40);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 10px;
+  line-height: 14px;
 }
 .timeline-minimap-card-label > svg { flex: none; }
 .timeline-minimap-card-label > span {
@@ -54,7 +52,7 @@
 .timeline-minimap-year { fill: var(--paper); stroke: var(--lv-primary); stroke-width: .7; }
 .timeline-minimap-year-label text {
   fill: var(--lv-ink);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

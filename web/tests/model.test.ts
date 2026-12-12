@@ -148,8 +148,42 @@ test('person selection, scope and branch filters never mutate the full archive',
   }
   const maternal = selectView(archive, index, 'tree-proband', 'all', 'maternal-misso-paolini');
   assert.ok(maternal.people.length < archive.people.length);
-  assert.ok(maternal.people.every(row => row.person.branch === 'maternal-misso-paolini'));
+  assert.ok(maternal.people.every(row => ['maternal-misso-paolini', 'both'].includes(row.person.branch)));
   assert.equal(JSON.stringify(archive), before);
+});
+
+test('named branches retain explicitly shared family and existing links, without matching surnames', () => {
+  const row = archive.people[0];
+  const person = (id: string, name: string, branch: string): WebPerson => ({
+    ...row, person: { ...row.person, id, name, branch },
+  });
+  const people = [
+    person('paternal-parent', 'Paternal Parent', 'paternal-doyle'),
+    person('maternal-parent', 'Maternal Parent', 'maternal-misso-paolini'),
+    person('focus', 'Selected Othername', 'both'),
+    person('peer', 'Sibling Othername', 'both'),
+    person('same-name', 'Unrelated Doyle', 'fackler-leads'),
+  ];
+  const parentLink = (a: string, b: string): WebEdge => ({
+    id: a + '/' + b, a, b, kind: 'parent-child', status: 'documented',
+    label: '', basis: 'Synthetic fixture only', date: '', sources: ['S1'],
+  });
+  const edges = [
+    parentLink('paternal-parent', 'focus'),
+    parentLink('paternal-parent', 'peer'),
+    parentLink('maternal-parent', 'focus'),
+  ];
+  const sample = { ...archive, people, edges, households: [] };
+  const fixtureIndex = indexArchive(sample);
+  const paternal = selectView(sample, fixtureIndex, 'focus', 'all', 'paternal-doyle');
+  assert.deepEqual(paternal.people.map(record => record.person.id), ['paternal-parent', 'focus', 'peer']);
+  assert.deepEqual(paternal.edges, edges.slice(0, 2));
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'maternal-misso-paolini')
+    .people.map(record => record.person.id), ['maternal-parent', 'focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'both').people.map(record => record.person.id),
+    ['focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'fackler-leads').people.map(record => record.person.id),
+    ['same-name']);
 });
 
 test('crowded map labels remain contained and nonoverlapping at different zoom scales', () => {
@@ -349,21 +383,22 @@ test('map controls reserve only their actual rectangle', () => {
 test('Ancestors includes existing parent testimony unless explicitly filtered to sourced links', () => {
   const view = selectView(archive, index, 'tree-proband', 'ancestors', '');
   const ids = new Set(view.people.map(row => row.person.id));
-  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry',
-    'earl-james-doyle', 'john-m-doyle', 'frances-e-doyle', 'ivan-barry', 'pauline-lewis',
-    'john-misso', 'antina-paolini', 'john-fackler', 'pearl-allis', 'clement-allis', 'ida-mead',
-    'oliver-allis', 'hettie-coy', 'james-allis', 'sarah-wheeler', 'thomas-allis', 'elizabeth-allis']) {
+  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry', 'earl-james-doyle']) {
     assert.ok(ids.has(id), id);
   }
-  assert.ok(ids.has('john-doyle-uncle'), 'a direct child of Janet appears as context');
-  for (const id of ['lindsey-doyle', 'scott-miller', 'frances-father', 'elijah-allis', 'lydia-warren']) {
+  assert.deepEqual(ids, traceAncestry(archive, 'tree-proband', true, true).people);
+  for (const id of ['john-doyle-uncle', 'james-wooldridge-sr', 'lindsey-doyle', 'scott-miller', 'frances-father', 'elijah-allis', 'lydia-warren']) {
     assert.ok(!ids.has(id), id);
   }
   assert.equal(view.households.length, 0);
   assert.deepEqual(new Set(view.edges.filter(edge => edge.b === 'tree-proband').map(edge => edge.status)), new Set(['family-reported']));
-  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'earl-james-doyle' && edge.b === 'janet-barry'));
-  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'clement-allis' && edge.b === 'ida-mead'));
-  assert.ok(!traceAncestry(archive, 'tree-proband', true).people.has('john-doyle-uncle'));
+  assert.ok(view.edges.every(edge => ['parent-child', 'biological-parent-child',
+    'grandparent-grandchild', 'great-grandparent-great-grandchild'].includes(edge.kind)));
+  const earlView = selectView(archive, index, 'earl-james-doyle', 'ancestors', '');
+  assert.deepEqual(new Set(earlView.people.map(row => row.person.id)),
+    new Set(traceAncestry(archive, 'earl-james-doyle', true, true).people));
+  assert.ok(earlView.people.some(row => row.person.id === 'john-m-doyle'));
+  assert.ok(!earlView.people.some(row => ['tree-proband', 'janet-barry'].includes(row.person.id)));
   assert.deepEqual(selectView(archive, index, 'tree-proband', 'ancestors', '', false).people.map(row => row.person.id), ['tree-proband']);
 
   const earlLink = view.edges.filter(edge => edge.a === 'earl-james-doyle' && edge.b === 'doyle-start');
@@ -373,7 +408,7 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   const citedAllis = [...traceAncestry(archive, 'grandmother-link').people];
   assert.ok(citedAllis.includes('thomas-allis'));
   assert.ok(!citedAllis.includes('elijah-allis'));
-  const pearlLink = view.edges.find(edge => edge.a === 'clement-allis' && edge.b === 'pearl-allis');
+  const pearlLink = selectView(archive, index, 'pearl-allis', 'ancestors', '').edges.find(edge => edge.a === 'clement-allis' && edge.b === 'pearl-allis');
   assert.equal(pearlLink?.status, 'documented');
   assert.deepEqual(new Set(pearlLink?.sources), new Set(['S16', 'S25']));
 
@@ -382,6 +417,30 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
+
+test('Ancestors projects upward evidence only, including an explicit gap when the parent is unknown', () => {
+  const seed = archive.people[0]!;
+  const ids = ['root', 'parent', 'grandparent', 'oldest', 'sibling', 'in-law', 'adopter', 'step', 'weak', 'other'];
+  const people = ids.map(id => ({ ...seed, person: { ...seed.person, id } }));
+  const edge = (a: string, b: string, kind: WebEdge['kind'], status: WebEdge['status'] = 'documented'): WebEdge =>
+    ({ id: a + '/' + b, a, b, kind, status, label: '', basis: '', date: '', sources: ['S01'] });
+  const edges = [
+    edge('parent', 'root', 'parent-child'), edge('grandparent', 'parent', 'grandparent-grandchild'),
+    edge('oldest', 'grandparent', 'biological-parent-child'), edge('parent', 'sibling', 'parent-child'),
+    edge('parent', 'in-law', 'spouse'), edge('adopter', 'root', 'adoptive-parent-child'),
+    edge('step', 'parent', 'spouse'), edge('weak', 'root', 'parent-child', 'unresolved'),
+    edge('other', 'sibling', 'biological-parent-child'), edge('root', 'sibling', 'sibling'),
+    edge('other', 'parent', 'spouse'),
+  ];
+  const fixture = { ...archive, people, edges };
+  const indexed = indexArchive(fixture);
+  const rootView = selectView(fixture, indexed, 'root', 'ancestors', '', false);
+  assert.deepEqual(rootView.people.map(row => row.person.id), ['root', 'parent', 'grandparent', 'oldest']);
+  assert.deepEqual(rootView.edges.map(row => row.id), ['parent/root', 'grandparent/parent', 'oldest/grandparent']);
+  const siblingView = selectView(fixture, indexed, 'sibling', 'ancestors', '');
+  assert.deepEqual(siblingView.people.map(row => row.person.id), ['parent', 'grandparent', 'oldest', 'sibling', 'other']);
+  assert.deepEqual(siblingView.edges.map(row => row.id), ['grandparent/parent', 'oldest/grandparent', 'parent/sibling', 'other/sibling']);
 });
 
 test('Ancestors renders an inferred parent in the broad view, but never as sourced or highlighted bloodline', () => {

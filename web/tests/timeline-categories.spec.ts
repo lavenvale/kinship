@@ -67,6 +67,7 @@ test('a blank timeline click clears only the selected observation and keeps scro
   await selected.getByText('Additional source observations (1)', { exact: true }).click();
   await expect(selected).toHaveCount(1);
   const reader = page.locator('.history-reader');
+  if (hasTouch) await reader.evaluate(node => { node.scrollTop = 0; });
   const previous = await reader.evaluate(node => node.scrollTop);
   const blank = await reader.evaluate((node, touch) => {
     const box = node.getBoundingClientRect();

@@ -350,6 +350,8 @@ button:hover {
   padding: 28px 28px 20px;
   gap: 18px;
 }
+.view-heading > :first-child { min-inline-size: 0; }
+.view-heading .view-actions { align-self: flex-start; }
 .view-heading h1 {
   font-size: calc(30px * var(--display-text-scale));
   margin: 11px 0 0;
@@ -373,6 +375,9 @@ button:hover {
   gap: 12px;
   flex-wrap: wrap;
 }
+.map-toolbar > * { max-inline-size: 100%; }
+.map-toolbar > label { min-inline-size: 0; }
+.map-toolbar > label > select { min-inline-size: 0; }
 .scope-control {
   display: flex;
   flex-wrap: wrap;
@@ -570,8 +575,9 @@ button:hover {
 }
 .map-legend i {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
 }
 .map-legend .uncertain-line {
@@ -865,6 +871,7 @@ button:hover {
   border-bottom: 1px solid var(--line);
 }
 .history-reader {
+  background: var(--timeline-canvas);
   overflow: auto;
   isolation: isolate;
   flex: 1;
@@ -874,18 +881,11 @@ button:hover {
 }
 .history-intro {
   max-width: 720px;
-  padding-top: 28px;
-  margin: 0 auto 36px;
+  padding: 12px 0;
+  margin: 0 auto;
   text-align: center;
 }
-.history-intro h2 {
-  color: var(--lv-plum);
-  font-size: calc(28px * var(--display-text-scale));
-  margin: 14px 0;
-}
-.history-intro > a {
-  font-size: 0.85rem;
-}
+.history-intro p { margin: 0; }
 .history-year {
   position: relative;
 }
@@ -903,7 +903,7 @@ button:hover {
   text-align: center;
   margin: 0;
   padding: 4px 0;
-  background: var(--lv-canvas);
+  background: var(--timeline-canvas);
 }
 .history-year-label a {
   display: inline-block;

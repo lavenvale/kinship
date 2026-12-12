@@ -3,6 +3,9 @@ import { expect, test } from '@playwright/test';
 test("life's work outlines coexist with locality and preserve the graph", async ({ page }) => {
   await page.goto('/#view=tree&person=tree-proband&scope=all&details=0&locality-by=death');
   const layer = page.getByRole('checkbox', { name: "Life's work" });
+  const names = page.getByRole('checkbox', { name: 'Names', exact: true });
+  await expect(names.locator('..')).toHaveClass('branch-select map-names');
+  await expect(layer.locator('..')).toHaveClass('branch-select map-names');
   const plot = page.getByTestId('tree-map');
   const points = plot.locator('.scatterlayer .point');
   const edges = plot.locator('.scatterlayer .js-line');

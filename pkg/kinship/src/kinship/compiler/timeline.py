@@ -81,7 +81,7 @@ def reviewed_context_date(record: LifeEvent) -> str:
     return ""
 
 
-def _vital_kind(record: LifeEvent) -> str | None:
+def vital_event_kind(record: LifeEvent) -> str | None:
     """
     Recognize only explicit birth or death statements.
 
@@ -126,13 +126,13 @@ def _nearby_duplicate(first: LifeEvent, second: LifeEvent) -> bool:
         bool: Whether strict corroborating evidence supports grouping the observations.
     """
     first_day, second_day = _exact_day(first), _exact_day(second)
-    kind = _vital_kind(first)
+    kind = vital_event_kind(first)
     return (
         first_day is not None
         and second_day is not None
         and 0 < abs((first_day - second_day).days) <= _NEARBY_DAYS
         and kind is not None
-        and kind == _vital_kind(second)
+        and kind == vital_event_kind(second)
         and first.status == second.status == "recorded"
         and record_key(first)[1:] == record_key(second)[1:]
         and bool(set(first.sources) & set(second.sources))
@@ -303,7 +303,7 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
             and groups[key][0].id.startswith("timeline:")
             and {row.record.date[:4] for row in groups[key]} == {summary.record.date}
             and all(
-                _exact_day(row.record) is not None and row.record.status == "recorded" and _vital_kind(row.record) == kind
+                _exact_day(row.record) is not None and row.record.status == "recorded" and vital_event_kind(row.record) == kind
                 for row in groups[key]
             )
         ]

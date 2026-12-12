@@ -15,7 +15,7 @@ test('tree locality is shareable and dims nonmatches without removing connecting
   await expect(plot.locator('.scatterlayer .point[style*="206, 199, 209"]').first()).toBeAttached();
   await expect(plotted).toHaveCount(nodeCount);
   await expect(paths).toHaveCount(edgeCount);
-  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  await page.getByRole('link', { name: 'Kinship home' }).press('Enter');
   await expect(page.getByRole('combobox', { name: 'Color by' })).toHaveValue('');
   await expect(page).not.toHaveURL(/locality-by/);
 });
@@ -27,8 +27,9 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('Otto');
+  await expect(page.getByRole('group', { name: 'Timeline filters', exact: true }))
+    .toContainText('1 observation across 1 date group');
   if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
-  await expect(page.getByLabel('Timeline details', { exact: true })).toContainText('1 observation across 1 date group');
   const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
   // The minimap mirrors a moving slice of the reader. On narrow screens the
   // timeline introduction can fill the first viewport before this sole card.
@@ -46,8 +47,12 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   await page.getByRole('combobox', { name: 'Timeline locality', exact: true }).selectOption('');
   await expect(page).not.toHaveURL(/&locality=lockport/);
   await expect.poll(() => cards.count()).toBeGreaterThan(1);
-  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  // Browser history restores the filtered shared URL; the brand has a separate home action.
+  await page.goBack();
   await expect(page).toHaveURL(route => route.hash === loaded.slice(1));
   await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
+  await page.getByRole('link', { name: 'Kinship home' }).press('Enter');
+  await expect(page).toHaveURL(route => route.hash === '#view=tree&person=tree-proband&scope=all');
+  await expect(page.getByRole('combobox', { name: 'Color by' })).toHaveValue('');
 });

@@ -42,6 +42,7 @@ class Options(argparse.Namespace):
     event_from: str | None
     event_through: str | None
     year: int | None
+    checkpoints: Path | None
 
 
 def emit(value: object) -> None:

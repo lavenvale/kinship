@@ -14,7 +14,21 @@ test('the site title returns a custom tree to Kinship home without a page reload
   await plot.evaluate(element => { element.dataset.beforeTitleClick = 'true'; });
   await page.locator('html').evaluate(element => { element.dataset.sameDocument = 'true'; });
 
-  await brand.getByText('Kinship', { exact: true }).click();
+  const title = brand.locator('.brand-mark + span');
+  await expect(title).toContainText('Kinship');
+  // React must not intercept browser modifier-click navigation. Observe after
+  // its delegated handler, then prevent the synthetic event opening a new tab.
+  await title.evaluate(element => {
+    const inspect = (event: MouseEvent) => {
+      element.setAttribute('data-modifier-intercepted', String(event.defaultPrevented));
+      event.preventDefault();
+    };
+    window.addEventListener('click', inspect, { once: true });
+    element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+  });
+  await expect(title).toHaveAttribute('data-modifier-intercepted', 'false');
+  await expect(page).toHaveURL(route => route.hash === loaded.slice(1));
+  await title.click();
   await expect(page).toHaveURL(route => route.hash === home);
   await expect(names).toBeChecked();
   await expect(page.getByRole('link', { name: 'Whole tree' })).toHaveAttribute('aria-current', 'true');

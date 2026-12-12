@@ -40,16 +40,20 @@ test('the event types menu dismisses outside and restores summary focus on Escap
   await expect(birth).toBeHidden();
 });
 
-test('the searchable root picker dismisses outside without changing the root or blocking the click', async ({ page, isMobile }) => {
+test('the searchable root picker dismisses outside without changing the root or blocking scope navigation', async ({ page, isMobile }) => {
   await page.goto('/#view=tree&person=tree-proband&scope=ancestors&details=0');
   const picker = page.getByRole('combobox', { name: 'Ancestor root' });
-  const names = page.getByRole('checkbox', { name: 'Names', exact: true });
   await picker.fill('Earl Doyle');
   await expect(picker).toHaveAttribute('aria-expanded', 'true');
-  if (isMobile) await names.tap();
-  else await names.click();
-  await expect(picker).toHaveAttribute('aria-expanded', 'false');
-  await expect(picker).toHaveValue('Emma Doyle');
-  await expect(names).not.toBeChecked();
-  await expect(page).toHaveURL(/person=tree-proband/);
+  await picker.evaluate(input => { input.dataset.samePicker = 'true'; });
+  // The scope controls live above the result list on both desktop and mobile.
+  const closeFamily = page.getByRole('link', { name: 'Close family', exact: true });
+  if (isMobile) await closeFamily.tap();
+  else await closeFamily.click();
+  await expect(page).toHaveURL(/person=tree-proband&scope=nearby/);
+  await expect(closeFamily).toHaveAttribute('aria-current', 'true');
+  const retainedPicker = page.getByRole('combobox', { name: 'Close family root' });
+  await expect(retainedPicker).toHaveAttribute('data-same-picker', 'true');
+  await expect(retainedPicker).toHaveAttribute('aria-expanded', 'false');
+  await expect(retainedPicker).toHaveValue('Emma Doyle');
 });

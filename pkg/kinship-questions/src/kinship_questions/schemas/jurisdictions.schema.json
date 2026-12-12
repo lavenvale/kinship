@@ -18,6 +18,16 @@
         "limits": {
           "type": "string"
         },
+        "module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "path": {
           "type": "string"
         },
@@ -125,6 +135,12 @@
         "name": {
           "type": "string"
         },
+        "portals": {
+          "items": {
+            "$ref": "#/$defs/Portal"
+          },
+          "type": "array"
+        },
         "through_year": {
           "anyOf": [
             {
@@ -171,6 +187,96 @@
         "roots"
       ],
       "title": "JurisdictionRegistry",
+      "type": "object"
+    },
+    "Portal": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "enum": [
+            "public-index",
+            "manual-index",
+            "finding-aid",
+            "restricted-request"
+          ]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        },
+        "records": {
+          "items": {
+            "enum": [
+              "civil-birth",
+              "civil-marriage",
+              "civil-death",
+              "religious",
+              "census-household",
+              "land-tax",
+              "probate-notarial",
+              "court-prison",
+              "business-work",
+              "school",
+              "medical-institutional",
+              "poor-relief",
+              "military",
+              "consular",
+              "migration-citizenship",
+              "press-directories",
+              "cemetery",
+              "personal-papers"
+            ]
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "paused"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "years": {
+          "items": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "authority",
+        "url",
+        "access",
+        "records",
+        "limits"
+      ],
+      "title": "Portal",
       "type": "object"
     }
   },

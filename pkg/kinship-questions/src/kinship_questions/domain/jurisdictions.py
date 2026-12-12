@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+import keyword
 import re
 import unicodedata
 from importlib.resources import files
 from pathlib import PurePosixPath
-from typing import Literal, cast, get_args
+from typing import Literal, Protocol, cast, get_args
 from urllib.parse import urlsplit
 
 from attrs import field, frozen
@@ -35,6 +36,49 @@ RecordType = Literal[
 ]
 RECORD_TYPES = cast(tuple[RecordType, ...], get_args(RecordType))
 
+PortalAccess = Literal["public-index", "manual-index", "finding-aid", "restricted-request"]
+
+
+@frozen
+class Portal:
+    """Reviewed official discovery route; a portal is not an executable adapter."""
+
+    id: str
+    authority: str
+    url: str
+    access: PortalAccess
+    records: tuple[RecordType, ...]
+    limits: str
+    status: Literal["available", "paused"] = "available"
+    years: tuple[tuple[int, int | None], ...] = ()
+
+
+@frozen
+class AdapterRequest:
+    """A caller-reviewed search, bounded before passing it to a real implementation."""
+
+    place: str
+    record: RecordType
+    terms: tuple[str, ...]
+    limit: int
+    year: int | None = None
+
+
+@frozen
+class SourceLead:
+    """A result is a locator to review, never automatic evidence of identity."""
+
+    url: str
+    locator: str
+
+
+class PythonAdapter(Protocol):
+    """Optional uniform entrypoint for new importable, registered Python adapters."""
+
+    def lookup(self, request: AdapterRequest, /) -> tuple[SourceLead, ...]:
+        """Return bounded leads, respecting provider limits and access restrictions."""
+        ...
+
 
 @frozen
 class Adapter:
@@ -47,6 +91,7 @@ class Adapter:
     source: str
     access: Literal["public-api", "public-form", "public-file", "offline-only", "restricted"]
     limits: str
+    module: str | None = None
 
 
 @frozen
@@ -62,6 +107,7 @@ class Jurisdiction:
     through_year: int | None = None
     adapters: tuple[str, ...] = ()
     children: tuple[Jurisdiction, ...] = ()
+    portals: tuple[Portal, ...] = ()
 
 
 @frozen
@@ -80,6 +126,7 @@ class RecordCheck:
     place: str
     record: RecordType
     adapters: tuple[str, ...]
+    portals: tuple[Portal, ...] = ()
 
 
 @frozen
@@ -107,7 +154,12 @@ class JurisdictionIndex:
         if place not in self.paths or not all(in_window(part, year) for part in self.paths[place]):
             raise ValueError("Use a reviewed jurisdiction ID valid for the evidence date")
         return tuple(
-            RecordCheck(node.id, record, tuple(key for key in node.adapters if record in self.scripts[key].records))
+            RecordCheck(
+                node.id,
+                record,
+                tuple(key for key in node.adapters if record in self.scripts[key].records),
+                tuple(portal for portal in node.portals if record in portal.records and portal_matches_year(portal, year)),
+            )
             for node in self.paths[place]
             for record in RECORD_TYPES
         )
@@ -124,12 +176,27 @@ def in_window(place: Jurisdiction, year: int | None) -> bool:
     return year is None or (place.from_year or 1) <= year <= (place.through_year or 9999)
 
 
+def portal_matches_year(portal: Portal, year: int | None) -> bool:
+    """Select reviewed routing windows, not a promise that every year is online."""
+    return year is None or not portal.years or any(start <= year <= (end or 9999) for start, end in portal.years)
+
+
+def public_https(url: str) -> bool:
+    """Require an HTTPS reference with no embedded credentials."""
+    parsed = urlsplit(url)
+    return parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
+
+
+def python_module_name(module: str) -> bool:
+    """Validate dotted ASCII Python imports independently of localized display names."""
+    return all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", part) and not keyword.iskeyword(part) for part in module.split("."))
+
+
 def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
     """Reject duplicate IDs, escaped paths, invalid dates and dangling script bindings."""
     scripts: dict[str, Adapter] = {}
     for script in registry.adapters:
         path = PurePosixPath(script.path)
-        url = urlsplit(script.source)
         if (
             not script.id
             or script.id in scripts
@@ -138,13 +205,14 @@ def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
             or not path.suffix
             or not script.stages
             or not script.records
-            or url.scheme != "https"
-            or not url.hostname
+            or not public_https(script.source)
+            or (script.module is not None and (path.suffix != ".py" or not python_module_name(script.module)))
             or not script.limits.strip()
         ):
             raise ValueError(f"Invalid jurisdiction script metadata: {script.id}")
         scripts[script.id] = script
     paths: dict[str, tuple[Jurisdiction, ...]] = {}
+    portal_ids: set[str] = set()
 
     def visit(node: Jurisdiction, parent: tuple[Jurisdiction, ...]) -> None:
         if (
@@ -158,6 +226,19 @@ def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
             or not set(node.adapters) <= scripts.keys()
         ):
             raise ValueError(f"Invalid jurisdiction or unknown adapter: {node.id}")
+        for portal in node.portals:
+            if (
+                not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", portal.id)
+                or portal.id in portal_ids
+                or not portal.authority.strip()
+                or not public_https(portal.url)
+                or not portal.records
+                or len(set(portal.records)) != len(portal.records)
+                or not portal.limits.strip()
+                or any(not 1 <= start <= (end if end is not None else 9999) <= 9999 for start, end in portal.years)
+            ):
+                raise ValueError(f"Invalid official portal metadata: {portal.id}")
+            portal_ids.add(portal.id)
         paths[node.id] = (*parent, node)
         for child in node.children:
             visit(child, paths[node.id])

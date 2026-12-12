@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const scope of ['all', 'ancestors', 'nearby']) {
-  test(`Share and PNG are aligned at the right of the ${scope} plot toolbar`, async ({ page }) => {
+  test(`Share and PNG are anchored above the ${scope} plot filters`, async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { value: {
         writeText: async (value: string) => { document.documentElement.dataset.copiedLink = value; },
@@ -16,17 +16,17 @@ for (const scope of ['all', 'ancestors', 'nearby']) {
     const geometry = await group.evaluate(group => {
       const [png, share] = group.querySelectorAll('button');
       const pngBox = png.getBoundingClientRect(), shareBox = share.getBoundingClientRect();
-      const toolbar = group.parentElement!;
-      const toolbarRight = toolbar.getBoundingClientRect().right - parseFloat(getComputedStyle(toolbar).paddingRight);
-      const names = toolbar.querySelector('.map-names')!;
+      const heading = group.closest('.view-heading')!;
+      const filters = heading.parentElement!.querySelector('.map-toolbar')!;
+      const headingRight = heading.getBoundingClientRect().right - parseFloat(getComputedStyle(heading).paddingRight);
       return {
         aligned: Math.abs(pngBox.top - shareBox.top) < 1,
         sameSize: pngBox.width === shareBox.width && pngBox.height === shareBox.height,
-        rightAligned: pngBox.right < shareBox.left && Math.abs(toolbarRight - shareBox.right) < 1,
-        followsNames: !!(names.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING),
+        rightAligned: pngBox.right < shareBox.left && Math.abs(headingRight - shareBox.right) < 1,
+        aboveFilters: shareBox.bottom <= filters.getBoundingClientRect().top && !filters.contains(group),
       };
     });
-    expect(geometry).toEqual({ aligned: true, sameSize: true, rightAligned: true, followsNames: true });
+    expect(geometry).toEqual({ aligned: true, sameSize: true, rightAligned: true, aboveFilters: true });
     await expect(png.locator('svg')).toHaveAttribute('width', '15');
     await expect(share.locator('svg')).toHaveAttribute('width', '15');
     await share.click();

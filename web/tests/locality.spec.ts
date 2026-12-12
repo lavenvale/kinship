@@ -15,7 +15,7 @@ test('tree locality is shareable and dims nonmatches without removing connecting
   await expect(plot.locator('.scatterlayer .point[style*="206, 199, 209"]').first()).toBeAttached();
   await expect(plotted).toHaveCount(nodeCount);
   await expect(paths).toHaveCount(edgeCount);
-  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  await page.getByRole('link', { name: 'Kinship home' }).press('Enter');
   await expect(page.getByRole('combobox', { name: 'Color by' })).toHaveValue('');
   await expect(page).not.toHaveURL(/locality-by/);
 });
@@ -47,8 +47,12 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   await page.getByRole('combobox', { name: 'Timeline locality', exact: true }).selectOption('');
   await expect(page).not.toHaveURL(/&locality=lockport/);
   await expect.poll(() => cards.count()).toBeGreaterThan(1);
-  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  // Browser history restores the filtered shared URL; the brand has a separate home action.
+  await page.goBack();
   await expect(page).toHaveURL(route => route.hash === loaded.slice(1));
   await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
+  await page.getByRole('link', { name: 'Kinship home' }).press('Enter');
+  await expect(page).toHaveURL(route => route.hash === '#view=tree&person=tree-proband&scope=all');
+  await expect(page.getByRole('combobox', { name: 'Color by' })).toHaveValue('');
 });

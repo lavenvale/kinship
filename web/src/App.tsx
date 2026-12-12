@@ -14,6 +14,7 @@ import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
 import { TimelineMinimap } from './TimelineMinimap';
+import { useDropdownDismiss } from './useDropdownDismiss';
 import { historyGroups, selectHistory } from './history';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
 import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
@@ -61,7 +62,6 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const [initialPlotHref] = useState(() => route.view === 'library' ? DEFAULT_TREE_HREF : window.location.hash || DEFAULT_TREE_HREF);
   const [plotReset, setPlotReset] = useState(0);
   const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
@@ -94,7 +94,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     return relationshipDisplayKinds.filter(kind => available.has(kind));
   }, [view.edges]);
   const filtersHidden = relationshipKinds.filter(kind => hiddenLinks.includes(kind)).length + hiddenEvidence.length;
-  const relationshipMenu = useRef<HTMLDetailsElement>(null);
+  const { dismiss: dismissRelationshipMenu, ...relationshipMenu } = useDropdownDismiss();
   const workspace = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
@@ -193,15 +193,6 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); window.removeEventListener('resize', updateViewport); };
   }, [defaultDetails, openDirectory]);
 
-  useEffect(() => {
-    const closeMenu = (event: PointerEvent) => {
-      const menu = relationshipMenu.current;
-      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-    };
-    document.addEventListener('pointerdown', closeMenu);
-    return () => document.removeEventListener('pointerdown', closeMenu);
-  }, []);
-
   const selectPerson = useCallback((id: string) => {
     navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: isWideTree(scope) });
     if (compact) setDirectoryVisible(false);
@@ -211,20 +202,23 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     setFocus(0);
     navigate({ ...(isWideTree(scope) ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
   }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
-  const resetPlot = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (isLibrary || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const initial = readRoute(initialPlotHref, defaultDetails);
-    if (window.location.hash !== initialPlotHref) window.location.hash = initialPlotHref;
-    setRoute(initial);
+    if (window.location.hash !== DEFAULT_TREE_HREF) window.location.hash = DEFAULT_TREE_HREF;
+    setRoute(readRoute(DEFAULT_TREE_HREF, defaultDetails));
     setFocus(0);
     setCopied(false);
     setDirectoryVisible(!compact);
     setTimelineDetailsOpen(window.innerWidth > 1000);
     setTrayWidths({ left: 260, right: compact ? 270 : 320 });
-    setFiltersExpanded(Boolean(initial.lifeFilter || initial.cousins || initial.reported));
-    if (relationshipMenu.current) relationshipMenu.current.open = false;
+    setFiltersExpanded(false);
+    dismissRelationshipMenu();
     setPlotReset(value => value + 1);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      workspace.current?.querySelectorAll('aside').forEach(tray => tray.scrollTo(0, 0));
+    });
   };
   const downloadPng = async () => {
     if (!workspace.current || exporting) return;
@@ -251,7 +245,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
     <header className="app-header"><div className="app-header__inner">
-      <a className="brand" href={isLibrary ? DEFAULT_TREE_HREF : initialPlotHref} onClick={resetPlot} aria-label={isLibrary ? "Kinship home" : "Reset Kinship view"}><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
+      <a className="brand" href={DEFAULT_TREE_HREF} onClick={goHome} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} aria-hidden="true" /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
@@ -352,13 +346,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />
-            {relationshipKinds.length > 0 && <details ref={relationshipMenu} className="relationship-display"
-              onKeyDown={event => {
-                if (event.key !== 'Escape' || !event.currentTarget.open) return;
-                event.stopPropagation();
-                event.currentTarget.open = false;
-                event.currentTarget.querySelector('summary')?.focus();
-              }}>
+            {relationshipKinds.length > 0 && <details {...relationshipMenu} className="relationship-display">
               <summary className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
                 Relationship filters{filtersHidden ? ` (${filtersHidden} hidden)` : ''}<ChevronDown size={14} aria-hidden="true" />
               </summary>
@@ -415,7 +403,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
           {route.workLayer && <div className="map-legend" role="group" aria-label="Life's work outline colors">
             <strong>Life's work (node outlines)</strong>
             {Object.entries(workColors).map(([label, color]) => <span key={label}>
-              <i aria-hidden="true" style={{ background: 'transparent', border: `2px solid ${color}` }} />{label}</span>)}
+              <i aria-hidden="true" style={{ background: 'transparent', border: `4px solid ${color}` }} />{label}</span>)}
             <span>No colored outline: no public documented work shown</span>
           </div>}
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>

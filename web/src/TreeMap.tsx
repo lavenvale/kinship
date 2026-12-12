@@ -119,14 +119,14 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
           }
           if (!x.length) continue;
           traces.push({ type: 'scatter', mode: 'lines', x, y, line: {
-            color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : multiple && !dimmed ? 2.0 : 1.4,
+            color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 4.8 : multiple && !dimmed ? 4 : 2.8,
             dash,
           }, hoverinfo: 'skip', name: dash === 'dash' ? 'Cited link across generations' : style.label });
         }
       }
     }
     traces.push({ type: 'scatter', mode: 'markers', x: households.map(row => row.position.x),
-      y: households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: highlight ? '#b2aab7' : plotColors.household },
+      y: households.map(row => row.position.y), marker: { symbol: 'diamond', size: 12, color: highlight ? '#b2aab7' : plotColors.household },
       text: households.map(() => 'Household connector, not a person'), hoverinfo: 'text' });
     const byPlace = people.map(({ person }) => personLocalities(localityObservations.get(person.id) ?? []));
     const byWork = people.map(({ person }) => workLayer ? work.get(person.id) : undefined);
@@ -140,7 +140,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
       hovertext: people.map((row, i) => `${plotText(row.person.name)}<br>${plotText(lifeLabel(row))}<br>${plotText(row.person.status.replaceAll('-', ' '))}${localityMode ? `<br>${plotText(byPlace[i].map(([, name]) => name).join(' · ') || 'No matched locality')}` : ''}${byWork[i] ? `<br>Life's work: ${plotText(byWork[i].roles.join(' · '))}` : ''}`),
       hoverinfo: 'text',
       marker: {
-        size: people.map(row => active && row.person.id === selected ? 24 : 14),
+        size: people.map(row => active && row.person.id === selected ? 48 : 28),
         color: people.map(({ person }, i) => {
           if (localityMode) {
             if (!matches[i]) return '#cec7d1';
@@ -155,7 +155,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
         symbol: people.map(row => row.person.status === 'unresolved' ? 'circle-open' : 'circle'),
         line: {
           color: byWork.map((row, i) => row && matches[i] && (!highlight || highlight.people.has(people[i].person.id)) ? row.color : plotColors.canvas),
-          width: byWork.map((row, i) => row && matches[i] && (!highlight || highlight.people.has(people[i].person.id)) ? 4 : 2),
+          width: byWork.map((row, i) => row && matches[i] && (!highlight || highlight.people.has(people[i].person.id)) ? 8 : 2),
         },
       },
     });

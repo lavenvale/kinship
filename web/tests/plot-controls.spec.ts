@@ -111,3 +111,26 @@ test('hiding ancestry lines leaves the direct ancestor graph in place', async ({
   await expect.poll(countLinks).toBe(originalLinks);
   await expect(browse).toBeEnabled();
 });
+
+test('page actions sit above filters when the toolbar wraps', async ({ page }) => {
+  for (const width of [430, 1050]) {
+    await page.setViewportSize({ width, height: 840 });
+    for (const view of ['tree', 'timeline']) {
+      await page.goto(`/#view=${view}&person=tree-proband&scope=all&details=0`);
+      const toolbar = page.locator('.map-toolbar');
+      const actions = page.locator('.view-heading').getByRole('group', { name: view === 'tree' ? 'Plot actions' : 'Page actions' });
+      await expect(actions.getByRole('button', { name: 'Share', exact: true })).toBeVisible();
+      await expect(actions.getByRole('button', { name: 'Download PNG', exact: true })).toHaveCount(view === 'tree' ? 1 : 0);
+      await expect(toolbar.getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
+      const actionBounds = await actions.boundingBox();
+      const filterBounds = await toolbar.boundingBox();
+      expect(actionBounds!.y + actionBounds!.height).toBeLessThanOrEqual(filterBounds!.y);
+      const layout = await toolbar.evaluate(node => {
+        const box = node.getBoundingClientRect();
+        return { wraps: getComputedStyle(node).flexWrap === 'wrap',
+          fits: Array.from(node.children).every(child => child.getBoundingClientRect().right <= box.right + 1) };
+      });
+      expect(layout).toEqual({ wraps: true, fits: true });
+    }
+  }
+});

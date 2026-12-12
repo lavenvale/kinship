@@ -68,11 +68,14 @@ def test_exact_name_and_cited_direct_parent_preserve_every_alias(duplicate_famil
 
 @pytest.mark.parametrize("role,verb", [("birth", "Born"), ("death", "Died")])
 def test_disputed_distinct_lifespan_dates_do_not_merge_reused_names(duplicate_family: Topology, role: str, verb: str) -> None:
-    timelines = {
+    timelines: dict[str, tuple[LifeEvent, ...]] = {
         "a": (LifeEvent("1810-02-03", f"{verb} in a recorded location.", "recorded", ["S1"]),),
         "b": (LifeEvent("1810-02-04", f"{verb} in a recorded location.", "disputed", ["S2"]),),
     }
-    register = {key: Lifespan(["S1"], **{f"{role}_year": 1810}) for key in ("a", "b")}
+    register = {
+        key: Lifespan(["S1"], birth_year=1810 if role == "birth" else None, death_year=1810 if role == "death" else None)
+        for key in ("a", "b")
+    }
     assert normalize(duplicate_family, timelines, register) == ()
     assert normalize(duplicate_family, {"a": timelines["a"]}, register)
 

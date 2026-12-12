@@ -1,4 +1,5 @@
 import { LocalityControls } from './LocalityControls';
+import type { TreeNodeSize } from './TreeMap';
 import { indexWork, workColors } from './workLayer';
 import { localityColor, localityIndex, matchesLocalityEvent, multipleLocalitiesColor, unknownLocalityColor } from './locality';
 import { timelineCategory } from './timelineCategories';
@@ -63,6 +64,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
   const [plotReset, setPlotReset] = useState(0);
+  const [nodeSize, setNodeSize] = useState<TreeNodeSize>('medium');
   const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
     [coreArchive, route.view, scope, extendedDepth]);
@@ -302,8 +304,14 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
       </aside>
       <main id="main-content" tabIndex={-1} className={isLibrary ? 'library-main' : isTimeline ? 'history-main' : 'explorer-main'}>
         <div className="view-heading"><div><span className="eyebrow">{isLibrary ? 'FOLLOW THE EVIDENCE' : isTimeline ? 'CONNECTED THROUGH TIME' : 'CONNECTED ACROSS GENERATIONS'}</span><h1>{isLibrary ? 'The records library' : isTimeline ? 'The family timeline' : 'The family tree'}</h1></div>
-          {!isTree && <button type="button" className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
-            onClick={() => void share()}>{copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}</button>}
+          <div className="plot-actions view-actions" role="group" aria-label={isTree ? 'Plot actions' : 'Page actions'} data-viewport-export-ignore>
+            {isTree && <button type="button" className="branch-select plot-action plot-export" aria-label="Download PNG" title="Download PNG"
+              disabled={exporting} onClick={() => void downloadPng()}>
+              <Download size={15} aria-hidden="true" />
+            </button>}
+            <button type="button" className="branch-select plot-action" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+              onClick={() => void share()}>{copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}</button>
+          </div>
           <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
           : isTimeline ? <Timeline key={plotReset} archive={archive} index={index} groups={groups} route={route}
@@ -341,6 +349,13 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                 <option value="recorded">Sources, family reports &amp; inferred links</option><option value="sourced">Sourced links only</option>
               </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
+            <label className="branch-select">Node size
+              <select value={nodeSize} onChange={event => {
+                const value = event.currentTarget.value;
+                setNodeSize(value === 'small' || value === 'large' ? value : 'medium');
+              }}><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </label>
             <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
             <label className="branch-select map-names"><input type="checkbox" checked={route.workLayer ?? false}
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
@@ -377,21 +392,13 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                   onClick={() => navigate({ hiddenLinks: [], hiddenEvidence: [] })}>Show all relationships</button>
               </fieldset>
             </details>}
-            <div className="plot-actions" role="group" aria-label="Plot actions" data-viewport-export-ignore>
-              <button type="button" className="branch-select plot-action plot-export" aria-label="Download PNG" title="Download PNG"
-                disabled={exporting} onClick={() => void downloadPng()}>
-                <Download size={15} aria-hidden="true" />
-              </button>
-              <button type="button" className="branch-select plot-action" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
-                onClick={() => void share()}>{copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}</button>
-            </div>
             {exporting && <span role="status" className="share-status-sr" data-viewport-export-ignore>Preparing PNG…</span>}
             {exportFailed && <span role="alert" className="plot-export-error" data-viewport-export-ignore>
               Couldn’t prepare the PNG. Try again.
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and direct ancestors' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} nodeSize={nodeSize} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}
@@ -403,7 +410,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
           {route.workLayer && <div className="map-legend" role="group" aria-label="Life's work outline colors">
             <strong>Life's work (node outlines)</strong>
             {Object.entries(workColors).map(([label, color]) => <span key={label}>
-              <i aria-hidden="true" style={{ background: 'transparent', border: `4px solid ${color}` }} />{label}</span>)}
+              <i aria-hidden="true" style={{ background: 'transparent', border: `2px solid ${color}` }} />{label}</span>)}
             <span>No colored outline: no public documented work shown</span>
           </div>}
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>

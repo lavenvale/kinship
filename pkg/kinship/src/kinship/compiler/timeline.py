@@ -9,6 +9,7 @@ import unicodedata
 from datetime import date
 
 from attrs import evolve, frozen
+
 from kinship.analysis.history import HistoryEvent, date_window
 from kinship.domain.events import LifeEvent
 

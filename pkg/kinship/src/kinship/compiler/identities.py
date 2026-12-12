@@ -7,6 +7,7 @@ from collections import defaultdict
 from itertools import combinations
 
 from attrs import frozen
+
 from kinship.analysis.history import date_window
 from kinship.compiler.timeline import vital_event_kind
 from kinship.domain.events import LifeEvent, Lifespan

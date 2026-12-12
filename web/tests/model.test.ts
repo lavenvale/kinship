@@ -148,8 +148,42 @@ test('person selection, scope and branch filters never mutate the full archive',
   }
   const maternal = selectView(archive, index, 'tree-proband', 'all', 'maternal-misso-paolini');
   assert.ok(maternal.people.length < archive.people.length);
-  assert.ok(maternal.people.every(row => row.person.branch === 'maternal-misso-paolini'));
+  assert.ok(maternal.people.every(row => ['maternal-misso-paolini', 'both'].includes(row.person.branch)));
   assert.equal(JSON.stringify(archive), before);
+});
+
+test('named branches retain explicitly shared family and existing links, without matching surnames', () => {
+  const row = archive.people[0];
+  const person = (id: string, name: string, branch: string): WebPerson => ({
+    ...row, person: { ...row.person, id, name, branch },
+  });
+  const people = [
+    person('paternal-parent', 'Paternal Parent', 'paternal-doyle'),
+    person('maternal-parent', 'Maternal Parent', 'maternal-misso-paolini'),
+    person('focus', 'Selected Othername', 'both'),
+    person('peer', 'Sibling Othername', 'both'),
+    person('same-name', 'Unrelated Doyle', 'fackler-leads'),
+  ];
+  const parentLink = (a: string, b: string): WebEdge => ({
+    id: a + '/' + b, a, b, kind: 'parent-child', status: 'documented',
+    label: '', basis: 'Synthetic fixture only', date: '', sources: ['S1'],
+  });
+  const edges = [
+    parentLink('paternal-parent', 'focus'),
+    parentLink('paternal-parent', 'peer'),
+    parentLink('maternal-parent', 'focus'),
+  ];
+  const sample = { ...archive, people, edges, households: [] };
+  const fixtureIndex = indexArchive(sample);
+  const paternal = selectView(sample, fixtureIndex, 'focus', 'all', 'paternal-doyle');
+  assert.deepEqual(paternal.people.map(record => record.person.id), ['paternal-parent', 'focus', 'peer']);
+  assert.deepEqual(paternal.edges, edges.slice(0, 2));
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'maternal-misso-paolini')
+    .people.map(record => record.person.id), ['maternal-parent', 'focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'both').people.map(record => record.person.id),
+    ['focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'fackler-leads').people.map(record => record.person.id),
+    ['same-name']);
 });
 
 test('crowded map labels remain contained and nonoverlapping at different zoom scales', () => {

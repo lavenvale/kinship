@@ -79,11 +79,17 @@ export function traverse(adjacency: Map<string, Set<string>>, start: string, dep
   return found;
 }
 
+/** An explicit shared-family label belongs to both main branch views, not research leads. */
+function isInFamilyBranch(personBranch: string, branch: string): boolean {
+  return !branch || personBranch === branch || (personBranch === 'both'
+    && (branch === 'paternal-doyle' || branch === 'maternal-misso-paolini'));
+}
+
 /** Select a view while retaining the full source archive and parallel edge statements. */
 export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, includeReportedAncestors = true) {
   const lineage = scope === 'ancestors' ? traceAncestry(archive, selected, includeReportedAncestors, includeReportedAncestors) : undefined;
   const ids = lineage?.people ?? (isWideTree(scope) ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
-  const people = archive.people.filter(row => ids.has(row.person.id) && (!branch || row.person.branch === branch));
+  const people = archive.people.filter(row => ids.has(row.person.id) && isInFamilyBranch(row.person.branch, branch));
   const visible = new Set(people.map(row => row.person.id));
   // A household or other relationship is not evidence of a biological parent link.
   const households = lineage ? [] : archive.households.filter(group => scope === 'nearby'

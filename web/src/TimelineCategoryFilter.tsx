@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, FileQuestion, Footprints, HeartHandshake, House, MapPinHouse, Shield, Sprout, Sunset, Tags } from 'lucide-react';
 import { timelineCategories } from './timelineCategories.ts';
 import type { TimelineCategory } from './timelineCategories.ts';
+import { useDropdownDismiss } from './useDropdownDismiss';
 import './timeline-categories.css';
 
 const categoryIcons = {
@@ -31,7 +32,8 @@ export function TimelineCategoryFilter({ hidden, available, onChange }: {
   available: ReadonlySet<TimelineCategory>;
   onChange: (hidden: TimelineCategory[]) => void;
 }) {
-  return <details className="timeline-category-filter">
+  const { ref, onKeyDown } = useDropdownDismiss();
+  return <details ref={ref} onKeyDown={onKeyDown} className="timeline-category-filter">
     <summary><Tags size={16} aria-hidden="true" /> Event types
       <span className="quiet-note">{timelineCategories.length - hidden.length}/{timelineCategories.length}</span>
     </summary>

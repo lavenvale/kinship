@@ -1,6 +1,7 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Users } from 'lucide-react';
 import type { WebPerson } from './archive.generated';
+import { useOutsidePointerDismiss } from './useDropdownDismiss';
 import './ancestor-picker.css';
 
 type Props = { label: string; people: readonly WebPerson[]; selected: string; onSelect: (person: string) => void };
@@ -16,6 +17,9 @@ export function AncestorPicker({ label, people, selected, onSelect }: Props) {
   const [search, setSearch] = useState('');
   const [active, setActive] = useState(0);
   const popup = useRef<HTMLUListElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const dismiss = useCallback(() => setOpen(false), []);
+  useOutsidePointerDismiss(container, dismiss, open);
   const selectedName = people.find(row => row.person.id === selected)?.person.name ?? '';
   const matches = useMemo(() => {
     const terms = withoutAccents(search).trim().split(/\s+/).filter(Boolean);
@@ -48,7 +52,7 @@ export function AncestorPicker({ label, people, selected, onSelect }: Props) {
     if (id !== selected) onSelect(id);
   };
 
-  return <div className="ancestor-picker">
+  return <div ref={container} className="ancestor-picker">
     <div className="branch-select ancestor-picker-input">
       <Users size={15} aria-hidden="true" />
       <input type="text" role="combobox" aria-label={label} aria-autocomplete="list"
@@ -56,7 +60,7 @@ export function AncestorPicker({ label, people, selected, onSelect }: Props) {
         aria-activedescendant={open && activeOption ? `${listId}-${activeOption.person.id}` : undefined}
         autoComplete="off" spellCheck={false}
         value={open ? search : selectedName} placeholder="Search people"
-        onFocus={reveal} onClick={reveal} onBlur={() => setOpen(false)}
+        onFocus={reveal} onClick={reveal} onBlur={event => { if (!container.current?.contains(event.relatedTarget)) dismiss(); }}
         onChange={event => { setSearch(event.target.value); setActive(0); setOpen(true); }}
         onKeyDown={event => {
           if (event.key === 'Escape' && open) {

@@ -27,8 +27,9 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('Otto');
+  await expect(page.getByRole('group', { name: 'Timeline filters', exact: true }))
+    .toContainText('1 observation across 1 date group');
   if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
-  await expect(page.getByLabel('Timeline details', { exact: true })).toContainText('1 observation across 1 date group');
   const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
   // The minimap mirrors a moving slice of the reader. On narrow screens the
   // timeline introduction can fill the first viewport before this sole card.

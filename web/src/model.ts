@@ -1,4 +1,4 @@
-import { isInferredParent, traceAncestry } from './kinship.ts';
+import { traceAncestry } from './kinship.ts';
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
 export type Scope = 'nearby' | 'ancestors' | 'all' | 'extended';
@@ -17,8 +17,6 @@ const parentKinds = new Set(['parent-child', 'biological-parent-child', 'adoptiv
   'grandparent-grandchild', 'great-grandparent-great-grandchild', 'lineage']);
 const immediateParents = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child']);
 const immediatePeers = new Set(['sibling', 'half-sibling', 'spouse', 'partner']);
-const marriageKinds = new Set(['spouse', 'former-spouse']);
-const strictEvidence = new Set(['documented', 'transcription-supported']);
 const immediateEvidence = new Set(['documented', 'transcription-supported', 'family-reported']);
 
 function closeFamily(archive: WebArchive, index: Index, selected: string): Set<string> {
@@ -90,23 +88,7 @@ function isInFamilyBranch(personBranch: string, branch: string): boolean {
 /** Select a view while retaining the full source archive and parallel edge statements. */
 export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, includeReportedAncestors = true) {
   const lineage = scope === 'ancestors' ? traceAncestry(archive, selected, includeReportedAncestors, includeReportedAncestors) : undefined;
-  const contextIds = new Set(lineage?.people);
-  const contextEdges = new Set(lineage?.edges);
-  if (lineage) {
-    for (const edge of archive.edges) {
-      if (!index.people.has(edge.a) || !index.people.has(edge.b)) continue;
-      const eligible = (strictEvidence.has(edge.status) && edge.sources.length > 0)
-        || (includeReportedAncestors && (edge.status === 'family-reported'
-          || isInferredParent(edge)));
-      if (!eligible) continue;
-      // Context is one hop from the ancestor set, never a new traversal.
-      if ((marriageKinds.has(edge.kind) && (lineage.people.has(edge.a) || lineage.people.has(edge.b)))
-        || (immediateParents.has(edge.kind) && lineage.people.has(edge.a))) {
-        contextIds.add(edge.a); contextIds.add(edge.b); contextEdges.add(edge.id);
-      }
-    }
-  }
-  const ids = (lineage ? contextIds : undefined) ?? (isWideTree(scope) ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
+  const ids = lineage?.people ?? (isWideTree(scope) ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
   const people = archive.people.filter(row => ids.has(row.person.id) && isInFamilyBranch(row.person.branch, branch));
   const visible = new Set(people.map(row => row.person.id));
   // A household or other relationship is not evidence of a biological parent link.
@@ -114,7 +96,7 @@ export function selectView(archive: WebArchive, index: Index, selected: string, 
     ? group.members.length > 0 && group.members.every(id => visible.has(id)) : group.members.some(id => visible.has(id)));
   for (const group of households) visible.add(group.id);
   const edges = archive.edges.filter(edge => visible.has(edge.a) && visible.has(edge.b)
-    && (!lineage || contextEdges.has(edge.id))
+    && (!lineage || lineage.edges.has(edge.id))
     && (scope !== 'nearby' || (immediateEvidence.has(edge.status)
       && (immediateParents.has(edge.kind) || immediatePeers.has(edge.kind) || edge.kind === 'lineage')) || edge.kind === 'membership'));
   if (isWideTree(scope)) return { people, households, edges };

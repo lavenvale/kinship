@@ -26,8 +26,9 @@ export function TimelineCategoryLabel({ category }: { category: TimelineCategory
   </span>;
 }
 
-export function TimelineCategoryFilter({ hidden, onChange }: {
+export function TimelineCategoryFilter({ hidden, available, onChange }: {
   hidden: readonly TimelineCategory[];
+  available: ReadonlySet<TimelineCategory>;
   onChange: (hidden: TimelineCategory[]) => void;
 }) {
   return <details className="timeline-category-filter">
@@ -37,11 +38,12 @@ export function TimelineCategoryFilter({ hidden, onChange }: {
     <fieldset>
       <legend>Include event types</legend>
       <div className="timeline-category-actions">
-        <button type="button" onClick={() => onChange([])}>Show all types</button>
-        <button type="button" onClick={() => onChange(timelineCategories.map(({ id }) => id))}>Hide all types</button>
+        <button type="button" disabled={!hidden.length} onClick={() => onChange([])}>Show all types</button>
+        <button type="button" disabled={![...available].some(id => !hidden.includes(id))}
+          onClick={() => onChange(timelineCategories.map(({ id }) => id))}>Hide all types</button>
       </div>
       {timelineCategories.map(({ id }) => <label key={id}>
-        <input type="checkbox" checked={!hidden.includes(id)}
+        <input type="checkbox" checked={!hidden.includes(id)} disabled={!available.has(id)}
           onChange={event => onChange(event.currentTarget.checked ? hidden.filter(value => value !== id) : [...hidden, id])} />
         <TimelineCategoryLabel category={id} />
       </label>)}

@@ -49,11 +49,13 @@ personal details to prompts, generated artifacts or commits.
 ## Explorer and study conventions
 
 - Default to **Whole tree**. Keep **Close family** scoped to immediate family,
-  and **Ancestors** following parent links from the selected person; keep
-  family-reported and inferred links distinguishable from records; keep a
-  sourced-only option. Show marriages and direct children of ancestors as
-  context, without traversing through spouses or children as ancestors. One
-  sourced record can establish a wedding link. A second parent inferred from
+  and **Ancestors** showing only the selected person and direct biological
+  ancestors. Keep family-reported and inferred links distinguishable from
+  records, and keep a sourced-only option. Retain an explicit sourced
+  grandparent or great-grandparent link when the intermediate path is unknown.
+  Do not add spouses, adoptive or step relations, or collateral relatives as
+  context. One sourced record can establish a wedding link elsewhere in the
+  explorer. A second parent inferred from
   a dated marriage requires the entire supported birth window within the union
   and no conflicting parent or competing marriage evidence.
   Calculate cousin degree and removal from evidenced parent paths, never from

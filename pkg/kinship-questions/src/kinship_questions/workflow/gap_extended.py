@@ -11,6 +11,7 @@ from kinship_questions.workflow.context import evidence_digest
 if TYPE_CHECKING:
     from kinship.graph.topology import Topology
     from kinship.research.periphery import PeripheralInputs
+
     from kinship_questions.workflow.state import State
 
 DirectedEvidence = tuple[str, str, str, str]
@@ -67,10 +68,10 @@ def reviewed_extended(topology: Topology, state: State, inputs: PeripheralInputs
     known = core | seen
     approved = core | eligible
     links: set[DirectedEvidence] = set()
-    for row in inputs.links:
-        if row.a == row.b or not {row.a, row.b} <= known or {row.a, row.b} <= core or not row.locator.strip():
+    for link in inputs.links:
+        if link.a == link.b or not {link.a, link.b} <= known or {link.a, link.b} <= core or not link.locator.strip():
             raise ValueError("Invalid reviewed Extended relationship")
-        verify(row.source)
-        if row.kind == "parent-child" and row.status in {"documented", "transcription-supported"} and {row.a, row.b} <= approved:
-            links.add((row.a, row.b, row.kind, row.source))
+        verify(link.source)
+        if link.kind == "parent-child" and link.status in {"documented", "transcription-supported"} and {link.a, link.b} <= approved:
+            links.add((link.a, link.b, link.kind, link.source))
     return eligible, links

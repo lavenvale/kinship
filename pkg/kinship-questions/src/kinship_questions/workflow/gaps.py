@@ -7,6 +7,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Literal, TypedDict
 
 from attrs import frozen
+
 from kinship_questions.workflow.context import digest
 from kinship_questions.workflow.gap_extended import DirectedEvidence, reviewed_extended
 from kinship_questions.workflow.privacy import possibly_underage
@@ -14,6 +15,7 @@ from kinship_questions.workflow.privacy import possibly_underage
 if TYPE_CHECKING:
     from kinship.graph.topology import Topology
     from kinship.research.periphery import PeripheralInputs
+
     from kinship_questions.domain.jurisdictions import JurisdictionIndex
     from kinship_questions.workflow.state import State
 
@@ -162,6 +164,9 @@ def gap_jobs(
 
     Returns:
         list[GapJob]: Independent eligible gap jobs in stable identifier and gap order.
+
+    Raises:
+        ValueError: A checkpoint is duplicated or has invalid dating.
     """
     core = {identity.id for identity in topology.people}
     eligible_core = {

@@ -23,10 +23,14 @@ def gap_plan_command(options: Options) -> int:
 
     Returns:
         int: Zero after emitting the offline plan.
+
+    Raises:
+        ValueError: The supplied event year falls outside the supported calendar range.
     """
     from kinship.graph.topology import load_topology
     from kinship.research.periphery import PeripheralInputs
     from kinship.storage.schema import Codec
+
     from kinship_questions.domain.jurisdictions import compile_registry, load_registry
     from kinship_questions.workflow.gaps import SourceCheckpoint, gap_jobs
     from kinship_questions.workflow.state import load_state
@@ -51,6 +55,9 @@ def register_gap_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
 
     Args:
         commands (argparse._SubParsersAction[argparse.ArgumentParser]): Questionnaire command registry.
+
+    Returns:
+        None: The read-only command is registered.
     """
     gaps = commands.add_parser("gap-plan", help="Plan independent missing-parent and missing-child work offline")
     gaps.add_argument("--year", type=int, help="Optional known event year for jurisdiction boundaries")

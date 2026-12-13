@@ -1,3 +1,4 @@
+import type { PlotlyHTMLElement } from 'plotly.js';
 import { LocalityControls } from './LocalityControls';
 import type { TreeNodeSize } from './TreeMap';
 import { indexWork, workColors } from './workLayer';
@@ -27,9 +28,13 @@ import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './workspace-trays.css';
 import './plot-actions.css';
+import './question-graph.css';
 import { WorkspaceTrayHandle } from './WorkspaceTray';
 import type { CSSProperties, MouseEvent } from 'react';
 import type { Route } from './routes';
+import { publicQuestions } from './publicQuestions';
+
+const QuestionGraph = lazy(() => import('./QuestionGraph').then(module => ({ default: module.QuestionGraph })));
 
 const TreeMap = lazy(() => import('./TreeMap').then(module => ({ default: module.TreeMap })));
 
@@ -137,7 +142,10 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const timelineSelection = route.event ? history.find(event => event.id === route.event
     || event.references?.some(reference => reference.id === route.event)) : undefined;
   const timelineYear = route.year ? groups.find(group => group.key === route.year) : undefined;
-  const rightVisible = isTree ? detailsOpen : isTimeline && timelineDetailsOpen;
+  const questionMode = isTree && Boolean(route.questionGraph) && selected.profile.search_allowed;
+  const questions = useMemo(() => questionMode ? publicQuestions(selected, archive) : [], [questionMode, selected, archive]);
+  const questionReturn = useRef<HTMLElement | null>(null);
+  const rightVisible = isTree ? detailsOpen && !questionMode : isTimeline && timelineDetailsOpen;
   const leftLabel = isTimeline ? 'timeline index' : isLibrary ? 'records directory' : 'people directory';
   const rightLabel = isTimeline ? 'timeline details' : 'person details';
   const rightId = isTimeline ? 'timeline-details-tray' : 'person-details-tray';
@@ -149,7 +157,9 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
 
   // URL state owns navigation; typing replaces the current entry instead of flooding browser history.
   const navigate = useCallback((changes: Partial<Route>, replace = false) => {
-    const next = { ...readRoute(window.location.hash, defaultDetails), ...changes };
+    const current = readRoute(window.location.hash, defaultDetails);
+    const leavePerson = changes.person != null && changes.person !== current.person;
+    const next = { ...current, ...(leavePerson ? { questionGraph: false, question: '' } : {}), ...changes };
     const href = routeHref(next);
     if (replace) { window.history.replaceState(null, '', href); setRoute(next); }
     else window.location.hash = href;
@@ -199,6 +209,33 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: isWideTree(scope) });
     if (compact) setDirectoryVisible(false);
   }, [compact, navigate, scope]);
+  const treeQuestionSession = useRef<{ person: string; range?: { x: [number, number]; y: [number, number] } } | null>(null);
+  const showQuestions = useCallback((id: string, trigger?: HTMLElement) => {
+    if (!index.people.get(id)?.profile.search_allowed) return;
+    if (!route.questionGraph) {
+      const plot = workspace.current?.querySelector<PlotlyHTMLElement>('[data-testid=tree-map]');
+      const x = plot?.layout?.xaxis?.range, y = plot?.layout?.yaxis?.range;
+      treeQuestionSession.current = { person: selectedId,
+        range: x && y && typeof x[0] === 'number' && typeof x[1] === 'number' && typeof y[0] === 'number' && typeof y[1] === 'number'
+          ? { x: [x[0], x[1]], y: [y[0], y[1]] } : undefined };
+    }
+    questionReturn.current = trigger ?? questionReturn.current;
+    navigate({ view: 'tree', person: id, questionGraph: true, question: '' });
+  }, [index.people, navigate, route.questionGraph, selectedId]);
+  const returnToTree = () => {
+    const session = treeQuestionSession.current;
+    treeQuestionSession.current = null;
+    navigate({ questionGraph: false, question: '', ...(session && { person: session.person }) });
+    window.requestAnimationFrame(() => {
+      const plot = workspace.current?.querySelector<PlotlyHTMLElement>('[data-testid=tree-map]');
+      if (plot?.layout && session?.range)
+        void import('plotly.js-basic-dist-min').then(({ default: plotly }) =>
+          plotly.relayout(plot, { 'xaxis.range': session.range!.x, 'yaxis.range': session.range!.y }));
+      const target = questionReturn.current;
+      if (target?.isConnected) target.focus();
+      else workspace.current?.querySelector<HTMLElement>('[data-testid=tree-map]')?.focus();
+    });
+  };
   const clearMapSelection = useCallback(() => {
     if (!detailsOpen && !ancestryHighlight) return;
     setFocus(0);
@@ -328,6 +365,9 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                 onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace, year: '', event: '' })} />
               {localityPlace && <span className="quiet-note">Only dated, cited observations in this location.</span>}
             </>} /> : <>
+          {questionMode && <Suspense fallback={<p role="status">Opening research questions...</p>}><QuestionGraph person={selected} archive={archive} questions={questions} activeId={route.question ?? ''}
+            onSelect={question => navigate({ question })} onPerson={showQuestions} onBack={returnToTree} /></Suspense>}
+          <div className="question-tree-shell" hidden={questionMode}>
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree'], ['extended', 'Extended tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
@@ -398,7 +438,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and direct ancestors' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} nodeSize={nodeSize} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} onQuestions={showQuestions} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} nodeSize={nodeSize} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}
@@ -414,9 +454,10 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             <span>No colored outline: no public documented work shown</span>
           </div>}
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
+          </div>
         </>}
       </main>
-      {!isLibrary && <WorkspaceTrayHandle side="right" controls={rightId} label={rightLabel}
+      {!isLibrary && !questionMode && <WorkspaceTrayHandle side="right" controls={rightId} label={rightLabel}
         width={rightWidth} min={trayMin} max={trayMax} open={rightVisible} handleRef={detailToggle}
         onOpen={revealRight} onToggle={rightVisible ? closeRight : revealRight} onWidth={width => resize('right', width)} />}
       {isTimeline && <aside id="timeline-details-tray" className="timeline-details" hidden={!timelineDetailsOpen}
@@ -427,7 +468,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
           <TimelineMinimap workspace={workspace} />
         </div>
       </aside>}
-      {isTree && <Details hidden={!detailsOpen} key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={closeRight} />}
+      {isTree && <Details hidden={!rightVisible} key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={closeRight} onQuestions={showQuestions} />}
     </div>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>

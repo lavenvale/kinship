@@ -14,6 +14,7 @@ import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory
 import type { WebEdge, WebPerson } from '../src/archive.generated';
 import { cousinLabel, cousinsOf, matchesCousin, traceAncestry } from '../src/kinship.ts';
 import { historyGroups, selectHistory } from '../src/history.ts';
+import { publicQuestions } from '../src/publicQuestions.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
 const index = indexArchive(archive);
@@ -612,4 +613,31 @@ test('relationship evidence controls are independent, shareable, and default to 
   const url = routeHref(readRoute(''), { hiddenEvidence: ['inferred'], showAncestorShortcuts: true });
   assert.deepEqual(readRoute(url).hiddenEvidence, ['inferred']);
   assert.equal(readRoute(url).showAncestorShortcuts, true);
+});
+
+test('public question projection omits protected people and cites published facts only', () => {
+  const base = index.people.get('leonard')!;
+  const protectedRow = index.people.get('tree-proband')!;
+  const questions = publicQuestions(base, archive);
+  assert.ok(questions.some(question => question.status === 'open'));
+  assert.ok(questions.some(question => question.status === 'evidence'));
+  const oliver = publicQuestions(index.people.get('oliver-graves-allis')!, archive);
+  assert.ok(oliver.some(question => question.id === 'birth' && question.status === 'answered'));
+  assert.ok(questions.every(question => question.sources.every(id => index.sources.has(id))));
+  assert.ok(questions.every(question => question.related.every(id => index.people.get(id)?.profile.search_allowed)));
+  assert.ok(questions.filter(question => question.status === 'open').every(question => !question.sources.length));
+  assert.deepEqual(publicQuestions(protectedRow, archive), []);
+  const noCitations = publicQuestions(base, { ...archive, sources: [] });
+  assert.ok(noCitations.length > 0 && noCitations.every(question => question.status === 'open'));
+});
+
+test('question graph permalinks preserve tree filters and encode no arbitrary question value', () => {
+  const previous = readRoute('#view=tree&scope=nearby&person=leonard&details=0');
+  const href = routeHref(previous, { questionGraph: true, question: 'birth' });
+  assert.equal(readRoute(href).question, 'birth');
+  assert.equal(readRoute(href).questionGraph, true);
+  assert.equal(readRoute(href).scope, previous.scope);
+  assert.equal(readRoute(href).details, previous.details);
+  assert.equal(readRoute(routeHref(previous, { questionGraph: true, question: '<private-looking value>' })).question, '');
+  assert.equal(readRoute('#view=library&questions=1&question=birth').questionGraph, false);
 });

@@ -406,7 +406,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
   return <div className="map-frame">
     <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') {
       if (questionPopup) setQuestionPopup(null);
-      else if (cardState.current) closeCard(); else onClear();
+      if (cardState.current) closeCard(); else onClear();
     } }}
       aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}${hasHighlightedGap ? 'Dashed links skip generations without identifying intermediate parents. ' : ''}Use the people list or Browse relationships to navigate with a keyboard.`} />
     {failure && <p role="alert" className="map-error">{failure}</p>}
@@ -428,7 +428,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
         style={{ left: `max(8px, min(${questionPopup.x + 9}px, 100% - 288px))`,
           top: `max(8px, min(${questionPopup.y + 9}px, 100% - 100px))` }}
         onKeyDown={event => { if (event.key === 'Escape') {
-          event.stopPropagation(); setQuestionPopup(null); element.current?.focus();
+          event.stopPropagation(); setQuestionPopup(null); onClear(); element.current?.focus();
         } }}>
         <strong>{names.get(selected)}</strong>
         <button type="button" className="branch-select"

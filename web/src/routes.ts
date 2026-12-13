@@ -34,6 +34,8 @@ export type Route = {
   workLayer?: boolean;
   localityPlace?: string;
   hiddenTimelineCategories?: TimelineCategory[];
+  questionGraph?: boolean;
+  question?: string;
 };
 
 /** Decode shareable view state, accepting the original person/doc links and bounded control values. */
@@ -50,6 +52,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
   const lifeFilter = params.get('life');
   const cousins = params.get('cousins') ?? '';
   const isDefaultTree = !hash || hash === DEFAULT_TREE_HREF;
+  const question = params.get('question') ?? '';
   return {
     view: view === 'timeline' ? 'timeline' : view === 'library' || (doc && view !== 'tree') ? 'library' : 'tree',
     person: params.get('person') || 'tree-proband', doc, anchor: params.get('anchor') ?? '',
@@ -69,6 +72,8 @@ export function readRoute(hash: string, defaultDetails = false): Route {
       ? 'sourced' : 'recorded',
     highlighted: params.get('highlight') === '1',
     workLayer: params.get('work') === '1',
+    questionGraph: (view === 'tree' || (!view && !doc)) && params.get('questions') === '1',
+    question: /^[a-z0-9-]{1,80}$/.test(question) ? question : '',
     localityMode: readLocalityMode(params.get('locality-by')),
     localityPlace: readLocalityMode(params.get('locality-by')) ? readLocalityPlace(params.get('locality')) : '',
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
@@ -101,6 +106,10 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.ancestryEvidence === 'sourced') params.set('ancestry', 'sourced');
   if (next.highlighted && next.view === 'tree' && isWideTree(next.scope)) params.set('highlight', '1');
   if (next.view === 'tree' && next.workLayer) params.set('work', '1');
+  if (next.view === 'tree' && next.questionGraph) {
+    params.set('questions', '1');
+    if (next.question && /^[a-z0-9-]{1,80}$/.test(next.question)) params.set('question', next.question);
+  }
   if (next.view !== 'library' && next.localityMode) {
     params.set('locality-by', next.localityMode);
     if (next.localityPlace) params.set('locality', next.localityPlace);

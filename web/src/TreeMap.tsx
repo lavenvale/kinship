@@ -27,6 +27,7 @@ const nodeDimensions = {
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
 type Props = { view: View; unplaced: ReadonlySet<string>; extendedPersonIds: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
+  onQuestions: (id: string, trigger: HTMLElement) => void;
   highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; nodeSize: TreeNodeSize; hiddenLinks: readonly RelationshipDisplayKind[];
   hiddenEvidence: readonly RelationshipEvidenceKind[]; showAncestorShortcuts: boolean;
   localityMode: LocalityMode; localityPlace: string; localityObservations: ReturnType<typeof localityIndex>['byPerson'];
@@ -41,7 +42,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, nodeSize, hiddenLinks, hiddenEvidence, showAncestorShortcuts, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
+export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, onQuestions, highlight, active, focus, viewKey, labels, nodeSize, hiddenLinks, hiddenEvidence, showAncestorShortcuts, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
   const dimensions = nodeDimensions[nodeSize];
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -50,6 +51,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
   const pendingPointer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => { clear.current = onClear; select.current = onSelect; }, [onClear, onSelect]);
   const [failure, setFailure] = useState('');
+  const [questionPopup, setQuestionPopup] = useState<{ id: string; x: number; y: number } | null>(null);
   const people = useMemo(() => view.people.filter(row => !unplaced.has(row.person.id)), [view, unplaced]);
   const unplacedSelection = unplaced.has(selected);
   // Use only plotted evidence to decide whether a shortcut is redundant.
@@ -216,6 +218,10 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
         if (typeof id === 'string') {
           clearTimeout(pendingPointer.current);
           showCard(null);
+          const input = event.points[0];
+          const axes = (div as TouchChart)._fullLayout;
+          setQuestionPopup({ id, x: axes ? axes.xaxis._offset + axes.xaxis.d2p(Number(input.x)) : 8,
+            y: axes ? axes.yaxis._offset + axes.yaxis.d2p(Number(input.y)) : 40 });
           onSelect(id);
         }
       });
@@ -228,7 +234,9 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
   useEffect(() => {
     const div = element.current;
     if (!div) return;
-    const observer = new ResizeObserver(() => { if (div.classList.contains('js-plotly-plot')) void Plotly.Plots.resize(div); });
+    const observer = new ResizeObserver(() => {
+      if (div.clientWidth && div.clientHeight && div.classList.contains('js-plotly-plot')) void Plotly.Plots.resize(div);
+    });
     observer.observe(div);
     return () => { observer.disconnect(); void queue.current.then(() => Plotly.purge(div)); };
   }, []);
@@ -275,7 +283,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
           if (typeof id === 'string' && distance < nearest) { nearest = distance; selectedId = id; }
         }
       }
-      if (selectedId) return { selectedId };
+      if (selectedId) return { selectedId, cursor };
       const { paths, entries, highlight } = geometry.current;
       const projected = new Map([...paths].map(([id, path]) => [id, path.map(project)]));
       const hits = nearbyRelationships(cursor, projected, event.pointerType === 'touch' ? 12 : 5);
@@ -317,10 +325,17 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
         const { selectedId, cursor, ids } = hit(event);
         const applyPointer = () => {
           if (!selectedId && cursor && ids?.length) {
+            setQuestionPopup(null);
             showCard({ ids, x: cursor.x, y: cursor.y, pinned: true });
           } else {
             showCard(null);
-            if (selectedId) select.current(selectedId); else clear.current();
+            if (selectedId && cursor) {
+              setQuestionPopup({ id: selectedId, x: cursor.x, y: cursor.y });
+              select.current(selectedId);
+            } else {
+              setQuestionPopup(null);
+              clear.current();
+            }
           }
         };
         if (event.pointerType === 'touch') {
@@ -389,7 +404,10 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
     ? [...(selectedEntry ? [selectedEntry] : []), ...[...entries.values()].filter(entry => entry !== selectedEntry)]
     : (card?.ids.flatMap(id => entries.has(id) ? [entries.get(id)!] : []) ?? []);
   return <div className="map-frame">
-    <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') { if (cardState.current) closeCard(); else onClear(); } }}
+    <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') {
+      if (questionPopup) setQuestionPopup(null);
+      else if (cardState.current) closeCard(); else onClear();
+    } }}
       aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}${hasHighlightedGap ? 'Dashed links skip generations without identifying intermediate parents. ' : ''}Use the people list or Browse relationships to navigate with a keyboard.`} />
     {failure && <p role="alert" className="map-error">{failure}</p>}
     {!people.length && !unplacedSelection && <div className="map-empty">No people in this view. Choose another branch or search the full archive.</div>}
@@ -405,6 +423,19 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
           else showCard({ ids: [], x: 8, y: 40, pinned: true, browsing: true });
         }}><Network size={17} /></button>
     </div>
+    {questionPopup?.id === selected && !card && people.some(row => row.person.id === selected && row.profile.search_allowed) &&
+      <section className="tree-relationship-card tree-question-popup" aria-label="Person graph actions"
+        style={{ left: `max(8px, min(${questionPopup.x + 9}px, 100% - 288px))`,
+          top: `max(8px, min(${questionPopup.y + 9}px, 100% - 100px))` }}
+        onKeyDown={event => { if (event.key === 'Escape') {
+          event.stopPropagation(); setQuestionPopup(null); element.current?.focus();
+        } }}>
+        <strong>{names.get(selected)}</strong>
+        <button type="button" className="branch-select"
+          onClick={event => onQuestions(selected, event.currentTarget)}>Explore research questions</button>
+        <button type="button" className="close-relationship-card" aria-label="Close person actions"
+          onClick={() => { setQuestionPopup(null); element.current?.focus(); }}>×</button>
+      </section>}
     {card && (cardEntries.length > 0 || card.browsing) && <TreeRelationshipCard entries={cardEntries}
       key={card.browsing ? 'browse' : cardEntries[0]?.edge.id} selectedId={card.ids[0]}
       pinned={card.pinned} browsing={Boolean(card.browsing)}

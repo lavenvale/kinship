@@ -14,10 +14,11 @@ import { personStory } from './personStory';
 import { routeHref } from './routes';
 import type { Route } from './routes';
 
-type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; hidden: boolean; onClose: () => void };
+type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; hidden: boolean; onClose: () => void;
+  onQuestions?: (id: string, trigger: HTMLElement) => void };
 
 /** Keep evidence classifications beside each fact and each navigable source statement. */
-export function Details({ row, archive, index, route, hidden, onClose }: Props) {
+export function Details({ row, archive, index, route, hidden, onClose, onQuestions }: Props) {
   const [timelineOptions, setTimelineOptions] = useState(defaultTimelineRecordPreferences);
   const tab = route.tab;
   const narrative = tab === 'overview' ? personStory(row.profile.summary ?? '', row.lifespan?.note ?? '',
@@ -53,6 +54,8 @@ export function Details({ row, archive, index, route, hidden, onClose }: Props) 
         <PlaceTags places={row.profile.places ?? []} />
         {narrative?.dates && <><h3>About these dates</h3><p><SourceText text={narrative.dates.text} archive={archive} /></p>
           {sourceChips(narrative.dates.citations)}</>}
+        {row.profile.search_allowed && onQuestions && <button type="button" className="branch-select"
+          onClick={event => onQuestions(row.person.id, event.currentTarget)}>Explore research questions</button>}
         {!!row.profile.next_steps?.length && <><h3>Still to discover</h3><ul>{row.profile.next_steps.map(step => <li key={step}>
           <SourceText text={step} archive={archive} />{followupSources(row.person.id, step).map(source =>
             <span key={source.href}> <a className="source-chip followup-source" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}

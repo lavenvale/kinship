@@ -6,7 +6,7 @@ type PlotData = {
   line?: { width?: number };
 };
 
-test('tree node size defaults to Medium and leaves the larger legend unchanged', async ({ page }) => {
+test('tree node size defaults by layout and leaves the larger legend unchanged', async ({ page }, testInfo) => {
   await page.goto('/#view=tree&person=tree-proband&scope=extended&details=0');
   const size = page.getByRole('combobox', { name: 'Node size' });
   const plot = page.getByTestId('tree-map');
@@ -18,8 +18,9 @@ test('tree node size defaults to Medium and leaves the larger legend unchanged',
     return { smallest: Array.isArray(markers) && markers.length ? Math.min(...markers) : 0,
       household: household?.marker?.size, lines };
   });
-  await expect(size).toHaveValue('medium');
-  await expect.poll(measures).toMatchObject({ smallest: 14, household: 6 });
+  const mobile = testInfo.project.name === 'mobile';
+  await expect(size).toHaveValue(mobile ? 'small' : 'medium');
+  await expect.poll(measures).toMatchObject(mobile ? { smallest: 10, household: 4 } : { smallest: 14, household: 6 });
   const { lines } = await measures();
   expect(lines).toContain(1.4);
   expect(Math.max(...lines)).toBeLessThanOrEqual(2.4);
@@ -33,4 +34,18 @@ test('tree node size defaults to Medium and leaves the larger legend unchanged',
       await expect(swatch).toHaveCSS('height', '14px');
     }
   }
+});
+
+test('resizing updates the default without overriding a chosen size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#view=tree&person=tree-proband&scope=extended&details=0');
+  const size = page.getByRole('combobox', { name: 'Node size' });
+  await expect(size).toHaveValue('small');
+
+  await page.setViewportSize({ width: 1000, height: 844 });
+  await expect(size).toHaveValue('medium');
+  await size.selectOption('large');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(size).toHaveValue('large');
 });

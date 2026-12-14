@@ -69,7 +69,6 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
   const [plotReset, setPlotReset] = useState(0);
-  const [nodeSize, setNodeSize] = useState<TreeNodeSize>('medium');
   const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
     [coreArchive, route.view, scope, extendedDepth]);
@@ -79,6 +78,8 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   }, [archive, coreArchive]);
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  const [nodeSizeChoice, setNodeSizeChoice] = useState<TreeNodeSize>();
+  const nodeSize = nodeSizeChoice ?? (compact ? 'small' : 'medium');
   const [directoryVisible, setDirectoryVisible] = useState(!compact);
   const [timelineDetailsOpen, setTimelineDetailsOpen] = useState(() => window.innerWidth > 1000);
   const [trayWidths, setTrayWidths] = useState(() => ({ left: 260, right: compact ? 270 : 320 }));
@@ -392,7 +393,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             <label className="branch-select">Node size
               <select value={nodeSize} onChange={event => {
                 const value = event.currentTarget.value;
-                setNodeSize(value === 'small' || value === 'large' ? value : 'medium');
+                setNodeSizeChoice(value === 'small' || value === 'large' ? value : 'medium');
               }}><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
               <ChevronDown size={14} aria-hidden="true" />
             </label>

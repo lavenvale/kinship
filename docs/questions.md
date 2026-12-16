@@ -2,7 +2,7 @@
 
 `pkg/kinship-questions` applies one catalog to every independent identity in the
 family graph, including disconnected candidates and people in shared households.
-Its current catalog has 86 shared questions, including official business registries,
+Its current catalog has 90 shared questions, including official business registries,
 international jurisdictions, historical medical records, military assignments,
 political activity, political affiliation and organizational records.
 The catalog is extensible; it cannot enumerate every conceivable
@@ -32,6 +32,34 @@ evidence. Answers must distinguish candidate facts from the disputed link and
 record contradictions as well as support. Relationship uncertainty alone does
 not justify a blocked or scope-limited response. Actual access failures and the
 explicit living-person or later-life-spouse exclusions remain separate limits.
+
+## Historical police and sheriff records
+
+The shared catalog separates appointment or election, actual service and rank,
+a role explicitly documented in a court or incident record, and the final
+disposition of a matched proceeding. Check only lawfully open archival sources
+and events dated before January 1, 1975. Work from the police district and
+municipal or county authority at the time, not modern boundaries. Start with
+office rosters, municipal minutes, election returns, oaths, public annual
+reports and relevant court archive finding aids. A finding aid is not an
+inspected record. Never treat a name match, allegation or index entry as proof
+of identity, wrongdoing, or an outcome.
+
+The question queue uses existing reviewed evidence of a deceased identity and
+pre-1975 lifetime; do not look up age or death to qualify a person for this lane.
+Restricted, possibly living, name-only and held profiles stay out of searches.
+An out-of-scope decision is not a search or a negative result. For eligible
+work, distinguish an unavailable collection or ambiguous match from a bounded
+search with no match. Keep allegations, sensitive findings and identifying case
+locators out of the tracked journal, website, graph links and timelines. Record
+only non-sensitive coverage for appointment and service. The two case questions
+appear in the eligible person's CLI list and show commands, but the tracked
+journal accepts only fixed pending or scope markers and no case citations.
+Keep findings, proof and completion for those questions in private research
+notes. The foreground run does not prompt for a tracked case answer or claim
+full completion from a pending marker. The website's question graph continues
+to project already-public evidence and does not read the questionnaire or its
+progress journal.
 
 ## Missing ancestor and descendant pass
 

@@ -30,6 +30,7 @@ export type Route = {
   hiddenLinks: RelationshipDisplayKind[];
   hiddenEvidence: RelationshipEvidenceKind[];
   showAncestorShortcuts: boolean;
+  showUnverifiedLinks?: boolean;
   localityMode?: LocalityMode;
   workLayer?: boolean;
   localityPlace?: string;
@@ -79,6 +80,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
     hiddenEvidence: parseHiddenRelationshipEvidence(params.get('hide-evidence')),
     showAncestorShortcuts: params.get('ancestor-shortcuts') === '1',
+    showUnverifiedLinks: scope === 'extended' && params.get('unverified') === '1',
     hiddenTimelineCategories: params.has('hide-events') ? parseHiddenTimelineCategories(params.get('hide-events')) : undefined,
   };
 }
@@ -92,6 +94,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.branch) params.set('branch', next.branch);
   if (next.depth !== 1) params.set('depth', String(next.depth));
   if (next.scope === 'extended' && next.extendedDepth !== defaultExtendedDepth) params.set('extended-depth', String(next.extendedDepth));
+  if (next.view === 'tree' && next.scope === 'extended' && next.showUnverifiedLinks) params.set('unverified', '1');
   if (!next.labels) params.set('labels', '0');
   if (next.hiddenLinks.length) params.set('hide-links', parseHiddenRelationshipKinds(next.hiddenLinks.join(',')).join(','));
   if (next.hiddenEvidence.length) params.set('hide-evidence', parseHiddenRelationshipEvidence(next.hiddenEvidence.join(',')).join(','));

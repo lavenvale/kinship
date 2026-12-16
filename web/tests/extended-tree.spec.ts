@@ -58,3 +58,32 @@ test('only additional people use the extended-family plot color', async ({ page 
   await expect(legend).toHaveCount(0);
   await expect.poll(colors).toEqual(whole);
 });
+
+
+test('Extended tree can reveal public unverified links and restore the checked view after reload', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=extended&details=0');
+  const optional = page.getByRole('checkbox', { name: 'Show unverified links' });
+  const map = page.getByTestId('tree-map');
+  const researchLayer = () => map.evaluate(element => {
+    const chart = element as HTMLElement & { data?: { customdata?: string[]; line?: { dash?: string } }[] };
+    return {
+      people: chart.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata ?? [],
+      dottedLines: chart.data?.filter(trace => trace.line?.dash === 'dot').length ?? 0,
+    };
+  });
+  await expect(optional).not.toBeChecked();
+  await expect.poll(async () => (await researchLayer()).people.length).toBeGreaterThan(0);
+  const off = await researchLayer();
+  expect(off.dottedLines).toBe(0);
+  expect(off.people).not.toContain('lynde-ellis-1815');
+  await optional.check();
+  await expect(page).toHaveURL(/unverified=1/);
+  await expect.poll(async () => (await researchLayer()).people).toContain('lynde-ellis-1815');
+  await expect.poll(async () => (await researchLayer()).dottedLines).toBeGreaterThan(0);
+  await expect(page.getByText('Unverified / family reported', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(optional).toBeChecked();
+  await optional.uncheck();
+  await expect(page).not.toHaveURL(/unverified=/);
+  await expect.poll(researchLayer).toEqual(off);
+});

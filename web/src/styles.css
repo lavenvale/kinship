@@ -375,6 +375,15 @@ button:hover {
   gap: 12px;
   flex-wrap: wrap;
 }
+.unverified-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 2.75rem;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.unverified-tree-toggle input { accent-color: currentColor; }
 .map-toolbar > * { max-inline-size: 100%; }
 .map-toolbar > label { min-inline-size: 0; }
 .map-toolbar > label > select { min-inline-size: 0; }

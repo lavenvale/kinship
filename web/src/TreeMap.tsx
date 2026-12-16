@@ -29,7 +29,7 @@ type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
 type Props = { view: View; unplaced: ReadonlySet<string>; extendedPersonIds: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
   onQuestions: (id: string, trigger: HTMLElement) => void;
   highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; nodeSize: TreeNodeSize; hiddenLinks: readonly RelationshipDisplayKind[];
-  hiddenEvidence: readonly RelationshipEvidenceKind[]; showAncestorShortcuts: boolean;
+  hiddenEvidence: readonly RelationshipEvidenceKind[]; showAncestorShortcuts: boolean; showUnverifiedLinks: boolean;
   localityMode: LocalityMode; localityPlace: string; localityObservations: ReturnType<typeof localityIndex>['byPerson'];
   workLayer: boolean; work: ReturnType<typeof indexWork> };
 type PlotAxis = { _offset: number; d2p: (value: number) => number };
@@ -42,7 +42,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, onQuestions, highlight, active, focus, viewKey, labels, nodeSize, hiddenLinks, hiddenEvidence, showAncestorShortcuts, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
+export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, onQuestions, highlight, active, focus, viewKey, labels, nodeSize, hiddenLinks, hiddenEvidence, showAncestorShortcuts, showUnverifiedLinks, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
   const dimensions = nodeDimensions[nodeSize];
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -57,7 +57,7 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
   // Use only plotted evidence to decide whether a shortcut is redundant.
   // Hidden relationships do not remove parent nodes or reflow other curves.
   const eligibleEdges = useMemo(() => view.edges.filter(edge => matchesRelationshipDisplay(edge, hiddenLinks)
-    && matchesRelationshipEvidence(edge, hiddenEvidence)), [view.edges, hiddenLinks, hiddenEvidence]);
+    && matchesRelationshipEvidence(edge, hiddenEvidence, showUnverifiedLinks)), [view.edges, hiddenLinks, hiddenEvidence, showUnverifiedLinks]);
   const { paths: allPaths, points } = useMemo(
     () => treeGeometry(people, view.households, eligibleEdges, showAncestorShortcuts),
     [people, view.households, eligibleEdges, showAncestorShortcuts],

@@ -19,7 +19,7 @@ from kinship_questions.workflow.birth import BIRTH_QUESTION
 from kinship_questions.workflow.context import Context, digest, evidence_digest, load_context
 from kinship_questions.workflow.followups import FOLLOWUP_PREFIX, profile_followup, profile_followups
 from kinship_questions.workflow.pdfs import PDF_QUESTION
-from kinship_questions.workflow.privacy import standard_research
+from kinship_questions.workflow.privacy import COURT_QUESTIONS, POLICE_QUESTIONS, police_scope_reason, standard_research
 
 if TYPE_CHECKING:
     pass
@@ -65,13 +65,18 @@ class State:
             for person in self.context.people
             for question in self.questions
             if self.owners.get(question.id, person) == person
-            and (person not in self.context.peripheral or question.id == PDF_QUESTION or self.owners.get(question.id) == person)
+            and (
+                person not in self.context.peripheral
+                or question.id == PDF_QUESTION
+                or question.id in POLICE_QUESTIONS
+                or self.owners.get(question.id) == person
+            )
         )
 
     def research_pairs(self) -> tuple[Key, ...]:
         """Return only work that may be presented to an ordinary researcher."""
         eligible = {person_id for person_id, person in self.context.people.items() if standard_research(person)}
-        return tuple(key for key in self.pairs() if key[0] in eligible)
+        return tuple(key for key in self.pairs() if key[0] in eligible and not police_scope_reason(self.context, *key))
 
     def unresolved(self, *, research_only: bool = False) -> tuple[Key, ...]:
         """
@@ -83,7 +88,9 @@ class State:
         Returns:
             tuple[Key, ...]: All missing, stale or unfinished pairs, oldest updates first.
         """
-        active = self.research_pairs() if research_only else self.pairs()
+        active = (
+            tuple(key for key in self.research_pairs() if key[1] not in COURT_QUESTIONS) if research_only else self.pairs()
+        )
         pairs = [key for key in active if key not in self.current or self.latest[key].response.status not in RESOLVED]
         return tuple(sorted(pairs, key=lambda key: self.latest[key].sequence if key in self.latest else 0))
 
@@ -210,6 +217,12 @@ def load_state(root: Path) -> State:
             response.context_digest != person.digest or response.question_digest != digest(CONVERTER.unstructure(question))
         ):
             continue
+        if question_id in POLICE_QUESTIONS:
+            restriction = police_scope_reason(context, person_id, question_id)
+            if response.status == "scope-limited" and restriction != response.rationale:
+                continue
+            if restriction and response.status not in {"scope-limited", "pending"}:
+                continue
         validate_response(response, context, question, current=False)
         for evidence in response.evidence:
             if evidence.reference not in source_cache:

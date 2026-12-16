@@ -41,6 +41,7 @@ def run_command(options: Options) -> int:
     from kinship_questions.workflow.followups import FOLLOWUP_PREFIX
     from kinship_questions.workflow.marriage import marriage_docket
     from kinship_questions.workflow.mutations import record_responses, synchronize
+    from kinship_questions.workflow.privacy import COURT_QUESTIONS
     from kinship_questions.workflow.state import load_state
 
     root = root_for(options, write=True)
@@ -52,12 +53,17 @@ def run_command(options: Options) -> int:
             state = load_state(root)
         unresolved = state.unresolved(research_only=True)
         if not unresolved:
-            if state.unresolved():
+            pending = state.unresolved()
+            private = {key for key in state.research_pairs() if key[1] in COURT_QUESTIONS}
+            if any(key not in private for key in pending):
                 emit({"type": "incomplete", "next": "scope-review", "progress": CONVERTER.unstructure(state.progress())})
                 return 1
             docket = marriage_docket(root)
             if not docket["complete"]:
                 emit({"type": "incomplete", "next": "marriages", "marriage_research": docket})
+                return 1
+            if pending:
+                emit({"type": "incomplete", "next": "private-research", "progress": CONVERTER.unstructure(state.progress())})
                 return 1
             emit({"type": "complete", "progress": CONVERTER.unstructure(state.progress())})
             LOGGER.info("Every current person/question pair satisfies the completion policy")

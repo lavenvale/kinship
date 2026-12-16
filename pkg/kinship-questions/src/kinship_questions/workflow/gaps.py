@@ -10,7 +10,7 @@ from attrs import frozen
 
 from kinship_questions.workflow.context import digest
 from kinship_questions.workflow.gap_extended import DirectedEvidence, reviewed_extended
-from kinship_questions.workflow.privacy import possibly_underage
+from kinship_questions.workflow.privacy import POLICE_CUTOFF_YEAR, POLICE_QUESTIONS, police_scope_reason, possibly_underage
 
 if TYPE_CHECKING:
     from kinship.graph.topology import Topology
@@ -205,7 +205,10 @@ def gap_jobs(
 
     questions: dict[str, list[str]] = defaultdict(list)
     for person_id, question_id in state.pairs():
-        questions[person_id].append(question_id)
+        if not police_scope_reason(state.context, person_id, question_id) and (
+            question_id not in POLICE_QUESTIONS or year is None or year < POLICE_CUTOFF_YEAR
+        ):
+            questions[person_id].append(question_id)
 
     jobs: list[GapJob] = []
     for person_id in sorted(eligible):
@@ -213,7 +216,13 @@ def gap_jobs(
         context_digest = digest([person.digest, cross_evidence[person_id]]) if cross_evidence[person_id] else person.digest
         if person_id in eligible_extended:
             # Do not mutate or expand the separate peripheral PDF journal.
-            questions[person_id] = [q.id for q in state.questions if state.owners.get(q.id, person_id) == person_id]
+            questions[person_id] = [
+                q.id
+                for q in state.questions
+                if state.owners.get(q.id, person_id) == person_id
+                and not police_scope_reason(state.context, person_id, q.id)
+                and (q.id not in POLICE_QUESTIONS or year is None or year < POLICE_CUTOFF_YEAR)
+            ]
             evidence[person_id].update(person.profile.sources)
         gaps: list[Gap] = []
         if len(parents[person_id]) < 2:

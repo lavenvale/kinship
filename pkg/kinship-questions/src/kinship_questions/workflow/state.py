@@ -88,9 +88,7 @@ class State:
         Returns:
             tuple[Key, ...]: All missing, stale or unfinished pairs, oldest updates first.
         """
-        active = (
-            tuple(key for key in self.research_pairs() if key[1] not in COURT_QUESTIONS) if research_only else self.pairs()
-        )
+        active = tuple(key for key in self.research_pairs() if key[1] not in COURT_QUESTIONS) if research_only else self.pairs()
         pairs = [key for key in active if key not in self.current or self.latest[key].response.status not in RESOLVED]
         return tuple(sorted(pairs, key=lambda key: self.latest[key].sequence if key in self.latest else 0))
 

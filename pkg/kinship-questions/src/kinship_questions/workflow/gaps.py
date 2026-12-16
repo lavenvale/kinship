@@ -205,7 +205,9 @@ def gap_jobs(
 
     questions: dict[str, list[str]] = defaultdict(list)
     for person_id, question_id in state.pairs():
-        if not police_scope_reason(state.context, person_id, question_id) and (question_id not in POLICE_QUESTIONS or year is None or year < POLICE_CUTOFF_YEAR):
+        if not police_scope_reason(state.context, person_id, question_id) and (
+            question_id not in POLICE_QUESTIONS or year is None or year < POLICE_CUTOFF_YEAR
+        ):
             questions[person_id].append(question_id)
 
     jobs: list[GapJob] = []

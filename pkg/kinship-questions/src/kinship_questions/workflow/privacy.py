@@ -89,8 +89,13 @@ def police_scope_reason(context: Context, person_id: str, question_id: str) -> s
     # gate: a deceased-by ceiling is not evidence of age at death.
     if person_id in context.peripheral and (type(birth) is not int or type(earliest_death) is not int or earliest_death - birth <= 18):
         return POLICE_SCOPE_REASON
-    if type(death) is not int or not 1 <= death <= date.today().year or (
-        death >= POLICE_CUTOFF_YEAR and (lifespan.get("estimated_birth") or type(birth) is not int or not 1 <= birth < POLICE_CUTOFF_YEAR)
+    if (
+        type(death) is not int
+        or not 1 <= death <= date.today().year
+        or (
+            death >= POLICE_CUTOFF_YEAR
+            and (lifespan.get("estimated_birth") or type(birth) is not int or not 1 <= birth < POLICE_CUTOFF_YEAR)
+        )
     ):
         return POLICE_SCOPE_REASON
     sources = person.profile.sources if person_id in context.peripheral else lifespan.get("sources")

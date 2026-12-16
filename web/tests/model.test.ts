@@ -672,14 +672,21 @@ test('the Extended research layer changes only display and keeps restricted endp
   assert.equal(matchesRelationshipEvidence(links[1], ['inferred'], true), false);
 });
 
-test('only the Extended tree URL accepts and restores the unverified option', () => {
+test('Extended tree shows unverified links by default and only encodes explicit opt-out', () => {
   const original = readRoute('#scope=extended&extended-depth=2');
-  assert.equal(original.showUnverifiedLinks, false);
-  const enabled = routeHref(original, { showUnverifiedLinks: true });
-  assert.match(enabled, /unverified=1/);
+  assert.equal(original.showUnverifiedLinks, true);
+  const disabled = routeHref(original, { showUnverifiedLinks: false });
+  assert.match(disabled, /unverified=0/);
+  assert.equal(readRoute(disabled).showUnverifiedLinks, false);
+  assert.equal(readRoute(disabled).extendedDepth, 2);
+  const enabled = routeHref(readRoute(disabled), { showUnverifiedLinks: true });
+  assert.doesNotMatch(enabled, /unverified=/);
   assert.equal(readRoute(enabled).showUnverifiedLinks, true);
-  assert.equal(readRoute(enabled).extendedDepth, 2);
-  assert.doesNotMatch(routeHref(readRoute(enabled), { scope: 'all' }), /unverified=/);
-  assert.equal(readRoute('#scope=all&unverified=1').showUnverifiedLinks, false);
-  assert.equal(readRoute('#scope=extended&unverified=anything').showUnverifiedLinks, false);
+  assert.equal(readRoute('#scope=extended&unverified=1').showUnverifiedLinks, true);
+  assert.equal(readRoute('#scope=extended&unverified=anything').showUnverifiedLinks, true);
+  const whole = routeHref(readRoute(disabled), { scope: 'all' });
+  assert.doesNotMatch(whole, /unverified=/);
+  assert.equal(readRoute('#scope=all&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute('#view=timeline&scope=extended&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute(routeHref(readRoute(whole), { scope: 'extended' })).showUnverifiedLinks, true);
 });

@@ -97,7 +97,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const selectedId = selected.person.id;
   const selectedUnplaced = unplaced.has(selectedId);
   const baseView = useMemo(() => selectView(archive, index, selectedId, scope, branch, ancestryEvidence === 'recorded'), [archive, index, selectedId, scope, branch, ancestryEvidence]);
-  const showUnverifiedLinks = scope === 'extended' && route.showUnverifiedLinks === true;
+  const showUnverifiedLinks = scope === 'extended' && route.showUnverifiedLinks !== false;
   const { view, unplaced: plotUnplaced } = useMemo(() => scope === 'extended'
     ? extendedResearchView(baseView, unplaced, showUnverifiedLinks)
     : { view: baseView, unplaced }, [baseView, unplaced, scope, showUnverifiedLinks]);
@@ -386,7 +386,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                 {extendedDepthOptions.map(depth => <option key={depth} value={depth}>{depth}</option>)}
               </select><ChevronDown size={14} aria-hidden="true" />
             </label>}
-            {scope === 'extended' && <label className="unverified-tree-toggle" title="Show existing public leads without treating them as confirmed family">
+            {scope === 'extended' && <label className="branch-select map-toggle" title="Show existing public leads without treating them as confirmed family">
               <input type="checkbox" checked={showUnverifiedLinks} onChange={event => {
                 setFocus(0);
                 navigate({ showUnverifiedLinks: event.target.checked });
@@ -408,8 +408,8 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               }}><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
               <ChevronDown size={14} aria-hidden="true" />
             </label>
-            <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
-            <label className="branch-select map-names"><input type="checkbox" checked={route.workLayer ?? false}
+            <label className="branch-select map-toggle"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
+            <label className="branch-select map-toggle"><input type="checkbox" checked={route.workLayer ?? false}
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />

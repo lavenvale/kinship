@@ -224,6 +224,6 @@ and citations; it does not assign unrelated events to a person's locality.
 Use **Show unverified links** in Extended tree to overlay the archive's already-public
 historical leads. Dotted lines distinguish tentative claims, and open circles
 mark unresolved identities. Undated, unplaced candidates sit in a separate column
-rather than being assigned a generation. The option starts off, is included in
-shared Extended tree links, and never changes the family records or publishes
-private research. Whole tree and Ancestors retain their own evidence settings.
+rather than being assigned a generation. The option starts checked in Extended
+tree. If turned off, shared Extended tree links preserve that choice. It never
+changes the family records or publishes private research. Whole tree and Ancestors retain their own evidence settings.

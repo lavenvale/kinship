@@ -375,15 +375,6 @@ button:hover {
   gap: 12px;
   flex-wrap: wrap;
 }
-.unverified-tree-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-block-size: 2.75rem;
-  font-size: .875rem;
-  cursor: pointer;
-}
-.unverified-tree-toggle input { accent-color: currentColor; }
 .map-toolbar > * { max-inline-size: 100%; }
 .map-toolbar > label { min-inline-size: 0; }
 .map-toolbar > label > select { min-inline-size: 0; }
@@ -448,7 +439,7 @@ button:hover {
 .plot-export { cursor: pointer; }
 .plot-export:disabled { opacity: .55; cursor: wait; }
 .plot-export-error { color: var(--muted); font-size: .75rem; }
-.map-names input {
+.map-toggle input {
   margin: 0;
   accent-color: var(--lv-primary);
 }

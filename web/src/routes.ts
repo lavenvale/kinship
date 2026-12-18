@@ -45,6 +45,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
   const doc = params.get('doc') ?? '';
   const requestedView = params.get('view');
   const view = isOneOf(viewNames, requestedView) ? requestedView : null;
+  const activeView = view === 'timeline' ? 'timeline' : view === 'library' || (doc && view !== 'tree') ? 'library' : 'tree';
   const tab = params.get('tab');
   const scope = params.get('scope');
   const depth = Number(params.get('depth') ?? 1);
@@ -55,7 +56,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
   const isDefaultTree = !hash || hash === DEFAULT_TREE_HREF;
   const question = params.get('question') ?? '';
   return {
-    view: view === 'timeline' ? 'timeline' : view === 'library' || (doc && view !== 'tree') ? 'library' : 'tree',
+    view: activeView,
     person: params.get('person') || 'tree-proband', doc, anchor: params.get('anchor') ?? '',
     tab: isOneOf(detailTabs, tab) ? tab : 'overview',
     scope: isOneOf(treeScopes, scope) ? scope : !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
@@ -80,7 +81,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
     hiddenEvidence: parseHiddenRelationshipEvidence(params.get('hide-evidence')),
     showAncestorShortcuts: params.get('ancestor-shortcuts') === '1',
-    showUnverifiedLinks: scope === 'extended' && params.get('unverified') === '1',
+    showUnverifiedLinks: activeView === 'tree' && scope === 'extended' ? params.get('unverified') !== '0' : undefined,
     hiddenTimelineCategories: params.has('hide-events') ? parseHiddenTimelineCategories(params.get('hide-events')) : undefined,
   };
 }
@@ -94,7 +95,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.branch) params.set('branch', next.branch);
   if (next.depth !== 1) params.set('depth', String(next.depth));
   if (next.scope === 'extended' && next.extendedDepth !== defaultExtendedDepth) params.set('extended-depth', String(next.extendedDepth));
-  if (next.view === 'tree' && next.scope === 'extended' && next.showUnverifiedLinks) params.set('unverified', '1');
+  if (next.view === 'tree' && next.scope === 'extended' && next.showUnverifiedLinks === false) params.set('unverified', '0');
   if (!next.labels) params.set('labels', '0');
   if (next.hiddenLinks.length) params.set('hide-links', parseHiddenRelationshipKinds(next.hiddenLinks.join(',')).join(','));
   if (next.hiddenEvidence.length) params.set('hide-evidence', parseHiddenRelationshipEvidence(next.hiddenEvidence.join(',')).join(','));

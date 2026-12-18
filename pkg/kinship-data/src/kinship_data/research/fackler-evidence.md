@@ -71,3 +71,9 @@ All newly inspected family sources here are in English. No matched German
 original has yet been obtained, so there is no German transcription or English
 translation to present as ancestral evidence. Preserve original spellings such
 as Koch and Lindke when such a record becomes available.
+
+## Lizzie Fackler: original state death-index entry
+
+The [1886 New York State Death Index, printed page 171 (archive leaf n173)](https://archive.org/details/New_York_State_Death_Index_1886/page/n173/mode/1up) lists Lizzie Fackler on the first row of the left column: January 17, 1886, Albion, certificate no. 4013. The entry agrees with the [Mount Albion Cemetery compilation](https://orleans.nygenweb.net/cemeteries/mtalbf.htm) on the date and locality. The [complete index PDF](https://archive.org/download/New_York_State_Death_Index_1886/Reclaim_The_Records_-_New_York_Death_Index_-_1886.pdf) is available from the archive.
+
+The state index is not the full certificate and does not name her parents or state her cause of death. Keep the cemetery compilation as a separate source for the reported family relationships; do not conflate Lizzie with a younger Elizabeth Fackler.

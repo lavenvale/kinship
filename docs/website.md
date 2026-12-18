@@ -217,3 +217,13 @@ named on hover. Selecting a locality emphasizes its matching nodes without
 removing anyone or any connection. In the timeline a location selection
 narrows the cards to observations of the same type with matching date bounds
 and citations; it does not assign unrelated events to a person's locality.
+
+
+### Extended tree research layer
+
+Use **Show unverified links** in Extended tree to overlay the archive's already-public
+historical leads. Dotted lines distinguish tentative claims, and open circles
+mark unresolved identities. Undated, unplaced candidates sit in a separate column
+rather than being assigned a generation. The option starts checked in Extended
+tree. If turned off, shared Extended tree links preserve that choice. It never
+changes the family records or publishes private research. Whole tree and Ancestors retain their own evidence settings.

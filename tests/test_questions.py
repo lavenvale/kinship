@@ -36,6 +36,7 @@ from kinship_questions.storage.catalog import (
 from kinship_questions.storage.journal import atomic_write, read_journal
 from kinship_questions.workflow.context import digest, evidence_digest, traversal
 from kinship_questions.workflow.mutations import put_personal_questions, put_questions, record_responses, synchronize
+from kinship_questions.workflow.privacy import POLICE_QUESTIONS
 from kinship_questions.workflow.revisit import plan_revisit
 from kinship_questions.workflow.seed import seed_retained
 from kinship_questions.workflow.state import load_state
@@ -514,7 +515,9 @@ def test_seed_imports_supported_fields_without_filling_history(archive: Path) ->
     assert len(state.questions) == len(read_catalog(archive))
     assert state.latest[("child", "identity.names")].response.status == "answered"
     assert state.latest[("child", "military.service")].response.status == "pending"
-    assert state.progress().remaining == 3 * len(state.questions) - 6
+    progress = state.progress()
+    assert progress.by_status["scope-limited"] == 3 * len(POLICE_QUESTIONS)
+    assert progress.remaining == 3 * (len(state.questions) - len(POLICE_QUESTIONS)) - 6
     assert seed_retained(archive) == 0
 
 

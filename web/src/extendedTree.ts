@@ -1,4 +1,6 @@
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
+import type { selectView } from './model';
+import { isProvisional } from './treeRelationships.ts';
 
 export const extendedDepthOptions = [1, 2, 3, 4, 5, 6] as const;
 export type ExtendedDepth = typeof extendedDepthOptions[number] | 'all';
@@ -73,4 +75,31 @@ export function withExtendedTree(archive: WebArchive, limit: ExtendedDepth = def
   const usable = (id: string) => base.has(id) || added.has(id);
   const evidence = [...new Set([...adjacent.values()].flat())].filter(edge => usable(edge.a) && usable(edge.b));
   return { ...archive, people: [...archive.people, ...added.values()], edges: [...archive.edges, ...evidence] };
+}
+
+
+type TreeView = ReturnType<typeof selectView>;
+
+/** Display existing public leads without promoting them or changing ancestry or archive data. */
+export function extendedResearchView(view: TreeView, unplaced: ReadonlySet<string>, show: boolean) {
+  const historical = new Set(view.people.filter(row => row.profile.search_allowed).map(row => row.person.id));
+  const edges = view.edges.filter(edge => !isProvisional(edge) || (show && historical.has(edge.a) && historical.has(edge.b)));
+  if (!show) return { view: { ...view, edges }, unplaced };
+
+  // No generational evidence: use a separate column, not a guessed family row.
+  const placed = view.people.filter(row => !unplaced.has(row.person.id));
+  const leads = view.people.filter(row => unplaced.has(row.person.id) && historical.has(row.person.id));
+  if (!leads.length) return { view: { ...view, edges }, unplaced };
+  const positions = [...placed.map(row => row.position), ...view.households.map(row => row.position)];
+  const x = Math.max(0, ...positions.map(point => point.x)) + 600;
+  const top = Math.max(0, ...positions.map(point => point.y));
+  const points = new Map([...leads].sort((a, b) => a.person.id.localeCompare(b.person.id))
+    .map((row, i) => [row.person.id, { x, y: top - i * 140 }]));
+  return {
+    view: { ...view, edges, people: view.people.map(row => {
+      const position = points.get(row.person.id);
+      return position ? { ...row, position } : row;
+    }) },
+    unplaced: new Set([...unplaced].filter(id => !points.has(id))),
+  };
 }

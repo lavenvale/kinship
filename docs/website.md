@@ -47,6 +47,29 @@ mobile directory remain local reading controls.
 - [Complete family timeline](https://tree.aperiodicity.com/#view=timeline).
 - [Observations around 1950](https://tree.aperiodicity.com/#view=timeline&year=1950).
 
+## Public research questions
+
+Select a historical person's marker and choose **Explore research questions** in
+the popup (also available from the person's keyboard-accessible details). A
+focused Plotly diagram shows the person at the center and the already-published
+questions or evidence items around them. Pan or use **Zoom in**, **Zoom out**,
+and **Fit questions** to adjust the view. Select a numbered marker or use the
+equivalent keyboard-accessible question list to inspect the evidence; each registered citation opens the public source
+register.
+
+**Answered** means that the public record supplies an exact, cited value.
+**Evidence found** means that a public, cited observation exists without claiming
+that the whole research question is complete. **Open** labels an existing
+published follow-up. **Unresolved** describes an explicitly uncertain or
+disputed public record. Related-person spokes follow only independently published
+cited relationships or the people an exact, cited record explicitly names.
+Name-only profiles and private questionnaire definitions, reports, and progress
+are not included. The graph is not an inventory of private research or a count
+of remaining work.
+
+The shareable tree URL can reopen the question view and selected public item.
+Use **Back to tree** to close it and restore the previous tree selection and camera.
+
 The **Timeline** tab compiles permitted detailed timelines, lifespan registers,
 and travel records into cards. Each card has its own link, original date expression,
 evidence status, citations and related-person links. Search and branch filters are
@@ -194,3 +217,13 @@ named on hover. Selecting a locality emphasizes its matching nodes without
 removing anyone or any connection. In the timeline a location selection
 narrows the cards to observations of the same type with matching date bounds
 and citations; it does not assign unrelated events to a person's locality.
+
+
+### Extended tree research layer
+
+Use **Show unverified links** in Extended tree to overlay the archive's already-public
+historical leads. Dotted lines distinguish tentative claims, and open circles
+mark unresolved identities. Undated, unplaced candidates sit in a separate column
+rather than being assigned a generation. The option starts checked in Extended
+tree. If turned off, shared Extended tree links preserve that choice. It never
+changes the family records or publishes private research. Whole tree and Ancestors retain their own evidence settings.

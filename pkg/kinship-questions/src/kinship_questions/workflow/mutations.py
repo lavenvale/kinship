@@ -29,6 +29,14 @@ from kinship_questions.storage.catalog import (
     source_catalog_path,
     validate_catalog,
 )
+from kinship_questions.workflow.privacy import (
+    COURT_NEXT_STEP,
+    COURT_PENDING,
+    COURT_QUESTIONS,
+    POLICE_LOCAL_COVERAGE,
+    POLICE_SKIPPED,
+    police_scope_reason,
+)
 from kinship_questions.workflow.state import Key, load_state
 from kinship_questions.workflow.validation import validate_response
 
@@ -56,15 +64,25 @@ def synchronize(root: Path) -> Progress:
         for person_id, question_id in state.pairs():
             if (person_id, question_id) not in state.latest:
                 question = questions[question_id]
+                restriction = police_scope_reason(state.context, person_id, question_id)
+                case_question = question_id in COURT_QUESTIONS
+                findings = (
+                    COURT_PENDING
+                    if case_question
+                    else "No question-specific review has been recorded. Retained local context is available with show."
+                )
+                next_step = COURT_NEXT_STEP if case_question else question.criteria
                 additions.append(
                     Response(
                         person_id,
                         question.id,
                         state.context.people[person_id].digest,
                         digest(CONVERTER.unstructure(question)),
-                        "pending",
-                        "No question-specific review has been recorded. Retained local context is available with show.",
-                        next_step=question.criteria,
+                        "scope-limited" if restriction else "pending",
+                        POLICE_SKIPPED if restriction else findings,
+                        coverage=POLICE_LOCAL_COVERAGE if restriction else "",
+                        rationale=restriction,
+                        next_step="" if restriction else next_step,
                     )
                 )
         append_records(archive, state.history, additions, "kinship-questions:sync")

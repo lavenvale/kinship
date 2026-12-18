@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     pass
 
 from kinship_questions.workflow.mutations import synchronize
-from kinship_questions.workflow.privacy import standard_research
+from kinship_questions.workflow.privacy import COURT_QUESTIONS, standard_research
 from kinship_questions.workflow.state import load_state
 from kinship_questions.workflow.validation import validate_response
 
@@ -64,6 +64,8 @@ def seed_retained(root: Path) -> int:
                 reference, "Existing reviewed profile, its recorded identity scope and next steps.", evidence_digest(archive, reference)
             )
             for question in state.questions:
+                if question.id in COURT_QUESTIONS:
+                    continue  # Sync supplies the only allowed tracked markers.
                 key = (person_id, question.id)
                 if state.owners.get(question.id, person_id) != person_id:
                     continue

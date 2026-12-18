@@ -9,7 +9,12 @@ test('choose the root person of Ancestors and share the result', async ({ page }
   await expect(page.getByRole('option', { name: 'Leonard Fackler' })).toBeVisible();
   await picker.press('Enter');
   await expect(page).toHaveURL(/person=leonard.*scope=ancestors/);
-  await expect(page.getByTestId('tree-map')).toHaveAttribute('aria-label', /showing 5 people/);
+  const plot = page.getByTestId('tree-map');
+  await expect(plot).toHaveAttribute('aria-label', /showing 3 people/);
+  await expect.poll(() => plot.evaluate(element => {
+    const chart = element as HTMLElement & { data?: { customdata?: string[] }[] };
+    return chart.data?.find(trace => trace.customdata?.includes('leonard'))?.customdata?.slice().sort();
+  })).toEqual(['elizabeth-older', 'jonathan-sr', 'leonard']);
   await page.reload();
   await expect(picker).toHaveValue('Leonard Fackler');
 });
@@ -106,8 +111,8 @@ test('the direct-linked Ancestors view includes the proband’s parent paths and
     return chart.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata ?? [];
   });
   await expect.poll(plottedPeople).toEqual(expect.arrayContaining(['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry']));
-  expect(await plottedPeople()).toContain('john-doyle-uncle');
-  expect(await plottedPeople()).toContain('james-wooldridge-sr');
+  expect(await plottedPeople()).not.toContain('john-doyle-uncle');
+  expect(await plottedPeople()).not.toContain('james-wooldridge-sr');
   expect(await plottedPeople()).not.toContain('scott-miller');
   await expect(page.getByText('Provisional / family reported', { exact: true })).toBeVisible();
 
@@ -155,6 +160,13 @@ test('search the existing roots, disambiguate names, and share Earl’s Ancestor
   await expect(page).toHaveURL(/person=earl-james-doyle&scope=ancestors/);
   await expect(picker).toHaveValue('Earl James Doyle');
   await expect(options).toBeHidden();
+  const plottedPeople = () => page.getByTestId('tree-map').evaluate(element => {
+    const chart = element as HTMLElement & { data?: { customdata?: string[] }[] };
+    return chart.data?.find(trace => trace.customdata?.includes('earl-james-doyle'))?.customdata ?? [];
+  });
+  await expect.poll(plottedPeople).toEqual(expect.arrayContaining(['earl-james-doyle', 'john-m-doyle', 'frances-e-doyle']));
+  expect(await plottedPeople()).not.toContain('tree-proband');
+  expect(await plottedPeople()).not.toContain('janet-barry');
   await page.reload();
   await expect(picker).toHaveValue('Earl James Doyle');
   await expect(page.getByTestId('tree-map')).toBeVisible();

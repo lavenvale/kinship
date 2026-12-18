@@ -1,0 +1,23 @@
+.question-explorer { border: 1px solid #d8ccdf; border-radius: 10px; padding: 1rem; margin: .8rem 0; background: #fffafd; }
+.question-explorer-heading h2 { margin: .65rem 0 .25rem; }
+.question-explorer-heading p { margin: 0; }
+.question-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; list-style: none; margin: .75rem 0; padding: 0; }
+.question-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.question-legend i { width: .85rem; height: .85rem; border-radius: 50%; flex: none; }
+.question-legend .question-related-legend { border: 2px solid #79638b; box-sizing: border-box; }
+.question-explorer-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; }
+.question-diagram { width: 100%; min-width: 0; height: clamp(300px, 48vh, 520px); background: #fbf8fc; border-radius: 8px; }
+.question-plot-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .4rem; }
+.question-reader { min-width: 0; overflow-wrap: anywhere; }
+.question-evidence { background: white; border: 1px solid #d8ccdf; border-radius: 8px; padding: .65rem .8rem; }
+.question-evidence h3, .question-evidence p { margin: .35rem 0; }
+.question-index { list-style: none; padding: 0; margin: .5rem 0; }
+.question-index button { display: flex; align-items: start; gap: .5rem; width: 100%; background: transparent; color: inherit; text-align: left; border: 1px solid transparent; border-radius: 5px; padding: .4rem; }
+.question-index button:hover, .question-index button[aria-pressed='true'] { background: #f3edf6; border-color: #d8ccdf; }
+.question-index small { display: block; }
+.question-index-number { border-radius: 99px; color: white; padding: .05rem .4rem; flex: none; }
+.map-frame .tree-question-popup { display: grid; gap: .4rem; max-width: calc(100% - 16px); }
+.tree-question-popup .branch-select { justify-content: center; }
+@media (max-width: 700px) { .question-explorer-body { grid-template-columns: 1fr; } }
+.question-tree-shell:not([hidden]) { display: contents; }
+@media (max-width: 1000px) { .map-frame .tree-question-popup { z-index: 22; } }

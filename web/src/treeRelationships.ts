@@ -20,10 +20,10 @@ export function parseHiddenRelationshipEvidence(value: string | null): Relations
   return relationshipEvidenceKinds.filter(kind => requested.has(kind));
 }
 
-export function matchesRelationshipEvidence(edge: WebEdge, hidden: readonly RelationshipEvidenceKind[]): boolean {
+export function matchesRelationshipEvidence(edge: WebEdge, hidden: readonly RelationshipEvidenceKind[], includeProvisional = false): boolean {
   // Membership is a layout connector, not a supported or inferred claim.
   if (!hidden.length || edge.kind === 'membership') return true;
-  if (edge.status === 'inferred') return !hidden.includes('inferred');
+  if (edge.status === 'inferred' || (includeProvisional && isProvisional(edge))) return !hidden.includes('inferred');
   return !!edge.sources.length && ['documented', 'transcription-supported'].includes(edge.status)
     && !hidden.includes('sourced');
 }

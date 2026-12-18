@@ -1,5 +1,5 @@
 import { localityColor, localityIndex, matchesLocalityEvent, personLocalities } from '../src/locality.ts';
-import { withExtendedTree } from '../src/extendedTree.ts';
+import { extendedResearchView, withExtendedTree } from '../src/extendedTree.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -14,6 +14,7 @@ import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory
 import type { WebEdge, WebPerson } from '../src/archive.generated';
 import { cousinLabel, cousinsOf, matchesCousin, traceAncestry } from '../src/kinship.ts';
 import { historyGroups, selectHistory } from '../src/history.ts';
+import { publicQuestions } from '../src/publicQuestions.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
 const index = indexArchive(archive);
@@ -148,8 +149,42 @@ test('person selection, scope and branch filters never mutate the full archive',
   }
   const maternal = selectView(archive, index, 'tree-proband', 'all', 'maternal-misso-paolini');
   assert.ok(maternal.people.length < archive.people.length);
-  assert.ok(maternal.people.every(row => row.person.branch === 'maternal-misso-paolini'));
+  assert.ok(maternal.people.every(row => ['maternal-misso-paolini', 'both'].includes(row.person.branch)));
   assert.equal(JSON.stringify(archive), before);
+});
+
+test('named branches retain explicitly shared family and existing links, without matching surnames', () => {
+  const row = archive.people[0];
+  const person = (id: string, name: string, branch: string): WebPerson => ({
+    ...row, person: { ...row.person, id, name, branch },
+  });
+  const people = [
+    person('paternal-parent', 'Paternal Parent', 'paternal-doyle'),
+    person('maternal-parent', 'Maternal Parent', 'maternal-misso-paolini'),
+    person('focus', 'Selected Othername', 'both'),
+    person('peer', 'Sibling Othername', 'both'),
+    person('same-name', 'Unrelated Doyle', 'fackler-leads'),
+  ];
+  const parentLink = (a: string, b: string): WebEdge => ({
+    id: a + '/' + b, a, b, kind: 'parent-child', status: 'documented',
+    label: '', basis: 'Synthetic fixture only', date: '', sources: ['S1'],
+  });
+  const edges = [
+    parentLink('paternal-parent', 'focus'),
+    parentLink('paternal-parent', 'peer'),
+    parentLink('maternal-parent', 'focus'),
+  ];
+  const sample = { ...archive, people, edges, households: [] };
+  const fixtureIndex = indexArchive(sample);
+  const paternal = selectView(sample, fixtureIndex, 'focus', 'all', 'paternal-doyle');
+  assert.deepEqual(paternal.people.map(record => record.person.id), ['paternal-parent', 'focus', 'peer']);
+  assert.deepEqual(paternal.edges, edges.slice(0, 2));
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'maternal-misso-paolini')
+    .people.map(record => record.person.id), ['maternal-parent', 'focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'both').people.map(record => record.person.id),
+    ['focus', 'peer']);
+  assert.deepEqual(selectView(sample, fixtureIndex, 'focus', 'all', 'fackler-leads').people.map(record => record.person.id),
+    ['same-name']);
 });
 
 test('crowded map labels remain contained and nonoverlapping at different zoom scales', () => {
@@ -349,21 +384,22 @@ test('map controls reserve only their actual rectangle', () => {
 test('Ancestors includes existing parent testimony unless explicitly filtered to sourced links', () => {
   const view = selectView(archive, index, 'tree-proband', 'ancestors', '');
   const ids = new Set(view.people.map(row => row.person.id));
-  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry',
-    'earl-james-doyle', 'john-m-doyle', 'frances-e-doyle', 'ivan-barry', 'pauline-lewis',
-    'john-misso', 'antina-paolini', 'john-fackler', 'pearl-allis', 'clement-allis', 'ida-mead',
-    'oliver-allis', 'hettie-coy', 'james-allis', 'sarah-wheeler', 'thomas-allis', 'elizabeth-allis']) {
+  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry', 'earl-james-doyle']) {
     assert.ok(ids.has(id), id);
   }
-  assert.ok(ids.has('john-doyle-uncle'), 'a direct child of Janet appears as context');
-  for (const id of ['lindsey-doyle', 'scott-miller', 'frances-father', 'elijah-allis', 'lydia-warren']) {
+  assert.deepEqual(ids, traceAncestry(archive, 'tree-proband', true, true).people);
+  for (const id of ['john-doyle-uncle', 'james-wooldridge-sr', 'lindsey-doyle', 'scott-miller', 'frances-father', 'elijah-allis', 'lydia-warren']) {
     assert.ok(!ids.has(id), id);
   }
   assert.equal(view.households.length, 0);
   assert.deepEqual(new Set(view.edges.filter(edge => edge.b === 'tree-proband').map(edge => edge.status)), new Set(['family-reported']));
-  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'earl-james-doyle' && edge.b === 'janet-barry'));
-  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'clement-allis' && edge.b === 'ida-mead'));
-  assert.ok(!traceAncestry(archive, 'tree-proband', true).people.has('john-doyle-uncle'));
+  assert.ok(view.edges.every(edge => ['parent-child', 'biological-parent-child',
+    'grandparent-grandchild', 'great-grandparent-great-grandchild'].includes(edge.kind)));
+  const earlView = selectView(archive, index, 'earl-james-doyle', 'ancestors', '');
+  assert.deepEqual(new Set(earlView.people.map(row => row.person.id)),
+    new Set(traceAncestry(archive, 'earl-james-doyle', true, true).people));
+  assert.ok(earlView.people.some(row => row.person.id === 'john-m-doyle'));
+  assert.ok(!earlView.people.some(row => ['tree-proband', 'janet-barry'].includes(row.person.id)));
   assert.deepEqual(selectView(archive, index, 'tree-proband', 'ancestors', '', false).people.map(row => row.person.id), ['tree-proband']);
 
   const earlLink = view.edges.filter(edge => edge.a === 'earl-james-doyle' && edge.b === 'doyle-start');
@@ -373,7 +409,7 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   const citedAllis = [...traceAncestry(archive, 'grandmother-link').people];
   assert.ok(citedAllis.includes('thomas-allis'));
   assert.ok(!citedAllis.includes('elijah-allis'));
-  const pearlLink = view.edges.find(edge => edge.a === 'clement-allis' && edge.b === 'pearl-allis');
+  const pearlLink = selectView(archive, index, 'pearl-allis', 'ancestors', '').edges.find(edge => edge.a === 'clement-allis' && edge.b === 'pearl-allis');
   assert.equal(pearlLink?.status, 'documented');
   assert.deepEqual(new Set(pearlLink?.sources), new Set(['S16', 'S25']));
 
@@ -382,6 +418,30 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
+
+test('Ancestors projects upward evidence only, including an explicit gap when the parent is unknown', () => {
+  const seed = archive.people[0]!;
+  const ids = ['root', 'parent', 'grandparent', 'oldest', 'sibling', 'in-law', 'adopter', 'step', 'weak', 'other'];
+  const people = ids.map(id => ({ ...seed, person: { ...seed.person, id } }));
+  const edge = (a: string, b: string, kind: WebEdge['kind'], status: WebEdge['status'] = 'documented'): WebEdge =>
+    ({ id: a + '/' + b, a, b, kind, status, label: '', basis: '', date: '', sources: ['S01'] });
+  const edges = [
+    edge('parent', 'root', 'parent-child'), edge('grandparent', 'parent', 'grandparent-grandchild'),
+    edge('oldest', 'grandparent', 'biological-parent-child'), edge('parent', 'sibling', 'parent-child'),
+    edge('parent', 'in-law', 'spouse'), edge('adopter', 'root', 'adoptive-parent-child'),
+    edge('step', 'parent', 'spouse'), edge('weak', 'root', 'parent-child', 'unresolved'),
+    edge('other', 'sibling', 'biological-parent-child'), edge('root', 'sibling', 'sibling'),
+    edge('other', 'parent', 'spouse'),
+  ];
+  const fixture = { ...archive, people, edges };
+  const indexed = indexArchive(fixture);
+  const rootView = selectView(fixture, indexed, 'root', 'ancestors', '', false);
+  assert.deepEqual(rootView.people.map(row => row.person.id), ['root', 'parent', 'grandparent', 'oldest']);
+  assert.deepEqual(rootView.edges.map(row => row.id), ['parent/root', 'grandparent/parent', 'oldest/grandparent']);
+  const siblingView = selectView(fixture, indexed, 'sibling', 'ancestors', '');
+  assert.deepEqual(siblingView.people.map(row => row.person.id), ['parent', 'grandparent', 'oldest', 'sibling', 'other']);
+  assert.deepEqual(siblingView.edges.map(row => row.id), ['grandparent/parent', 'oldest/grandparent', 'parent/sibling', 'other/sibling']);
 });
 
 test('Ancestors renders an inferred parent in the broad view, but never as sourced or highlighted bloodline', () => {
@@ -553,4 +613,80 @@ test('relationship evidence controls are independent, shareable, and default to 
   const url = routeHref(readRoute(''), { hiddenEvidence: ['inferred'], showAncestorShortcuts: true });
   assert.deepEqual(readRoute(url).hiddenEvidence, ['inferred']);
   assert.equal(readRoute(url).showAncestorShortcuts, true);
+});
+
+test('public question projection omits protected people and cites published facts only', () => {
+  const base = index.people.get('leonard')!;
+  const protectedRow = index.people.get('tree-proband')!;
+  const questions = publicQuestions(base, archive);
+  assert.ok(questions.some(question => question.status === 'open'));
+  assert.ok(questions.some(question => question.status === 'evidence'));
+  const oliver = publicQuestions(index.people.get('oliver-graves-allis')!, archive);
+  assert.ok(oliver.some(question => question.id === 'birth' && question.status === 'answered'));
+  assert.ok(questions.every(question => question.sources.every(id => index.sources.has(id))));
+  assert.ok(questions.every(question => question.related.every(id => index.people.get(id)?.profile.search_allowed)));
+  assert.ok(questions.filter(question => question.status === 'open').every(question => !question.sources.length));
+  assert.deepEqual(publicQuestions(protectedRow, archive), []);
+  const noCitations = publicQuestions(base, { ...archive, sources: [] });
+  assert.ok(noCitations.length > 0 && noCitations.every(question => question.status === 'open'));
+});
+
+test('question graph permalinks preserve tree filters and encode no arbitrary question value', () => {
+  const previous = readRoute('#view=tree&scope=nearby&person=leonard&details=0');
+  const href = routeHref(previous, { questionGraph: true, question: 'birth' });
+  assert.equal(readRoute(href).question, 'birth');
+  assert.equal(readRoute(href).questionGraph, true);
+  assert.equal(readRoute(href).scope, previous.scope);
+  assert.equal(readRoute(href).details, previous.details);
+  assert.equal(readRoute(routeHref(previous, { questionGraph: true, question: '<private-looking value>' })).question, '');
+  assert.equal(readRoute('#view=library&questions=1&question=birth').questionGraph, false);
+});
+
+
+test('the Extended research layer changes only display and keeps restricted endpoints out', () => {
+  const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
+  const person = (id: string, search_allowed: boolean): WebPerson => ({
+    ...seed, person: { ...seed.person, id, status: 'unresolved' },
+    profile: { ...seed.profile, search_allowed },
+  });
+  const core = person('core', true), lead = person('lead', true), restricted = person('restricted', false);
+  const edge = (id: string, b: string, status: WebEdge['status']): WebEdge => ({
+    id, a: 'core', b, kind: 'sibling', status, sources: ['S160'], label: '', basis: '', date: '',
+  });
+  const links = [edge('verified', 'lead', 'documented'), edge('tentative', 'lead', 'unresolved'),
+    edge('private-tentative', 'restricted', 'family-reported')];
+  const view = { people: [core, lead, restricted], households: [], edges: links };
+  const unplaced = new Set(['lead', 'restricted']);
+  const off = extendedResearchView(view, unplaced, false);
+  const on = extendedResearchView(view, unplaced, true);
+  assert.deepEqual(off.view.edges.map(link => link.id), ['verified']);
+  assert.deepEqual(on.view.edges.map(link => link.id), ['verified', 'tentative']);
+  assert.deepEqual([...off.unplaced], ['lead', 'restricted']);
+  assert.deepEqual([...on.unplaced], ['restricted']);
+  assert.deepEqual(on.view.people[0], core);
+  assert.ok(on.view.people[1].position.x > core.position.x);
+  assert.equal(on.view.people[1].person.status, 'unresolved');
+  assert.deepEqual(view.people[1], lead);
+  assert.equal(view.edges.length, 3);
+  assert.equal(matchesRelationshipEvidence(links[1], ['sourced'], true), true);
+  assert.equal(matchesRelationshipEvidence(links[1], ['inferred'], true), false);
+});
+
+test('Extended tree shows unverified links by default and only encodes explicit opt-out', () => {
+  const original = readRoute('#scope=extended&extended-depth=2');
+  assert.equal(original.showUnverifiedLinks, true);
+  const disabled = routeHref(original, { showUnverifiedLinks: false });
+  assert.match(disabled, /unverified=0/);
+  assert.equal(readRoute(disabled).showUnverifiedLinks, false);
+  assert.equal(readRoute(disabled).extendedDepth, 2);
+  const enabled = routeHref(readRoute(disabled), { showUnverifiedLinks: true });
+  assert.doesNotMatch(enabled, /unverified=/);
+  assert.equal(readRoute(enabled).showUnverifiedLinks, true);
+  assert.equal(readRoute('#scope=extended&unverified=1').showUnverifiedLinks, true);
+  assert.equal(readRoute('#scope=extended&unverified=anything').showUnverifiedLinks, true);
+  const whole = routeHref(readRoute(disabled), { scope: 'all' });
+  assert.doesNotMatch(whole, /unverified=/);
+  assert.equal(readRoute('#scope=all&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute('#view=timeline&scope=extended&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute(routeHref(readRoute(whole), { scope: 'extended' })).showUnverifiedLinks, true);
 });

@@ -95,14 +95,42 @@ test('hiding ancestry lines leaves the direct ancestor graph in place', async ({
     const chart = element as HTMLElement & { data: { mode?: string; name?: string }[] };
     return chart.data.flatMap(trace => trace.mode === 'lines' ? [trace.name] : []);
   });
+  await expect.poll(edgeNames).toContain('Ancestry');
+  expect(await edgeNames()).not.toContain('Spouses / partners');
   const originalLinks = await countLinks();
-  await expect.poll(edgeNames).toContain('Spouses / partners');
+  expect(originalLinks).toBeGreaterThan(0);
   await page.locator('.relationship-display summary').click();
   await page.getByRole('checkbox', { name: 'Ancestry', exact: true }).uncheck();
   await expect(page).toHaveURL(/hide-links=ancestry/);
-  await expect.poll(countLinks).toBeLessThan(originalLinks);
-  expect(await countLinks()).toBeGreaterThan(0);
-  await expect.poll(edgeNames).toContain('Spouses / partners');
+  await expect.poll(countLinks).toBe(0);
+  await expect.poll(edgeNames).not.toContain('Ancestry');
   await expect(plot).toHaveAttribute('aria-label', before!);
-  await expect(page.getByRole('button', { name: 'Browse relationships' })).toBeEnabled();
+  const browse = page.getByRole('button', { name: 'Browse relationships' });
+  await expect(browse).toBeDisabled();
+  await page.getByRole('checkbox', { name: 'Ancestry', exact: true }).check();
+  await expect.poll(countLinks).toBe(originalLinks);
+  await expect(browse).toBeEnabled();
+});
+
+test('page actions sit above filters when the toolbar wraps', async ({ page }) => {
+  for (const width of [430, 1050]) {
+    await page.setViewportSize({ width, height: 840 });
+    for (const view of ['tree', 'timeline']) {
+      await page.goto(`/#view=${view}&person=tree-proband&scope=all&details=0`);
+      const toolbar = page.locator('.map-toolbar');
+      const actions = page.locator('.view-heading').getByRole('group', { name: view === 'tree' ? 'Plot actions' : 'Page actions' });
+      await expect(actions.getByRole('button', { name: 'Share', exact: true })).toBeVisible();
+      await expect(actions.getByRole('button', { name: 'Download PNG', exact: true })).toHaveCount(view === 'tree' ? 1 : 0);
+      await expect(toolbar.getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
+      const actionBounds = await actions.boundingBox();
+      const filterBounds = await toolbar.boundingBox();
+      expect(actionBounds!.y + actionBounds!.height).toBeLessThanOrEqual(filterBounds!.y);
+      const layout = await toolbar.evaluate(node => {
+        const box = node.getBoundingClientRect();
+        return { wraps: getComputedStyle(node).flexWrap === 'wrap',
+          fits: Array.from(node.children).every(child => child.getBoundingClientRect().right <= box.right + 1) };
+      });
+      expect(layout).toEqual({ wraps: true, fits: true });
+    }
+  }
 });

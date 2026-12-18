@@ -4,7 +4,7 @@ import type { TreeNodeSize } from './TreeMap';
 import { indexWork, workColors } from './workLayer';
 import { localityColor, localityIndex, matchesLocalityEvent, multipleLocalitiesColor, unknownLocalityColor } from './locality';
 import { timelineCategory } from './timelineCategories';
-import { extendedDepthOptions, readExtendedDepth, withExtendedTree } from './extendedTree';
+import { extendedResearchView, extendedDepthOptions, readExtendedDepth, withExtendedTree } from './extendedTree';
 import { AncestorPicker } from './AncestorPicker';
 import { RelationshipLegend } from './TreeRelationshipCard';
 import "./lavenvale-footer.css";
@@ -69,7 +69,6 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
   const [plotReset, setPlotReset] = useState(0);
-  const [nodeSize, setNodeSize] = useState<TreeNodeSize>('medium');
   const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
     [coreArchive, route.view, scope, extendedDepth]);
@@ -79,6 +78,8 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   }, [archive, coreArchive]);
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  const [nodeSizeChoice, setNodeSizeChoice] = useState<TreeNodeSize>();
+  const nodeSize = nodeSizeChoice ?? (compact ? 'small' : 'medium');
   const [directoryVisible, setDirectoryVisible] = useState(!compact);
   const [timelineDetailsOpen, setTimelineDetailsOpen] = useState(() => window.innerWidth > 1000);
   const [trayWidths, setTrayWidths] = useState(() => ({ left: 260, right: compact ? 270 : 320 }));
@@ -95,7 +96,11 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
   const selectedUnplaced = unplaced.has(selectedId);
-  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, ancestryEvidence === 'recorded'), [archive, index, selectedId, scope, branch, ancestryEvidence]);
+  const baseView = useMemo(() => selectView(archive, index, selectedId, scope, branch, ancestryEvidence === 'recorded'), [archive, index, selectedId, scope, branch, ancestryEvidence]);
+  const showUnverifiedLinks = scope === 'extended' && route.showUnverifiedLinks !== false;
+  const { view, unplaced: plotUnplaced } = useMemo(() => scope === 'extended'
+    ? extendedResearchView(baseView, unplaced, showUnverifiedLinks)
+    : { view: baseView, unplaced }, [baseView, unplaced, scope, showUnverifiedLinks]);
   const relationshipKinds = useMemo(() => {
     const available = new Set(view.edges.map(relationshipStyle));
     return relationshipDisplayKinds.filter(kind => available.has(kind));
@@ -381,6 +386,13 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                 {extendedDepthOptions.map(depth => <option key={depth} value={depth}>{depth}</option>)}
               </select><ChevronDown size={14} aria-hidden="true" />
             </label>}
+            {scope === 'extended' && <label className="branch-select map-toggle" title="Show existing public leads without treating them as confirmed family">
+              <input type="checkbox" checked={showUnverifiedLinks} onChange={event => {
+                setFocus(0);
+                navigate({ showUnverifiedLinks: event.target.checked });
+              }} />
+              Show unverified links
+            </label>}
             {!isWideTree(scope) && <AncestorPicker label={scope === 'ancestors' ? 'Ancestor root' : 'Close family root'} people={ancestryRoots} selected={selectedId}
               onSelect={person => { setFocus(0); navigate({ person, branch: '', query: '', tab: 'overview' }); }} />}
             {scope === 'ancestors' && <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
@@ -392,12 +404,12 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             <label className="branch-select">Node size
               <select value={nodeSize} onChange={event => {
                 const value = event.currentTarget.value;
-                setNodeSize(value === 'small' || value === 'large' ? value : 'medium');
+                setNodeSizeChoice(value === 'small' || value === 'large' ? value : 'medium');
               }}><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
               <ChevronDown size={14} aria-hidden="true" />
             </label>
-            <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
-            <label className="branch-select map-names"><input type="checkbox" checked={route.workLayer ?? false}
+            <label className="branch-select map-toggle"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
+            <label className="branch-select map-toggle"><input type="checkbox" checked={route.workLayer ?? false}
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />
@@ -422,7 +434,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                     if (event.target.checked) next.delete(kind); else next.add(kind);
                     navigate({ hiddenEvidence: relationshipEvidenceKinds.filter(option => next.has(option)) });
                   }} />
-                  <span>{kind === 'sourced' ? 'Sourced connections' : 'Inferred connections'}</span>
+                  <span>{kind === 'sourced' ? 'Sourced connections' : scope === 'extended' ? 'Unverified connections' : 'Inferred connections'}</span>
                 </label>)}
                 <label><input type="checkbox" checked={showAncestorShortcuts}
                   onChange={event => navigate({ showAncestorShortcuts: event.target.checked })} />
@@ -438,7 +450,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and direct ancestors' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} onQuestions={showQuestions} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} nodeSize={nodeSize} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={plotUnplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} onQuestions={showQuestions} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} nodeSize={nodeSize} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} showUnverifiedLinks={showUnverifiedLinks} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? `${extendedDepth}:${showUnverifiedLinks}` : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}
@@ -446,7 +458,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             <span><i style={{ background: unknownLocalityColor }} />No matched locality</span>
             <span><i style={{ background: multipleLocalitiesColor }} />Multiple or differing recorded places</span>
             {localityPlace && <span><i style={{ background: localityColor(localityPlace) }} />{localities.places.find(([id]) => id === localityPlace)?.[1]} · other nodes dimmed, connections retained</span>}
-          </> : <><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span>{scope === 'extended' && <span><i style={{ background: plotColors.extendedPerson }} />Extended family</span>}</>}<RelationshipLegend /><span><i className="uncertain-line" />Provisional / family reported</span></div>
+          </> : <><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span>{scope === 'extended' && <span><i style={{ background: plotColors.extendedPerson }} />Extended family</span>}</>}<RelationshipLegend />{(scope !== 'extended' || showUnverifiedLinks) && <span><i className="uncertain-line" />{scope === 'extended' ? 'Unverified / family reported' : 'Provisional / family reported'}</span>}{showUnverifiedLinks && <span>Open circles: unresolved identities; the side column has no assigned generation.</span>}</div>
           {route.workLayer && <div className="map-legend" role="group" aria-label="Life's work outline colors">
             <strong>Life's work (node outlines)</strong>
             {Object.entries(workColors).map(([label, color]) => <span key={label}>

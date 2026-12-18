@@ -13,7 +13,17 @@ from kinship_questions.exceptions import QuestionError
 from kinship_questions.workflow.birth import BIRTH_QUESTION, validate_birth_coverage
 from kinship_questions.workflow.context import Context, digest, evidence_digest
 from kinship_questions.workflow.pdfs import PDF_QUESTION, validate_pdf_coverage
-from kinship_questions.workflow.privacy import standard_research
+from kinship_questions.workflow.privacy import (
+    COURT_NEXT_STEP,
+    COURT_PENDING,
+    COURT_QUESTIONS,
+    POLICE_LOCAL_COVERAGE,
+    POLICE_QUESTIONS,
+    POLICE_SCOPE_REASON,
+    POLICE_SKIPPED,
+    police_scope_reason,
+    standard_research,
+)
 
 if TYPE_CHECKING:
     pass
@@ -51,10 +61,23 @@ def validate_response(response: Response, context: Context, question: Question, 
         raise QuestionError("Historical research is outside this person's recorded scope")
     if current and not standard_research(person) and response.status not in {"pending", "blocked", "scope-limited"}:
         raise QuestionError("Private adult research cannot be stored in the tracked questionnaire journal")
+    police_restriction = police_scope_reason(context, response.person_id, question.id) if current else ""
+    if question.id in COURT_QUESTIONS:
+        marker = (response.status, response.findings, response.coverage, response.rationale, response.next_step)
+        allowed = {
+            ("pending", COURT_PENDING, "", "", COURT_NEXT_STEP),
+            ("scope-limited", POLICE_SKIPPED, POLICE_LOCAL_COVERAGE, POLICE_SCOPE_REASON, ""),
+        }
+        if response.evidence or marker not in allowed:
+            raise QuestionError("Court and incident findings belong only in private research notes")
+    if police_restriction and response.status not in {"pending", "scope-limited"}:
+        raise QuestionError("This historically restricted question is outside the person's recorded scope")
     if response.status == "scope-limited":
-        if not restricted or response.rationale != person.profile.reason:
+        reason = police_restriction or (person.profile.reason if restricted else "")
+        if (current or question.id not in POLICE_QUESTIONS) and (not reason or response.rationale != reason):
             raise QuestionError("Scope-limited requires the exact existing restriction reason")
-    if response.status in RESOLVED and (not response.evidence or not response.coverage.strip()):
+    local_police_scope = question.id in POLICE_QUESTIONS and response.status == "scope-limited"
+    if response.status in RESOLVED and ((not response.evidence and not local_police_scope) or not response.coverage.strip()):
         raise QuestionError("Resolved responses require reviewed evidence and actual coverage")
     if response.status in {"dead-end", "not-applicable", "scope-limited"} and not response.rationale.strip():
         raise QuestionError("This disposition requires an explicit rationale")

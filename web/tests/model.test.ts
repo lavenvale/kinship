@@ -1,5 +1,5 @@
 import { localityColor, localityIndex, matchesLocalityEvent, personLocalities } from '../src/locality.ts';
-import { withExtendedTree } from '../src/extendedTree.ts';
+import { extendedResearchView, withExtendedTree } from '../src/extendedTree.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -640,4 +640,53 @@ test('question graph permalinks preserve tree filters and encode no arbitrary qu
   assert.equal(readRoute(href).details, previous.details);
   assert.equal(readRoute(routeHref(previous, { questionGraph: true, question: '<private-looking value>' })).question, '');
   assert.equal(readRoute('#view=library&questions=1&question=birth').questionGraph, false);
+});
+
+
+test('the Extended research layer changes only display and keeps restricted endpoints out', () => {
+  const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
+  const person = (id: string, search_allowed: boolean): WebPerson => ({
+    ...seed, person: { ...seed.person, id, status: 'unresolved' },
+    profile: { ...seed.profile, search_allowed },
+  });
+  const core = person('core', true), lead = person('lead', true), restricted = person('restricted', false);
+  const edge = (id: string, b: string, status: WebEdge['status']): WebEdge => ({
+    id, a: 'core', b, kind: 'sibling', status, sources: ['S160'], label: '', basis: '', date: '',
+  });
+  const links = [edge('verified', 'lead', 'documented'), edge('tentative', 'lead', 'unresolved'),
+    edge('private-tentative', 'restricted', 'family-reported')];
+  const view = { people: [core, lead, restricted], households: [], edges: links };
+  const unplaced = new Set(['lead', 'restricted']);
+  const off = extendedResearchView(view, unplaced, false);
+  const on = extendedResearchView(view, unplaced, true);
+  assert.deepEqual(off.view.edges.map(link => link.id), ['verified']);
+  assert.deepEqual(on.view.edges.map(link => link.id), ['verified', 'tentative']);
+  assert.deepEqual([...off.unplaced], ['lead', 'restricted']);
+  assert.deepEqual([...on.unplaced], ['restricted']);
+  assert.deepEqual(on.view.people[0], core);
+  assert.ok(on.view.people[1].position.x > core.position.x);
+  assert.equal(on.view.people[1].person.status, 'unresolved');
+  assert.deepEqual(view.people[1], lead);
+  assert.equal(view.edges.length, 3);
+  assert.equal(matchesRelationshipEvidence(links[1], ['sourced'], true), true);
+  assert.equal(matchesRelationshipEvidence(links[1], ['inferred'], true), false);
+});
+
+test('Extended tree shows unverified links by default and only encodes explicit opt-out', () => {
+  const original = readRoute('#scope=extended&extended-depth=2');
+  assert.equal(original.showUnverifiedLinks, true);
+  const disabled = routeHref(original, { showUnverifiedLinks: false });
+  assert.match(disabled, /unverified=0/);
+  assert.equal(readRoute(disabled).showUnverifiedLinks, false);
+  assert.equal(readRoute(disabled).extendedDepth, 2);
+  const enabled = routeHref(readRoute(disabled), { showUnverifiedLinks: true });
+  assert.doesNotMatch(enabled, /unverified=/);
+  assert.equal(readRoute(enabled).showUnverifiedLinks, true);
+  assert.equal(readRoute('#scope=extended&unverified=1').showUnverifiedLinks, true);
+  assert.equal(readRoute('#scope=extended&unverified=anything').showUnverifiedLinks, true);
+  const whole = routeHref(readRoute(disabled), { scope: 'all' });
+  assert.doesNotMatch(whole, /unverified=/);
+  assert.equal(readRoute('#scope=all&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute('#view=timeline&scope=extended&unverified=0').showUnverifiedLinks, undefined);
+  assert.equal(readRoute(routeHref(readRoute(whole), { scope: 'extended' })).showUnverifiedLinks, true);
 });

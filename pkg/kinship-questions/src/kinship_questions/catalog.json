@@ -406,6 +406,34 @@
     "scope": "historical"
   },
   {
+    "id": "police.appointment",
+    "topic": "police",
+    "prompt": "Which openly archived record shows a police or sheriff appointment, election, oath or commission before 1975?",
+    "criteria": "Check the police district, municipal and county authority as it existed at the time. Look for official municipal minutes, election returns, oaths, appointments or commission registers. Distinguish election or appointment from taking office and actual service. Use only lawful open archival records and events dated before 1975-01-01; retain exact locators and bounded coverage, do not search restricted collections. Corroborate identity beyond the name with dated jurisdiction, associates or comparable independent identifiers; keep ambiguity unresolved and do not create a person or relationship link from a name alone. Keep allegations, sensitive details and identifying case locators out of tracked answers and public outputs; retain only a non-sensitive scope or coverage summary there.",
+    "scope": "historical"
+  },
+  {
+    "id": "police.service",
+    "topic": "police",
+    "prompt": "What pre-1975 police or sheriff service can be documented for this person?",
+    "criteria": "Check public rosters, directories, annual reports and agency or municipal archives. Retain agency, rank or duty, jurisdiction and supported start/end dates with precision and conflicts; distinguish a roster sighting from continuous service. Use only lawful open archival records and events dated before 1975-01-01; retain exact locators and bounded coverage, do not search restricted collections. Corroborate identity beyond the name with dated jurisdiction, associates or comparable independent identifiers; keep ambiguity unresolved and do not create a person or relationship link from a name alone. Keep allegations, sensitive details and identifying case locators out of tracked answers and public outputs; retain only a non-sensitive scope or coverage summary there.",
+    "scope": "historical"
+  },
+  {
+    "id": "police.document-role",
+    "topic": "police",
+    "prompt": "Does a publicly archived pre-1975 court or incident record document a role for this person?",
+    "criteria": "Distinguish official, witness, complainant, victim and party roles from a mere mention, allegation, index entry or namesake. A documented role neither establishes misconduct nor answers the separate disposition question. Use only lawful open archival records and events dated before 1975-01-01; retain exact locators and bounded coverage, do not search restricted collections. Corroborate identity beyond the name with dated jurisdiction, associates or comparable independent identifiers; keep ambiguity unresolved and do not create a person or relationship link from a name alone. Keep allegations, sensitive details and identifying case locators out of tracked answers and public outputs; retain only a non-sensitive scope or coverage summary there.",
+    "scope": "historical"
+  },
+  {
+    "id": "police.disposition",
+    "topic": "police",
+    "prompt": "Does a pre-1975 final court entry establish the outcome of an independently matched historical proceeding?",
+    "criteria": "Distinguish filed allegations or initial proceedings from a verified judgment, dismissal, acquittal or other final disposition. A missing disposition is unknown, not evidence of guilt, innocence, or no case. Use only lawful open archival records and events dated before 1975-01-01; retain exact locators and bounded coverage, do not search restricted collections. Corroborate identity beyond the name with dated jurisdiction, associates or comparable independent identifiers; keep ambiguity unresolved and do not create a person or relationship link from a name alone. Keep allegations, sensitive details and identifying case locators out of tracked answers and public outputs; retain only a non-sensitive scope or coverage summary there.",
+    "scope": "historical"
+  },
+  {
     "id": "life.newspapers",
     "topic": "life",
     "prompt": "What contemporaneous newspaper reports concern this person?",

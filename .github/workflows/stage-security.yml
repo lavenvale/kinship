@@ -23,7 +23,7 @@ jobs:
         # https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9
         # Remove after upgrading the lockfile; fail closed on January 9, 2027 (UTC).
         run: |
-          if [[ "$(date -u +%Y%m%d)" < "20270109" ]]; then
+          if [[ "$(date -u +%Y%m%d)" -lt 20270109 ]]; then
             pip-audit --local --skip-editable --ignore-vuln CVE-2026-137940
           else
             pip-audit --local --skip-editable

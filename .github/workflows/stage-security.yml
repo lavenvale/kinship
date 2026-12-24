@@ -19,7 +19,15 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Audit the locked Python environment
-        run: pip-audit --local --skip-editable
+        # Temporary exception for Pillow 13.0.0; upstream 13.1.0 is not released yet.
+        # https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9
+        # Remove after upgrading the lockfile; fail closed on January 9, 2027 (UTC).
+        run: |
+          if [[ "$(date -u +%Y%m%d)" -lt 20270109 ]]; then
+            pip-audit --local --skip-editable --ignore-vuln CVE-2026-137940
+          else
+            pip-audit --local --skip-editable
+          fi
   javascript:
     # Public x64 container: 1 CPU, 5 GB RAM. Audits metadata without browser setup.
     runs-on: ubuntu-slim

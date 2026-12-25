@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "harriet-blissett",
+    "question_id": "vital.death-record",
+    "context_digest": "71f315c2291d35f1cd8e9b5c3c3fd957eaf633f2fab14eaab17d38f8dbcb96a7",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "L200 frames n740\u2013742, printed pp. 782\u2013784, visually inspected; severe fading obscures target and certificate digits.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-archive-limitations.md",
+        "sha256": "d6b26b33a0c9a1939d8d9f30aa277daa866540ce3a4c3adb652ae7b20e365a45",
+        "detail": "Original index frames n740\u2013742."
+      }
+    ],
+    "coverage": "Original index frames n740\u2013742.",
+    "next_step": "Consult local register or readable copy; exact date from S67.",
+    "rationale": "",
+    "expected_revision": 30408
+  },
+  {
+    "person_id": "harriet-blissett",
+    "question_id": "vital.obituary",
+    "context_digest": "71f315c2291d35f1cd8e9b5c3c3fd957eaf633f2fab14eaab17d38f8dbcb96a7",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "status": "partial",
+    "findings": "S67 transcription names January 29, 1942 Lyndonville Enterprise; original issue has not been inspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-archive-limitations.md",
+        "sha256": "d6b26b33a0c9a1939d8d9f30aa277daa866540ce3a4c3adb652ae7b20e365a45",
+        "detail": "Direct retrieval of S67 newspaper transcription."
+      }
+    ],
+    "coverage": "Direct retrieval of S67 newspaper transcription.",
+    "next_step": "Retrieve January 29 issue from Yates Community Library microfilm.",
+    "rationale": "",
+    "expected_revision": 30410
+  },
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "vital.death-record",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "1956 OCR no reliable match; n850 and n880 incomplete, n870 and n900 did not establish match.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-archive-limitations.md",
+        "sha256": "d6b26b33a0c9a1939d8d9f30aa277daa866540ce3a4c3adb652ae7b20e365a45",
+        "detail": "1956 OCR and four sample frames, not whole group."
+      }
+    ],
+    "coverage": "1956 OCR and four sample frames, not whole group.",
+    "next_step": "Locate complete readable L200 group or local death register.",
+    "rationale": "",
+    "expected_revision": 30870
+  },
+  {
+    "person_id": "floyd-barry",
+    "question_id": "vital.death-date",
+    "context_digest": "5de693e8d5af58e1cc86f17cb66dc48796e4bfa50bdf02e9a184fe2869aa3ba8",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "S65 reports 1968; bounded NY DOH query BARRY + FLOYD prefix in 1968 yielded zero rows.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-archive-limitations.md",
+        "sha256": "d6b26b33a0c9a1939d8d9f30aa277daa866540ce3a4c3adb652ae7b20e365a45",
+        "detail": "NY DOH vafa-pf2s exact surname and first-name prefix, year 1968."
+      }
+    ],
+    "coverage": "NY DOH vafa-pf2s exact surname and first-name prefix, year 1968.",
+    "next_step": "Inspect August 1968 notice and civil register.",
+    "rationale": "",
+    "expected_revision": 32697
+  }
+]

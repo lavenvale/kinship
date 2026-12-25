@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "residence.census",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "Original 1850 Yates family 307 directly confirms adult household entry, age 28.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Review additional census years and original local records.",
+    "rationale": "",
+    "expected_revision": 52027
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "work.occupations",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "Original census records farmer by ditto marks.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Locate deed or dated directory for corroboration.",
+    "rationale": "",
+    "expected_revision": 33779
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "property.land",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1850 census records $2,000 value of real estate owned; no parcel or deed identification.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Inspect Orleans deed index for exact parcel and instrument.",
+    "rationale": "",
+    "expected_revision": 33781
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "vital.birth-date",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "Age 28 as of 1850 is compatible with approximately 1822; no exact registration.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Find civil or baptismal source.",
+    "rationale": "",
+    "expected_revision": 33748
+  },
+  {
+    "person_id": "lydia-ann-aber",
+    "question_id": "vital.birth-date",
+    "context_digest": "88f28c4d9a34cd8fbfd59848ee0f1f9ddd4ced67ce713840f84fd7ff7964ba7e",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "Lydia, age 30 in 1850 household, implies circa 1820; maiden name and exact birth date unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Locate original marriage or birth/baptism.",
+    "rationale": "",
+    "expected_revision": 33861
+  },
+  {
+    "person_id": "lydia-ann-aber",
+    "question_id": "vital.birth-place",
+    "context_digest": "88f28c4d9a34cd8fbfd59848ee0f1f9ddd4ced67ce713840f84fd7ff7964ba7e",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "Original 1850 census reports birth New York; precise town and maiden name unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1850-census.md",
+        "sha256": "a5c9fc7ac4f5eee81ad9ee04ed8d68e8d5d6582efbf3a3e038ab10a88af0df5d",
+        "detail": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332."
+      }
+    ],
+    "coverage": "NARA M432 roll 575, Yates, 1850 October 8, frame n597 lines 31\u201332.",
+    "next_step": "Locate original marriage or birth/baptism.",
+    "rationale": "",
+    "expected_revision": 33862
+  }
+]

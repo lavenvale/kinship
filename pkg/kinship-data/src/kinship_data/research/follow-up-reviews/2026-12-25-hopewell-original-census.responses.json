@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "elijah-a-childs",
+    "question_id": "residence.census",
+    "context_digest": "bc2e7e4b9f06d1b8f043c97250bd7429fb8edf5274f5fac9e96d2027c77f9144",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 original Hopewell family 71 lists Elijah A. Childs age 31; 1860 Ellis Childs age 44 remains a candidate.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1850 n456 line38; 1860 n244 lines27\u201331."
+      }
+    ],
+    "coverage": "1850 n456 line38; 1860 n244 lines27\u201331.",
+    "next_step": "Correlate household and age with 1855 original.",
+    "rationale": "",
+    "expected_revision": 50791
+  },
+  {
+    "person_id": "elijah-a-childs",
+    "question_id": "work.occupations",
+    "context_digest": "bc2e7e4b9f06d1b8f043c97250bd7429fb8edf5274f5fac9e96d2027c77f9144",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1850 original calls Elijah A. Childs farmer (ditto), real estate $5,400.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1850 n456 family71 line38."
+      }
+    ],
+    "coverage": "1850 n456 family71 line38.",
+    "next_step": "Use other dated sources to trace career.",
+    "rationale": "",
+    "expected_revision": 52039
+  },
+  {
+    "person_id": "elijah-a-childs",
+    "question_id": "property.land",
+    "context_digest": "bc2e7e4b9f06d1b8f043c97250bd7429fb8edf5274f5fac9e96d2027c77f9144",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1850 census reports real estate $5,400; 1867\u20138 directory lists 230 acres; no deed.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1850 n456 family71 line38."
+      }
+    ],
+    "coverage": "1850 n456 family71 line38.",
+    "next_step": "Locate conveyances and parcel maps.",
+    "rationale": "",
+    "expected_revision": 52040
+  },
+  {
+    "person_id": "enos-childs",
+    "question_id": "residence.census",
+    "context_digest": "0997ead7b03c10e0c987c56fd5caa74b7db9579869fae59acb5d21b98fe2853a",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1860 original Hopewell family 200 Enos Childs age 68 Massachusetts, distinct from junior; 1850 family72 index and n457 incomplete.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1860 n243; 1850 n457 incomplete."
+      }
+    ],
+    "coverage": "1860 n243; 1850 n457 incomplete.",
+    "next_step": "Retrieve n457 and original 1855 schedule.",
+    "rationale": "",
+    "expected_revision": 50875
+  },
+  {
+    "person_id": "enos-childs",
+    "question_id": "property.land",
+    "context_digest": "0997ead7b03c10e0c987c56fd5caa74b7db9579869fae59acb5d21b98fe2853a",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1860 elder Enos candidate records $4,000 real estate and $800 personal estate; no title.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1860 n243 family200."
+      }
+    ],
+    "coverage": "1860 n243 family200.",
+    "next_step": "Trace deed and probate.",
+    "rationale": "",
+    "expected_revision": 52043
+  },
+  {
+    "person_id": "dimmis-allis-childs",
+    "question_id": "residence.census",
+    "context_digest": "d616039735128a93526714a93601223e65d1331b2593b982f373c8a8ef28b337",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1860 indexed Dimis is a much younger household member on original n244, not elder Dimmis; asterisk means handwriting uncertainty. No death inference.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-original-census.md",
+        "sha256": "27e6de6a557dec50b0458b76eb55f0d46e5637a5964ee2de5c55a0f3e4897be8",
+        "detail": "1860 n244 family210; county index instructions."
+      }
+    ],
+    "coverage": "1860 n244 family210; county index instructions.",
+    "next_step": "Retrieve 1855 original household 005 and independent elder record.",
+    "rationale": "",
+    "expected_revision": 51979
+  }
+]

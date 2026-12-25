@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "wesley-barry",
+    "question_id": "vital.death-place",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "Original state death index records Yates, New York, for Wesley F. Barry.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-estate-and-vital.md",
+        "sha256": "ee4f1a17463d0cbdd1af5fa91c25c3a1f8d4c09a5f8111e2ad5b5b35c734215b",
+        "detail": "Visually inspected 1920 frame n56, left column."
+      }
+    ],
+    "coverage": "Visually inspected 1920 frame n56, left column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 32977
+  },
+  {
+    "person_id": "wesley-barry",
+    "question_id": "vital.death-date",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "Faint state index appears to give 31 May 1920; exact date and file number require confirmation.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-estate-and-vital.md",
+        "sha256": "ee4f1a17463d0cbdd1af5fa91c25c3a1f8d4c09a5f8111e2ad5b5b35c734215b",
+        "detail": "Visually inspected 1920 frame n56, left column."
+      }
+    ],
+    "coverage": "Visually inspected 1920 frame n56, left column.",
+    "next_step": "Obtain clearer scan or local register and May 31\u2013June 10 notices.",
+    "rationale": "",
+    "expected_revision": 24758
+  },
+  {
+    "person_id": "jeanette-aber",
+    "question_id": "vital.death-date",
+    "context_digest": "30c59389358753e7dd7ede6e8b0245e731a3758c47002cd037f188ff9e703d74",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "S65 gives March 22, 1895; no matching Jeanette/Janette in 1895 state index Barry run, not exclusion.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-estate-and-vital.md",
+        "sha256": "ee4f1a17463d0cbdd1af5fa91c25c3a1f8d4c09a5f8111e2ad5b5b35c734215b",
+        "detail": "Visually inspected frame n36, complete Barry surname group."
+      }
+    ],
+    "coverage": "Visually inspected frame n36, complete Barry surname group.",
+    "next_step": "Inspect local death register and contemporary notice; consider variants.",
+    "rationale": "",
+    "expected_revision": 24744
+  },
+  {
+    "person_id": "arthur-barry",
+    "question_id": "vital.death-date",
+    "context_digest": "5fa4c753db7d41abf6dc6658ea621e3a0269f90fd32e56e37f1f53fa9091e0cf",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "S64 gives February 21, 1965; bounded official text index exact name variants yielded no rows.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-estate-and-vital.md",
+        "sha256": "ee4f1a17463d0cbdd1af5fa91c25c3a1f8d4c09a5f8111e2ad5b5b35c734215b",
+        "detail": "NY DOH vafa-pf2s query BARRY + JAMES/ARTHUR, 1965."
+      }
+    ],
+    "coverage": "NY DOH vafa-pf2s query BARRY + JAMES/ARTHUR, 1965.",
+    "next_step": "Check complete release and February 21\u2013March 7 original notices.",
+    "rationale": "",
+    "expected_revision": 24704
+  }
+]

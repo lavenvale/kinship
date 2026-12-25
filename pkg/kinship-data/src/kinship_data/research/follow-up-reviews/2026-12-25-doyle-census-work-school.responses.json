@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "john-m-doyle",
+    "question_id": "work.occupations",
+    "context_digest": "e4cb9f1052cdd6d05a5a4db2d3762ddad1bc4be0ba91fd16ff7de62c0fd860a0",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1940 line 21 teamster, canning factory; 1950 line 6 occupation blank.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Identify canning factory through dated directories and employment records.",
+    "rationale": "",
+    "expected_revision": 30191
+  },
+  {
+    "person_id": "john-m-doyle",
+    "question_id": "work.education",
+    "context_digest": "e4cb9f1052cdd6d05a5a4db2d3762ddad1bc4be0ba91fd16ff7de62c0fd860a0",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "partial",
+    "findings": "1940 line 21 highest grade completed 4.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Find independent school record if accessible.",
+    "rationale": "",
+    "expected_revision": 33354
+  },
+  {
+    "person_id": "frances-e-doyle",
+    "question_id": "work.education",
+    "context_digest": "9eec2e20f8296f2cc24682799722e9a9a34cecbcff9371a962727f97e6fd9dff",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "partial",
+    "findings": "1940 line 22 appears H1 (code 9); 1950 sample line 7 S7, completed yes. Conflict retained.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Compare independent school records.",
+    "rationale": "",
+    "expected_revision": 33299
+  },
+  {
+    "person_id": "stanley-doyle",
+    "question_id": "work.occupations",
+    "context_digest": "d60f4f9fe18b70a6289e411a096179e500380a9c464a500607b86d90c0ad8c30",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1940 line 25 laborer, canning factory; 1950 line 9 watchman, greenhouse, 30 hours.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Identify establishments and verify employment.",
+    "rationale": "",
+    "expected_revision": 34890
+  },
+  {
+    "person_id": "stanley-doyle",
+    "question_id": "work.education",
+    "context_digest": "d60f4f9fe18b70a6289e411a096179e500380a9c464a500607b86d90c0ad8c30",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "partial",
+    "findings": "1940 line 25 highest grade completed 3.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Find independent school record if accessible.",
+    "rationale": "",
+    "expected_revision": 34889
+  },
+  {
+    "person_id": "edward-doyle",
+    "question_id": "work.occupations",
+    "context_digest": "93e07ed0aeec8499a3d4aafa0a70afe6d2afa0bcf9852969a554e581856f863b",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1950 line 10 seasonal work at canning company, employer not named; 1940 line 26 blank.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-doyle-census-work-school.md",
+        "sha256": "c8d22e13e961ae6dd87beb7e3672562463d9e0f3db0f109d7acbc65b08acec49",
+        "detail": "Original 1940 and 1950 census, specific lines in review."
+      }
+    ],
+    "coverage": "Original 1940 and 1950 census, specific lines in review.",
+    "next_step": "Locate establishment and independent employment evidence.",
+    "rationale": "",
+    "expected_revision": 34487
+  }
+]

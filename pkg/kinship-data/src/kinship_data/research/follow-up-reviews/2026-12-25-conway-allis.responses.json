@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "vital.burial",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Pease's 1917 town history places Capt. Lucius Allis in the Pumpkin Hollow churchyard, also called South Centre Cemetery, Conway, Franklin County, Massachusetts. Marker, grave and interment date remain unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-conway-allis.md",
+        "sha256": "bc57d2c86f3f9732fb562e041220e0e4e88f1104db51db6a8c74736e9c279df9",
+        "detail": "Read 1917 town history p.86, 1943 vital-record introduction and 2022 town Cemetery Commission report; PDF page rendering failed."
+      }
+    ],
+    "coverage": "Read 1917 town history p.86, 1943 vital-record introduction and 2022 town Cemetery Commission report; PDF page rendering failed.",
+    "next_step": "Inspect original cemetery register or gravestone image.",
+    "rationale": "",
+    "expected_revision": 51968
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "life.public-office",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "489f7628a8c4d07db16925425a9b88225268ca35346167445269cae06887ee17",
+    "status": "partial",
+    "findings": "Published town history lists Lucius Allis as Conway selectman in 1781 and 1782; separate Deerfield history describes him acting as selectman in March 1785.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-conway-allis.md",
+        "sha256": "bc57d2c86f3f9732fb562e041220e0e4e88f1104db51db6a8c74736e9c279df9",
+        "detail": "Read Pease p.87 and Sheldon vol.II p.774 in published PDF text."
+      }
+    ],
+    "coverage": "Read Pease p.87 and Sheldon vol.II p.774 in published PDF text.",
+    "next_step": "Inspect contemporaneous town meeting minutes and petition.",
+    "rationale": "",
+    "expected_revision": 50405
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "politics.activity",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "39b1778e3f1025679aa1d68ab3edc08c280026d2d085cad37ad2175f3aa1fd0d",
+    "status": "partial",
+    "findings": "On March 28, 1785 Lucius Allis and other Conway selectmen petitioned Deerfield for Julius Allis's annexation, according to Sheldon's account. No party or relationship inferred.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-conway-allis.md",
+        "sha256": "bc57d2c86f3f9732fb562e041220e0e4e88f1104db51db6a8c74736e9c279df9",
+        "detail": "Read Sheldon vol.II p.774 and corroborating Conway town-officer list."
+      }
+    ],
+    "coverage": "Read Sheldon vol.II p.774 and corroborating Conway town-officer list.",
+    "next_step": "Locate original petition or municipal minutes.",
+    "rationale": "",
+    "expected_revision": 50426
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "vital.death-date",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "Published Conway vital-record compilation lists March 12, 1822, age 85, consistent with prior family account; original entry not inspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-conway-allis.md",
+        "sha256": "bc57d2c86f3f9732fb562e041220e0e4e88f1104db51db6a8c74736e9c279df9",
+        "detail": "Rechecked 1943 published text p.207; prior source review documented image access failure."
+      }
+    ],
+    "coverage": "Rechecked 1943 published text p.207; prior source review documented image access failure.",
+    "next_step": "Inspect original town death register.",
+    "rationale": "",
+    "expected_revision": 50354
+  }
+]

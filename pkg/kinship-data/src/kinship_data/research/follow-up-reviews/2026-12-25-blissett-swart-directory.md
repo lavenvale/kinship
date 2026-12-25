@@ -1,0 +1,8 @@
+# Blissett household candidates in Carlton, 1894
+
+Visually inspected Swart's 1894 Orleans County directory, [printed p. 163, PDF leaf 163](https://upload.wikimedia.org/wikipedia/commons/5/5f/Swart%27s_Orleans_County%2C_directory%2C_containing_the_names_of_the_adult_residents_of_the_county%2C_in_alphabetical_order%2C_giving_the_town%2C_post_office_address%2C_number_of_acres_as_%28IA_swartsorleanscou00swar%29.pdf#page=163), and [abbreviation key, leaf 14](https://upload.wikimedia.org/wikipedia/commons/5/5f/Swart%27s_Orleans_County%2C_directory%2C_containing_the_names_of_the_adult_residents_of_the_county%2C_in_alphabetical_order%2C_giving_the_town%2C_post_office_address%2C_number_of_acres_as_%28IA_swartsorleanscou00swar%29.pdf#page=14); public PDF SHA-256 `dd4fe50b799d8a3984c4851f6b917a0ed4ed68b37a605178b1cb3489af1deb7a`.
+
+- Charles Blisset (Anna), laborer, Carlton town and post office. This is consistent with the retained Charles Blissett/Hannah Talbot household in Carlton; Anna is the actual printed name, not a maiden name or independently established alias. No acreage or assessment follows this entry.
+- Fred Blisset (Sarah), farmer, Carlton town and post office, `p 2.5`. The key specifies that p designates an assessed personal-property amount in hundreds, so $250 personal property, not 2.5 acres. The name, spouse and location corroborate the retained Frederick Francis Blissett/Sarah Collier candidate. No maiden name, land title or named relationship between Charles and Fred is provided.
+
+These are two distinct directory entries; they do not establish Harriet's parents or the proposed sibling connection. The original census, marriage and civil records remain independent checks.

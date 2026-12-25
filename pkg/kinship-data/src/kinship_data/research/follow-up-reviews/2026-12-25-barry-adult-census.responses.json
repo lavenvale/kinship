@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "lillian-plummer",
+    "question_id": "vital.birth-date",
+    "context_digest": "ff1190d3e578e1235be721373f516ee0be79b664eec6b776ffd8df5839047e15",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "Original census reports February 1874, consistent with cemetery date; exact day remains unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "ED 112 sheet 7B n916 line 53."
+      }
+    ],
+    "coverage": "ED 112 sheet 7B n916 line 53.",
+    "next_step": "Inspect civil or church birth record.",
+    "rationale": "",
+    "expected_revision": 31531
+  },
+  {
+    "person_id": "lillian-plummer",
+    "question_id": "vital.birth-place",
+    "context_digest": "ff1190d3e578e1235be721373f516ee0be79b664eec6b776ffd8df5839047e15",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "Original census reports New York; both parents also New York, contrary to retained 1930 parental nativity.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "ED 112 sheet 7B n916 line 53."
+      }
+    ],
+    "coverage": "ED 112 sheet 7B n916 line 53.",
+    "next_step": "Resolve with earlier household or original marriage record.",
+    "rationale": "",
+    "expected_revision": 31532
+  },
+  {
+    "person_id": "arthur-barry",
+    "question_id": "vital.birth-date",
+    "context_digest": "5fa4c753db7d41abf6dc6658ea621e3a0269f90fd32e56e37f1f53fa9091e0cf",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "Original reports May 1872, age 28, contrary to cemetery 1871.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "ED 112 sheet 7B n916 line 52."
+      }
+    ],
+    "coverage": "ED 112 sheet 7B n916 line 52.",
+    "next_step": "Locate original birth or baptism.",
+    "rationale": "",
+    "expected_revision": 24703
+  },
+  {
+    "person_id": "arthur-barry",
+    "question_id": "work.occupations",
+    "context_digest": "5fa4c753db7d41abf6dc6658ea621e3a0269f90fd32e56e37f1f53fa9091e0cf",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "Original 1900 census directly reports carpenter.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "ED 112 sheet 7B n916 line 52."
+      }
+    ],
+    "coverage": "ED 112 sheet 7B n916 line 52.",
+    "next_step": "Look for dated trade directory or subsequent occupation records.",
+    "rationale": "",
+    "expected_revision": 30168
+  },
+  {
+    "person_id": "wesley-barry",
+    "question_id": "work.occupations",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "Original 1900 census reports farmer, owned free farm, schedule 127.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "ED 112 sheet 7A n915 line 36."
+      }
+    ],
+    "coverage": "ED 112 sheet 7A n915 line 36.",
+    "next_step": "Check land deeds and other dated occupations.",
+    "rationale": "",
+    "expected_revision": 30210
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "residence.census",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 Yates transcription identifies Lorenzo, age 28 farmer, household 307; original not seen.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-adult-census.md",
+        "sha256": "a1106675accc3e5b3e4fa2cbdda17220de22ac607873ebed57d5ac0be4cec831",
+        "detail": "1850 Yates A transcription, household 307."
+      }
+    ],
+    "coverage": "1850 Yates A transcription, household 307.",
+    "next_step": "Locate original 1850 Yates population schedule, household 307.",
+    "rationale": "",
+    "expected_revision": 33767
+  }
+]

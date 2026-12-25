@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "robert-fackler",
+    "question_id": "vital.death-date",
+    "context_digest": "3ec83fde3ceb59bbd901b8ff697fecf64e4fce06f3c596b3925e094f1e0f74aa",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "Original 1895 state death index names Robert P., 3 March, Albion, file 26405. S52 gives 8 March; date conflict unresolved.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-fackler-vital-index.md",
+        "sha256": "ec07d12f92a00545ac3538d10da4bda756a97160bed8c10042921f206ae6236b",
+        "detail": "Visually read original frame n249, printed page 235, right column."
+      }
+    ],
+    "coverage": "Visually read original frame n249, printed page 235, right column.",
+    "next_step": "Inspect certificate 26405 and contemporary notice.",
+    "rationale": "",
+    "expected_revision": 43930
+  },
+  {
+    "person_id": "robert-fackler",
+    "question_id": "vital.death-place",
+    "context_digest": "3ec83fde3ceb59bbd901b8ff697fecf64e4fce06f3c596b3925e094f1e0f74aa",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "Original 1895 state death index records Albion, New York, for Robert P. Fackler.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-fackler-vital-index.md",
+        "sha256": "ec07d12f92a00545ac3538d10da4bda756a97160bed8c10042921f206ae6236b",
+        "detail": "Visually read original frame n249, printed page 235, right column."
+      }
+    ],
+    "coverage": "Visually read original frame n249, printed page 235, right column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 43931
+  },
+  {
+    "person_id": "james-barry-1799",
+    "question_id": "vital.death-date",
+    "context_digest": "97d830502bd37afd12711a1fad9bdf4eb77a1c70543ac183e49485c34c940532",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "S65 gives April 9, 1889; original state death index relevant frames incomplete, target row not verified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-fackler-vital-index.md",
+        "sha256": "ec07d12f92a00545ac3538d10da4bda756a97160bed8c10042921f206ae6236b",
+        "detail": "Downloaded OCR, inspected n38 and n45, incomplete images n30/n32/n34/n36/n37."
+      }
+    ],
+    "coverage": "Downloaded OCR, inspected n38 and n45, incomplete images n30/n32/n34/n36/n37.",
+    "next_step": "Manually inspect Barry surname pages preceding n38.",
+    "rationale": "",
+    "expected_revision": 33977
+  },
+  {
+    "person_id": "pauline-lewis",
+    "question_id": "vital.death-date",
+    "context_digest": "4560a5f30dfed6825f4de01f62722539bec98ec16d782713b8da3cf965a80acb",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "Cemetery gives 1963; official text index returned no PAUL* BARRY matches in 1962\u20131964.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-fackler-vital-index.md",
+        "sha256": "ec07d12f92a00545ac3538d10da4bda756a97160bed8c10042921f206ae6236b",
+        "detail": "NY DOH dataset vafa-pf2s bounded surname/given-name/year query; zero matching rows."
+      }
+    ],
+    "coverage": "NY DOH dataset vafa-pf2s bounded surname/given-name/year query; zero matching rows.",
+    "next_step": "Search full released index and January 1963 local notices.",
+    "rationale": "",
+    "expected_revision": 30577
+  }
+]

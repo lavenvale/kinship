@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "ann-hile",
+    "question_id": "vital.death-date",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "answered",
+    "findings": "The 1908 state death index gives March 24, 1908, agreeing with Lynhaven cemetery compilation.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-vital-index.md",
+        "sha256": "8d00859bd26a5ebc05f5dbd57bd00eb5b090c51e7320e5e6a9339dc6c6f7d5f5",
+        "detail": "1908 n520 p540 first right-column row."
+      }
+    ],
+    "coverage": "1908 n520 p540 first right-column row.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 30349
+  },
+  {
+    "person_id": "ann-hile",
+    "question_id": "vital.death-place",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "The state death index records the death locality as Yates, New York.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-vital-index.md",
+        "sha256": "8d00859bd26a5ebc05f5dbd57bd00eb5b090c51e7320e5e6a9339dc6c6f7d5f5",
+        "detail": "1908 n520 p540 first right-column row."
+      }
+    ],
+    "coverage": "1908 n520 p540 first right-column row.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 30350
+  },
+  {
+    "person_id": "ann-hile",
+    "question_id": "vital.death-record",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "The original index reads Ann E. Lewis, March 24, Yates; state file number faded.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-vital-index.md",
+        "sha256": "8d00859bd26a5ebc05f5dbd57bd00eb5b090c51e7320e5e6a9339dc6c6f7d5f5",
+        "detail": "1908 n520 p540 first right-column row."
+      }
+    ],
+    "coverage": "1908 n520 p540 first right-column row.",
+    "next_step": "Acquire a clearer index or original certificate.",
+    "rationale": "",
+    "expected_revision": 30351
+  },
+  {
+    "person_id": "martha-bullock",
+    "question_id": "vital.death-record",
+    "context_digest": "2f762a3b14b3a0a9f5202eb0174ffa2c270063cef05594716bf4f774c62bce46",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "1896 index n36 starts Barry sequence ending at George W.; target next n37 could not be retrieved completely. No negative finding.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-vital-index.md",
+        "sha256": "8d00859bd26a5ebc05f5dbd57bd00eb5b090c51e7320e5e6a9339dc6c6f7d5f5",
+        "detail": "1896 n36 inspected, n37 incomplete HTTP body."
+      }
+    ],
+    "coverage": "1896 n36 inspected, n37 incomplete HTTP body.",
+    "next_step": "Retrieve n37 original and test date and locality.",
+    "rationale": "",
+    "expected_revision": 34036
+  },
+  {
+    "person_id": "lillian-plummer",
+    "question_id": "vital.death-record",
+    "context_digest": "ff1190d3e578e1235be721373f516ee0be79b664eec6b776ffd8df5839047e15",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "1942 B630 group around Lillian visually inspected but severely faded; no confident match.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lewis-barry-vital-index.md",
+        "sha256": "8d00859bd26a5ebc05f5dbd57bd00eb5b090c51e7320e5e6a9339dc6c6f7d5f5",
+        "detail": "1942 n139\u2013140, pp137\u2013138."
+      }
+    ],
+    "coverage": "1942 n139\u2013140, pp137\u2013138.",
+    "next_step": "Find clearer copy or contemporary local notice.",
+    "rationale": "",
+    "expected_revision": 31536
+  }
+]

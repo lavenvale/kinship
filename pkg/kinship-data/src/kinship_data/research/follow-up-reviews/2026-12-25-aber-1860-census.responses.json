@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "residence.census",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 original Yates family 307; 1860 original Yates family 637 plausibly matches L.C. Aber and Lydia A., with reported age discrepancy.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Compare 1865 New York census and deed records.",
+    "rationale": "",
+    "expected_revision": 52028
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "work.occupations",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1850 original records farmer; 1860 Yates candidate L.C. Aber also farmer.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Corroborate through directory and deeds.",
+    "rationale": "",
+    "expected_revision": 52029
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "property.land",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1850 Yates original records $2,000 real estate; 1860 candidate L.C. Aber records $4,000. No parcel identified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Inspect Orleans deeds to identify instruments and parcel.",
+    "rationale": "",
+    "expected_revision": 52030
+  },
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "vital.birth-date",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "1850 reports age 28; 1860 Yates candidate apparently 34, inconsistent with exact ten-year progression.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Resolve using civil or baptismal registration, not inferred exact date.",
+    "rationale": "",
+    "expected_revision": 52031
+  },
+  {
+    "person_id": "lydia-ann-aber",
+    "question_id": "vital.birth-date",
+    "context_digest": "88f28c4d9a34cd8fbfd59848ee0f1f9ddd4ced67ce713840f84fd7ff7964ba7e",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "1850 Yates reports Lydia age 30; 1860 candidate Lydia A. age 39; approximately 1820\u201321, no exact date.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Locate original marriage or baptism.",
+    "rationale": "",
+    "expected_revision": 52032
+  },
+  {
+    "person_id": "lydia-ann-aber",
+    "question_id": "vital.birth-place",
+    "context_digest": "88f28c4d9a34cd8fbfd59848ee0f1f9ddd4ced67ce713840f84fd7ff7964ba7e",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "1850 original and 1860 household candidate report New York; exact town and maiden name unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-aber-1860-census.md",
+        "sha256": "d122051df35f027db58e5798bc88d23d5621d62b4b8b033d7a0169e8cb7db7c6",
+        "detail": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323."
+      }
+    ],
+    "coverage": "1860 U.S. census, M653 roll 836, Yates, frame n295, dwelling/family 637, lines 22\u201323.",
+    "next_step": "Locate original marriage or baptism.",
+    "rationale": "",
+    "expected_revision": 52033
+  }
+]

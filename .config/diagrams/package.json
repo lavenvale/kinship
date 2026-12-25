@@ -4,7 +4,7 @@
   "description": "Pinned local Mermaid rendering for the family archive",
   "devDependencies": {
     "@mermaid-js/mermaid-cli": "12.2.0",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "katex": "0.19.1",
     "unified": "11.0.5",
     "remark-parse": "11.0.0",

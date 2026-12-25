@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "oliver-allis",
+    "question_id": "property.land",
+    "context_digest": "31b6c351bf727d3a725f7ae99d38eb8ff95308b1d9fe40678c742960252c221c",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "Swart 1894 Oliver (Hetta), Clarendon farmer, 149 acres assessed at $3550; not proof of deed title.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Locate assessment roll and deeds.",
+    "rationale": "",
+    "expected_revision": 41508
+  },
+  {
+    "person_id": "oliver-allis",
+    "question_id": "residence.directories",
+    "context_digest": "31b6c351bf727d3a725f7ae99d38eb8ff95308b1d9fe40678c742960252c221c",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "Swart 1894 Oliver (Hetta) farmer, Clarendon town and post office, corroborates retained household.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Compare independent census and title.",
+    "rationale": "",
+    "expected_revision": 41497
+  },
+  {
+    "person_id": "hettie-coy",
+    "question_id": "residence.directories",
+    "context_digest": "ee235a16f6688da113cbc92967395f9504ef39011c4e7744db30ec41f72e6ff0",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "Swart 1894 names Oliver\u2019s wife Hetta in Clarendon; maiden name not stated.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Corroborate with marriage record.",
+    "rationale": "",
+    "expected_revision": 51996
+  },
+  {
+    "person_id": "seth-allis",
+    "question_id": "property.land",
+    "context_digest": "15811dfe26578dc0edf0bc78a06e0b2b6f6a921ee5242819ee8c72aa9c8ef503",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1894 Seth (Ella) Allis, Clarendon/Holley, 42 acres assessed $1170, candidate consistent with retained adult Seth.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Confirm spouse and parcel through independent records.",
+    "rationale": "",
+    "expected_revision": 45555
+  },
+  {
+    "person_id": "seth-allis",
+    "question_id": "work.occupations",
+    "context_digest": "15811dfe26578dc0edf0bc78a06e0b2b6f6a921ee5242819ee8c72aa9c8ef503",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1894 Seth (Ella) Allis farmer in Clarendon, Holley post office; name/locality consistent, spouse still needs independent corroboration.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Compare census and marriage.",
+    "rationale": "",
+    "expected_revision": 45553
+  },
+  {
+    "person_id": "ej-allis",
+    "question_id": "residence.directories",
+    "context_digest": "b1ddd4212a25916c9fd8e93a32fb0f3a79c44ef049ff5d406d59e8b4fa3dc88b",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Jay E. (Martha A.) Allis farmer/dairyman Ridgeway, Medina, 65 acres $3500 assessment; E. J. census identity not established.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-swart-directory.md",
+        "sha256": "0988c3cfb44771825e67f857b93e7ea36f1e7e91d6f6b44368af0c2587c0adc1",
+        "detail": "Printed p149 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p149 / key leaf14.",
+    "next_step": "Compare original marriage and later household.",
+    "rationale": "",
+    "expected_revision": 45372
+  }
+]

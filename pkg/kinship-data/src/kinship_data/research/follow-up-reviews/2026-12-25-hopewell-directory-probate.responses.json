@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "elijah-a-childs",
+    "question_id": "work.occupations",
+    "context_digest": "bc2e7e4b9f06d1b8f043c97250bd7429fb8edf5274f5fac9e96d2027c77f9144",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1867\u20138 original directory names Elijah A. Childs, Hopewell, farmer 230 acres.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-directory-probate.md",
+        "sha256": "ff13c5adbaf8ffd1565d7fcf65dc5670e4000968c4e64d37e8a29d71e479eda6",
+        "detail": "Printed p.157 n320."
+      }
+    ],
+    "coverage": "Printed p.157 n320.",
+    "next_step": "Look for dated employment and civic records.",
+    "rationale": "",
+    "expected_revision": 50803
+  },
+  {
+    "person_id": "elijah-a-childs",
+    "question_id": "property.land",
+    "context_digest": "bc2e7e4b9f06d1b8f043c97250bd7429fb8edf5274f5fac9e96d2027c77f9144",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1867\u20138 original directory lists 230 acres; title not inspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-directory-probate.md",
+        "sha256": "ff13c5adbaf8ffd1565d7fcf65dc5670e4000968c4e64d37e8a29d71e479eda6",
+        "detail": "Printed p.157 n320."
+      }
+    ],
+    "coverage": "Printed p.157 n320.",
+    "next_step": "Check parcel and deeds.",
+    "rationale": "",
+    "expected_revision": 50807
+  },
+  {
+    "person_id": "enos-childs",
+    "question_id": "residence.directories",
+    "context_digest": "0997ead7b03c10e0c987c56fd5caa74b7db9579869fae59acb5d21b98fe2853a",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "Enos Child candidate at Hopewell Center, farmer 70 acres; identity unresolved given junior namesake.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-directory-probate.md",
+        "sha256": "ff13c5adbaf8ffd1565d7fcf65dc5670e4000968c4e64d37e8a29d71e479eda6",
+        "detail": "Printed p.157 n320."
+      }
+    ],
+    "coverage": "Printed p.157 n320.",
+    "next_step": "Compare 1865 census and original deeds.",
+    "rationale": "",
+    "expected_revision": 50877
+  },
+  {
+    "person_id": "enos-childs",
+    "question_id": "property.probate",
+    "context_digest": "0997ead7b03c10e0c987c56fd5caa74b7db9579869fae59acb5d21b98fe2853a",
+    "question_digest": "b114bba91b82fc83203bf3c4c456fd434323a9884cff77d9304b434df1aad0d3",
+    "status": "partial",
+    "findings": "County index text names Enos Childs, Hopewell, 1869, U:205, W:77, X:218; W:77 corroborated by transcription. Original will uninspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-directory-probate.md",
+        "sha256": "ff13c5adbaf8ffd1565d7fcf65dc5670e4000968c4e64d37e8a29d71e479eda6",
+        "detail": "County index leaf115; direct PDF 403."
+      }
+    ],
+    "coverage": "County index leaf115; direct PDF 403.",
+    "next_step": "Retrieve will and proof; identify heirs without inference.",
+    "rationale": "",
+    "expected_revision": 50893
+  },
+  {
+    "person_id": "enos-childs",
+    "question_id": "property.land",
+    "context_digest": "0997ead7b03c10e0c987c56fd5caa74b7db9579869fae59acb5d21b98fe2853a",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "County grantee index text reports William D. Murray to Enos Childs, 1817, liber29 p235; original uninspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-directory-probate.md",
+        "sha256": "ff13c5adbaf8ffd1565d7fcf65dc5670e4000968c4e64d37e8a29d71e479eda6",
+        "detail": "County grantee index M leaf58; direct PDF 403."
+      }
+    ],
+    "coverage": "County grantee index M leaf58; direct PDF 403.",
+    "next_step": "Retrieve deed and verify identity/parcel.",
+    "rationale": "",
+    "expected_revision": 50891
+  }
+]

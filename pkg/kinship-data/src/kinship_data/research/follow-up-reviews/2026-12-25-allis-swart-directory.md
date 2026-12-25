@@ -1,0 +1,9 @@
+# Allis households in the 1894 Orleans County directory
+
+Visually inspected [printed p. 149, PDF leaf 149](https://upload.wikimedia.org/wikipedia/commons/5/5f/Swart%27s_Orleans_County%2C_directory%2C_containing_the_names_of_the_adult_residents_of_the_county%2C_in_alphabetical_order%2C_giving_the_town%2C_post_office_address%2C_number_of_acres_as_%28IA_swartsorleanscou00swar%29.pdf#page=149) and the [abbreviation key, leaf 14](https://upload.wikimedia.org/wikipedia/commons/5/5f/Swart%27s_Orleans_County%2C_directory%2C_containing_the_names_of_the_adult_residents_of_the_county%2C_in_alphabetical_order%2C_giving_the_town%2C_post_office_address%2C_number_of_acres_as_%28IA_swartsorleanscou00swar%29.pdf#page=14) of Swart's 1894 directory (PDF SHA-256 `dd4fe50b799d8a3984c4851f6b917a0ed4ed68b37a605178b1cb3489af1deb7a`). Retain dated occupation, locality and assessed property entries; the underlying deeds and assessment rolls are not inspected. The previously documented Clark/Alma entry is not a new discovery.
+
+- Oliver (Hetta) Allis, farmer, Clarendon town and post office, 149 acres assessed at $3,550. The spouse and locality corroborate the existing Oliver/Hettie Coy household; the directory does not give the wife's maiden name or the farm's deed title.
+- Seth (Ella) Allis, farmer, Clarendon town, Holley post office, 42 acres assessed at $1,170. The name and place support the retained adult Seth; confirm the spouse and parcel in independent records.
+- Jay E. (Martha A.) Allis, farmer and dairyman, Ridgeway town, Medina post office, 65 acres assessed at $3,500. His dated residence and occupation are compatible with the later Medina peach-grower clipping. The 1875 E. J. census initials are not resolved by this entry alone.
+
+No new identities, kinship edges or ownership conclusions.

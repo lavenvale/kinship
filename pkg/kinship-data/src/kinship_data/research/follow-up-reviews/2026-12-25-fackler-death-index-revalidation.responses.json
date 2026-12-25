@@ -1,0 +1,146 @@
+[
+  {
+    "context_digest": "6027203639b7019ae9c9311f3dbd19e1bb6318d6b996f245a9dcbf995be2911c",
+    "coverage": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+    "evidence": [
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "S36",
+        "sha256": "5a9da9488da833854c1329f4aad5cdb3520304112858d6708b4b9377be1f7126"
+      }
+    ],
+    "expected_revision": 40549,
+    "findings": "The New York State Death Index records death on November 26, 1927.",
+    "next_step": "",
+    "person_id": "dorothy",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "question_id": "vital.death-date",
+    "rationale": "",
+    "status": "answered"
+  },
+  {
+    "context_digest": "6027203639b7019ae9c9311f3dbd19e1bb6318d6b996f245a9dcbf995be2911c",
+    "coverage": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+    "evidence": [
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "S36",
+        "sha256": "5a9da9488da833854c1329f4aad5cdb3520304112858d6708b4b9377be1f7126"
+      }
+    ],
+    "expected_revision": 40550,
+    "findings": "The New York State Death Index records the death locality as Shelby, New York.",
+    "next_step": "",
+    "person_id": "dorothy",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "question_id": "vital.death-place",
+    "rationale": "",
+    "status": "answered"
+  },
+  {
+    "context_digest": "6027203639b7019ae9c9311f3dbd19e1bb6318d6b996f245a9dcbf995be2911c",
+    "coverage": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+    "evidence": [
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Visually re-examined retained 1927 state death index, frame n348, first right-column row.",
+        "reference": "S36",
+        "sha256": "5a9da9488da833854c1329f4aad5cdb3520304112858d6708b4b9377be1f7126"
+      }
+    ],
+    "expected_revision": 40551,
+    "findings": "State death index records November 26, 1927, Shelby, New York, certificate 66694; full certificate and cause are not inspected.",
+    "next_step": "Locate original death certificate; retain index-only limitations.",
+    "person_id": "dorothy",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "question_id": "vital.death-record",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "c5627afdb619bc8a32de4dc7f7938e0e119a660ede5b579dc19951e56a032331",
+    "coverage": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+    "evidence": [
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/fackler-evidence.md",
+        "sha256": "d0086afbc34c0969bc9c3fe3f23121d00fe758d6b8c903ac460cfadae2a12967"
+      }
+    ],
+    "expected_revision": 43872,
+    "findings": "The New York State Death Index records death on January 17, 1886.",
+    "next_step": "",
+    "person_id": "lizzie-fackler",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "question_id": "vital.death-date",
+    "rationale": "",
+    "status": "answered"
+  },
+  {
+    "context_digest": "c5627afdb619bc8a32de4dc7f7938e0e119a660ede5b579dc19951e56a032331",
+    "coverage": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+    "evidence": [
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/fackler-evidence.md",
+        "sha256": "d0086afbc34c0969bc9c3fe3f23121d00fe758d6b8c903ac460cfadae2a12967"
+      }
+    ],
+    "expected_revision": 43873,
+    "findings": "The New York State Death Index records the death locality as Albion, New York.",
+    "next_step": "",
+    "person_id": "lizzie-fackler",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "question_id": "vital.death-place",
+    "rationale": "",
+    "status": "answered"
+  },
+  {
+    "context_digest": "c5627afdb619bc8a32de4dc7f7938e0e119a660ede5b579dc19951e56a032331",
+    "coverage": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+    "evidence": [
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-death-index-revalidation.md",
+        "sha256": "3b37566c1daf86d43a334a0cf23e716065e69adc9c6b0143d5cf00712dfb1240"
+      },
+      {
+        "detail": "Reviewed earlier original-image transcription, printed p. 171, first left-column row, corroborated by cemetery compilation.",
+        "reference": "research/fackler-evidence.md",
+        "sha256": "d0086afbc34c0969bc9c3fe3f23121d00fe758d6b8c903ac460cfadae2a12967"
+      }
+    ],
+    "expected_revision": 43874,
+    "findings": "State death index records January 17, 1886, Albion, New York, certificate 4013; full certificate and cause are not inspected.",
+    "next_step": "Locate original death certificate; retain index-only limitations.",
+    "person_id": "lizzie-fackler",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "question_id": "vital.death-record",
+    "rationale": "",
+    "status": "partial"
+  }
+]

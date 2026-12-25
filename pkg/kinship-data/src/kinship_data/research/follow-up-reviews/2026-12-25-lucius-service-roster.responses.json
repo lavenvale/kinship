@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "military.service",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "ab92f4f7391c44276e34f211cf461b4e3abbe7ff01412e2a9ef8a9601bd79c0a",
+    "status": "partial",
+    "findings": "Printed state roster names Lucius Alles, with identical service under Julius Allis; likely candidate for retained Conway person, underlying roll not read.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lucius-service-roster.md",
+        "sha256": "d943f30261d954008b2dbf9452f6dcdabd136d3093e99f12c1b34ca010ead984",
+        "detail": "Vol.1 printed pp195,203, frames n240,n248."
+      }
+    ],
+    "coverage": "Both printed pages visually checked; original roll not inspected.",
+    "next_step": "Retrieve original muster roll and card volume/page references; distinguish Lucius from Julius.",
+    "rationale": "",
+    "expected_revision": 50390
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "military.rank",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "1e7cd039f33199e8bfd140ca04588c38b8289aa295de7081f8bc202fd741fa82",
+    "status": "partial",
+    "findings": "Printed roster lists Private, not Captain; later civil title does not establish wartime rank.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lucius-service-roster.md",
+        "sha256": "d943f30261d954008b2dbf9452f6dcdabd136d3093e99f12c1b34ca010ead984",
+        "detail": "Vol.1 printed pp195,203, frames n240,n248."
+      }
+    ],
+    "coverage": "Both printed pages visually checked; original roll not inspected.",
+    "next_step": "Retrieve original muster roll and card volume/page references; distinguish Lucius from Julius.",
+    "rationale": "",
+    "expected_revision": 50393
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "military.unit",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "1f118dcc777b8c6f341c2aca1aaa32a6b0995046c12dbc2f0f74afde10e04747",
+    "status": "partial",
+    "findings": "Printed roster lists Thomas French company, David Wells regiment, under both names; no duplicate service assumed.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lucius-service-roster.md",
+        "sha256": "d943f30261d954008b2dbf9452f6dcdabd136d3093e99f12c1b34ca010ead984",
+        "detail": "Vol.1 printed pp195,203, frames n240,n248."
+      }
+    ],
+    "coverage": "Both printed pages visually checked; original roll not inspected.",
+    "next_step": "Retrieve original muster roll and card volume/page references; distinguish Lucius from Julius.",
+    "rationale": "",
+    "expected_revision": 50394
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "military.enlistment",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "07f478ccfac9def9147de9ba330b87b47fd0a71d814945281bd730a9a7aa591a",
+    "status": "partial",
+    "findings": "Printed roster reports entry September 23 1777 under both names; enlistment locality not stated.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lucius-service-roster.md",
+        "sha256": "d943f30261d954008b2dbf9452f6dcdabd136d3093e99f12c1b34ca010ead984",
+        "detail": "Vol.1 printed pp195,203, frames n240,n248."
+      }
+    ],
+    "coverage": "Both printed pages visually checked; original roll not inspected.",
+    "next_step": "Retrieve original muster roll and card volume/page references; distinguish Lucius from Julius.",
+    "rationale": "",
+    "expected_revision": 50395
+  },
+  {
+    "person_id": "lucius-allis-1737",
+    "question_id": "military.discharge",
+    "context_digest": "2f4d0d180eec7e24589a7e8530400c07fe8efae044fe401590f950b312126bd7",
+    "question_digest": "486198f24fee26091baebdd3c0230ff3b7a6668229534a1fb2fcc3bd819d3a73",
+    "status": "partial",
+    "findings": "Printed roster reports October 18 1777 discharge, one month of service, under both names; underlying roll uninspected.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-lucius-service-roster.md",
+        "sha256": "d943f30261d954008b2dbf9452f6dcdabd136d3093e99f12c1b34ca010ead984",
+        "detail": "Vol.1 printed pp195,203, frames n240,n248."
+      }
+    ],
+    "coverage": "Both printed pages visually checked; original roll not inspected.",
+    "next_step": "Retrieve original muster roll and card volume/page references; distinguish Lucius from Julius.",
+    "rationale": "",
+    "expected_revision": 50396
+  }
+]

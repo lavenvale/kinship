@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "charles-blissett",
+    "question_id": "residence.directories",
+    "context_digest": "ab5ad13a67e0fbbc43a1a2de48b7314b74261798eeeaee1af2dc8b886d04a3ec",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Charles Blisset (Anna), laborer, Carlton; candidate consistent with Charles/Hannah household, printed name Anna.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Compare original 1892/1900 households and marriage.",
+    "rationale": "",
+    "expected_revision": 30942
+  },
+  {
+    "person_id": "charles-blissett",
+    "question_id": "work.occupations",
+    "context_digest": "ab5ad13a67e0fbbc43a1a2de48b7314b74261798eeeaee1af2dc8b886d04a3ec",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1894 Charles Blisset laborer in Carlton, candidate for retained farmer; occupation is dated.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Compare census occupation.",
+    "rationale": "",
+    "expected_revision": 30170
+  },
+  {
+    "person_id": "hannah-talbot",
+    "question_id": "residence.directories",
+    "context_digest": "ead39bb0607c105c5e52491683c87857ae0eddd0775f155387574cb59bdf1162",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Charles Blisset names wife Anna in Carlton, candidate for retained Hannah Talbot; maiden name not given.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Verify identity and name in marriage/vital records.",
+    "rationale": "",
+    "expected_revision": 31006
+  },
+  {
+    "person_id": "frederick-francis-blissett",
+    "question_id": "residence.directories",
+    "context_digest": "e38db307d51243e996942e2416d7f72d603887e851ba3e54a3143bcf6b4bc8ea",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Fred Blisset (Sarah), Carlton farmer; p 2.5 is $250 personal property assessment, not acreage.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Compare original census and assessment roll.",
+    "rationale": "",
+    "expected_revision": 49306
+  },
+  {
+    "person_id": "frederick-francis-blissett",
+    "question_id": "work.occupations",
+    "context_digest": "e38db307d51243e996942e2416d7f72d603887e851ba3e54a3143bcf6b4bc8ea",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1894 Fred Blisset (Sarah), Carlton farmer, consistent with retained Frederick Francis.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Confirm original census and marriage.",
+    "rationale": "",
+    "expected_revision": 46235
+  },
+  {
+    "person_id": "sarah-collier",
+    "question_id": "residence.directories",
+    "context_digest": "d099e65db0a4a3b2515a3160e1d0e2f4cfd93e069c20983b729956b364e0f682",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Fred Blisset names wife Sarah in Carlton, consistent with retained Sarah Collier; no maiden name.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-blissett-swart-directory.md",
+        "sha256": "64af064c9a7d0d557cad19ff4e060034903a2925a8e35c41a0084cdabfcbdf13",
+        "detail": "Printed p163 / key leaf14."
+      }
+    ],
+    "coverage": "Printed p163 / key leaf14.",
+    "next_step": "Find independent marriage and vital records.",
+    "rationale": "",
+    "expected_revision": 49379
+  }
+]

@@ -1,0 +1,6 @@
+# New York state death index: Sarah Wheeler Allis and Charles Blissett candidates
+
+- [1907 index, frame n12, top left](https://archive.org/details/New_York_State_Death_Index_1907/page/n12/mode/1up): the faded entry appears to read Sarah E. Alles, 28 Jun, Medina, certificate number possibly 29584. Visually inspected the page and contrast-adjusted crop. The date agrees with the retained Sarah E. Wheeler Allis cemetery date; the surname variant, locality and faint number need independent verification. Do not adopt the certificate number as definitive. JPEG SHA-256 `6b39b4e4f8be9c186293fbf473644232cbccd214327380f81f2c6bc1a6b42d06`.
+- [1913 index, frame n75, bottom right](https://archive.org/details/New_York_State_Death_Index_1913/page/n75/mode/1up): Charles Blissett, 11 Jul, Gates, certificate 33349. The exact name and date agree with the retained cemetery compilation. Gates is the indexed death locality, not necessarily his home. No age, parents, spouse, or cause is given; retain the candidate qualification until the actual certificate or contemporary notice corroborates identity. JPEG SHA-256 `6d50e10514b48c03f8e9a5fe1aaa2088fee2bca50dba3504157281cc9b243840`.
+
+Neither certificate's contents have been inspected; no kinship changes.

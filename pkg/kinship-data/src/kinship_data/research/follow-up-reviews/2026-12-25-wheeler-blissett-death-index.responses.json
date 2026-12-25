@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "sarah-wheeler",
+    "question_id": "vital.death-date",
+    "context_digest": "6836f26223319f7f5cddb1df643303bb65227431430942f302d699c32c40f34f",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "1907 index n12 faded Sarah E. Alles candidate, June 28 matches retained cemetery date.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Compare certificate and Medina newspaper.",
+    "rationale": "",
+    "expected_revision": 24766
+  },
+  {
+    "person_id": "sarah-wheeler",
+    "question_id": "vital.death-place",
+    "context_digest": "6836f26223319f7f5cddb1df643303bb65227431430942f302d699c32c40f34f",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "partial",
+    "findings": "1907 index candidate appears Medina; surname Alles and date match need confirmation.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Compare original certificate and notice.",
+    "rationale": "",
+    "expected_revision": 44238
+  },
+  {
+    "person_id": "sarah-wheeler",
+    "question_id": "vital.death-record",
+    "context_digest": "6836f26223319f7f5cddb1df643303bb65227431430942f302d699c32c40f34f",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "1907 index n12 candidate Sarah E. Alles, apparent certificate 29584; faded number unconfirmed.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Obtain official certificate locator independently.",
+    "rationale": "",
+    "expected_revision": 44239
+  },
+  {
+    "person_id": "charles-blissett",
+    "question_id": "vital.death-date",
+    "context_digest": "ab5ad13a67e0fbbc43a1a2de48b7314b74261798eeeaee1af2dc8b886d04a3ec",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "answered",
+    "findings": "1913 official index Charles Blissett July 11, exact date agrees with existing cemetery evidence.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Compare original certificate to resolve identity and locality.",
+    "rationale": "",
+    "expected_revision": 24708
+  },
+  {
+    "person_id": "charles-blissett",
+    "question_id": "vital.death-place",
+    "context_digest": "ab5ad13a67e0fbbc43a1a2de48b7314b74261798eeeaee1af2dc8b886d04a3ec",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "partial",
+    "findings": "Official 1913 entry Charles Blissett gives Gates, July 11; name/date match cemetery but place needs certificate corroboration.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Compare death certificate and contemporary notice.",
+    "rationale": "",
+    "expected_revision": 30925
+  },
+  {
+    "person_id": "charles-blissett",
+    "question_id": "vital.death-record",
+    "context_digest": "ab5ad13a67e0fbbc43a1a2de48b7314b74261798eeeaee1af2dc8b886d04a3ec",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "Official July 11 1913 index candidate identifies state certificate 33349, Gates; cause not recorded in index.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-wheeler-blissett-death-index.md",
+        "sha256": "fbed334e61cd152345b5dbf882aae7be9d60eac1e6730e7f6fd620c5d1942436",
+        "detail": "Original state death-index image; exact frames in review."
+      }
+    ],
+    "coverage": "Original state death-index image; exact frames in review.",
+    "next_step": "Obtain original certificate via authorized route.",
+    "rationale": "",
+    "expected_revision": 30926
+  }
+]

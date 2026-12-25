@@ -1,0 +1,59 @@
+[
+  {
+    "context_digest": "d616039735128a93526714a93601223e65d1331b2593b982f373c8a8ef28b337",
+    "coverage": "Visually inspected county 1855 and 1860 Hopewell indexes, PDF leaf 5 in each.",
+    "evidence": [
+      {
+        "detail": "Visually inspected county 1855 and 1860 Hopewell indexes, PDF leaf 5 in each.",
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-census.md",
+        "sha256": "388dcb581230829ba084e7df2c3e9b033251d7fd46c4cacb90bccc5d444ecaa9"
+      }
+    ],
+    "expected_revision": 50203,
+    "findings": "County indexes place candidate Dimis Childs in Hopewell in 1855 (005) and 1860 (242); Enos is indexed at 005 in 1855 and 241 in 1860. A separate Dimis A. is at 022 in 1855. No original schedule inspected.",
+    "next_step": "Read original census schedules, distinguish namesakes and confirm ages, households and residences.",
+    "person_id": "dimmis-allis-childs",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "question_id": "residence.census",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "ab12caa674e47f7536e0429efb252bdf1fb9200ad69782d522824e5811675ed6",
+    "coverage": "Exact public web-index queries recorded in dated source review; no newspaper issue inspected.",
+    "evidence": [
+      {
+        "detail": "Exact public web-index queries recorded in dated source review; no newspaper issue inspected.",
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-census.md",
+        "sha256": "388dcb581230829ba084e7df2c3e9b033251d7fd46c4cacb90bccc5d444ecaa9"
+      }
+    ],
+    "expected_revision": 32643,
+    "findings": "No own obituary match in two bounded web-index queries; derivative family-tree and burial records are not a death notice.",
+    "next_step": "Inspect Lockport and Orleans County issues October 10–17, 1938.",
+    "person_id": "david-laverne-barry",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "question_id": "vital.obituary",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "2a38e5e1ba2964f07edac47737eb93e7ec48513b5c7c09b33d63efc1ea58ac3f",
+    "coverage": "Exact public web-index queries recorded in dated source review; no newspaper issue inspected.",
+    "evidence": [
+      {
+        "detail": "Exact public web-index queries recorded in dated source review; no newspaper issue inspected.",
+        "reference": "research/follow-up-reviews/2026-12-25-hopewell-census.md",
+        "sha256": "388dcb581230829ba084e7df2c3e9b033251d7fd46c4cacb90bccc5d444ecaa9"
+      }
+    ],
+    "expected_revision": 40666,
+    "findings": "No own obituary match in two bounded web-index queries; incompatible namesakes excluded.",
+    "next_step": "Inspect Albion-area issues November 1–8, 1934.",
+    "person_id": "helen-m-fackler",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "question_id": "vital.obituary",
+    "rationale": "",
+    "status": "partial"
+  }
+]

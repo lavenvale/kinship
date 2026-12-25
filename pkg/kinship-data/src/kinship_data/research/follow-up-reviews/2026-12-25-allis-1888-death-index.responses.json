@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "james-allis",
+    "question_id": "vital.death-date",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "answered",
+    "findings": "Official 1888 death index James C. Allis, May 2; Clarendon, certificate 16102. Supports May 2 in existing disagreement.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-1888-death-index.md",
+        "sha256": "b79d2a0b047a630b812ad5059fa9cbc700e983d5075ee5cb84b589ea0e429b97",
+        "detail": "Original official death index, 1888, printed p9 / frame n9; adjoining n8 and n10."
+      }
+    ],
+    "coverage": "Original official death index, 1888, literal Allis block p9; adjacent n8 and n10.",
+    "next_step": "Compare original certificate and both May 3 newspaper items.",
+    "rationale": "",
+    "expected_revision": 44170
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "vital.death-place",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "Official 1888 death index James C. Allis died in Clarendon, May 2, certificate 16102.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-1888-death-index.md",
+        "sha256": "b79d2a0b047a630b812ad5059fa9cbc700e983d5075ee5cb84b589ea0e429b97",
+        "detail": "Original official death index, 1888, printed p9 / frame n9; adjoining n8 and n10."
+      }
+    ],
+    "coverage": "Original official death index, 1888, literal Allis block p9; adjacent n8 and n10.",
+    "next_step": "Compare actual certificate.",
+    "rationale": "",
+    "expected_revision": 44171
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "vital.death-record",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "Official index identifies certificate 16102, Clarendon, May 2 1888; certificate and cause not read.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-1888-death-index.md",
+        "sha256": "b79d2a0b047a630b812ad5059fa9cbc700e983d5075ee5cb84b589ea0e429b97",
+        "detail": "Original official death index, 1888, printed p9 / frame n9; adjoining n8 and n10."
+      }
+    ],
+    "coverage": "Original official death index, 1888, literal Allis block p9; adjacent n8 and n10.",
+    "next_step": "Obtain original certificate through authorized route.",
+    "rationale": "",
+    "expected_revision": 44172
+  },
+  {
+    "person_id": "elizabeth-allis",
+    "question_id": "vital.death-record",
+    "context_digest": "69a93e78baf9b692096fc1fecb6da70cd58bf7972b4b674f96fa19db14f95d90",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "Visually checked complete literal Allis block of 1888 official index, p9; no Elizabeth entry. Other spellings and town registers unreviewed.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-allis-1888-death-index.md",
+        "sha256": "b79d2a0b047a630b812ad5059fa9cbc700e983d5075ee5cb84b589ea0e429b97",
+        "detail": "Original official death index, 1888, printed p9 / frame n9; adjoining n8 and n10."
+      }
+    ],
+    "coverage": "Original official death index, 1888, literal Allis block p9; adjacent n8 and n10.",
+    "next_step": "Check Ellis variants and town register; February newspaper issue remains unread.",
+    "rationale": "",
+    "expected_revision": 45414
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "james-allis",
+    "question_id": "residence.directories",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1869 directory names James C. Allis, Clarendon section, Holley post office, lot 47 township 3.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1869-directory.md",
+        "sha256": "1a197f7f7d430152f1ca5279dc7f0e43ff0a74793f28efd3f0e96759b3b6bf95",
+        "detail": "Printed p.146, n294."
+      }
+    ],
+    "coverage": "Printed p.146, n294.",
+    "next_step": "Check later directories and deed.",
+    "rationale": "",
+    "expected_revision": 44188
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "work.occupations",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1869 original directory records James C. Allis as farmer 108 acres, consistent with 1875.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1869-directory.md",
+        "sha256": "1a197f7f7d430152f1ca5279dc7f0e43ff0a74793f28efd3f0e96759b3b6bf95",
+        "detail": "Printed p.146, n294."
+      }
+    ],
+    "coverage": "Printed p.146, n294.",
+    "next_step": "Review other dated occupation sources.",
+    "rationale": "",
+    "expected_revision": 30182
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "property.land",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1869 business directory lists lot 47 township 3, 108 acres; property title not established.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1869-directory.md",
+        "sha256": "1a197f7f7d430152f1ca5279dc7f0e43ff0a74793f28efd3f0e96759b3b6bf95",
+        "detail": "Printed p.146, n294."
+      }
+    ],
+    "coverage": "Printed p.146, n294.",
+    "next_step": "Inspect Orleans deed index and exact parcel.",
+    "rationale": "",
+    "expected_revision": 44199
+  },
+  {
+    "person_id": "james-barry-1799",
+    "question_id": "residence.directories",
+    "context_digest": "97d830502bd37afd12711a1fad9bdf4eb77a1c70543ac183e49485c34c940532",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "James Barry candidate, Knowlesville post office, Ridgeway section, farmer 8 acres; identity not established.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1869-directory.md",
+        "sha256": "1a197f7f7d430152f1ca5279dc7f0e43ff0a74793f28efd3f0e96759b3b6bf95",
+        "detail": "Printed p.174, n350."
+      }
+    ],
+    "coverage": "Printed p.174, n350.",
+    "next_step": "Correlate adult census and deed with known family.",
+    "rationale": "",
+    "expected_revision": 33995
+  },
+  {
+    "person_id": "wesley-barry",
+    "question_id": "residence.directories",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "J. F. & W. F. Barry candidate entry, Shelby section, Medina post office, lot 26, 150 acres; no full name.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1869-directory.md",
+        "sha256": "1a197f7f7d430152f1ca5279dc7f0e43ff0a74793f28efd3f0e96759b3b6bf95",
+        "detail": "Printed p.189, n380."
+      }
+    ],
+    "coverage": "Printed p.189, n380.",
+    "next_step": "Test against deeds and independent household information.",
+    "rationale": "",
+    "expected_revision": 32994
+  }
+]

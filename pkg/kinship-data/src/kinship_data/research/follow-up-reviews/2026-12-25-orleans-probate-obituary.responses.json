@@ -1,0 +1,59 @@
+[
+  {
+    "context_digest": "c7a5ab23e9ef185a3b608fafd12d8c42f5aad41315ed0a41bf65894ffe18a3ea",
+    "coverage": "Reviewed the indexed volume 3 row and SAMPUBCO corroborating row.",
+    "evidence": [
+      {
+        "detail": "Reviewed the indexed volume 3 row and SAMPUBCO corroborating row.",
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-probate-obituary.md",
+        "sha256": "1daa052c61d3d20267f86394e98714933322fefbca4253699e5a9464138653a6"
+      }
+    ],
+    "expected_revision": 50557,
+    "findings": "Two published will-book index transcriptions agree on Oliver G. Allis, Orleans County volume 3 page 73. Original will not inspected.",
+    "next_step": "Retrieve original will volume 3 page 73 and verify identity, date, and any named relatives.",
+    "person_id": "oliver-graves-allis",
+    "question_digest": "b114bba91b82fc83203bf3c4c456fd434323a9884cff77d9304b434df1aad0d3",
+    "question_id": "property.probate",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "6027203639b7019ae9c9311f3dbd19e1bb6318d6b996f245a9dcbf995be2911c",
+    "coverage": "Public indexed queries and relevant newspaper holdings reviewed; no individual issue inspected.",
+    "evidence": [
+      {
+        "detail": "Public indexed queries and relevant newspaper holdings reviewed; no individual issue inspected.",
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-probate-obituary.md",
+        "sha256": "1daa052c61d3d20267f86394e98714933322fefbca4253699e5a9464138653a6"
+      }
+    ],
+    "expected_revision": 40553,
+    "findings": "No own obituary in bounded exact-name and newspaper-specific web-index queries; derivative burial locator only.",
+    "next_step": "Inspect Medina Daily Journal and Tribune issues November 26\u2013December 3, 1927.",
+    "person_id": "dorothy",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "question_id": "vital.obituary",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "33c1e4c02f4b54c8bc66bb91cf963642e85e581ad4085954c778b30a9d54b9e6",
+    "coverage": "Reviewed bounded name/date locality queries and county newspaper holdings; no individual issue inspected.",
+    "evidence": [
+      {
+        "detail": "Reviewed bounded name/date locality queries and county newspaper holdings; no individual issue inspected.",
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-probate-obituary.md",
+        "sha256": "1daa052c61d3d20267f86394e98714933322fefbca4253699e5a9464138653a6"
+      }
+    ],
+    "expected_revision": 50946,
+    "findings": "No obituary in two bounded public web-index queries; compiled genealogy and Bible index only.",
+    "next_step": "Inspect available Kendall/Medina/Albion newspaper issues September 6\u201320, 1880.",
+    "person_id": "mary-ann-beach",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "question_id": "vital.obituary",
+    "rationale": "",
+    "status": "partial"
+  }
+]

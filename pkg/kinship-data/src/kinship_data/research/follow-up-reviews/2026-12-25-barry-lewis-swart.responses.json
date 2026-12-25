@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "arthur-barry",
+    "question_id": "residence.directories",
+    "context_digest": "5fa4c753db7d41abf6dc6658ea621e3a0269f90fd32e56e37f1f53fa9091e0cf",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Arthur Barry with Lillie, laborer, town/post office Yates; corroborates retained couple.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p156."
+      }
+    ],
+    "coverage": "Printed p156.",
+    "next_step": "Compare 1900 original and marriage record.",
+    "rationale": "",
+    "expected_revision": 31483
+  },
+  {
+    "person_id": "lillian-plummer",
+    "question_id": "residence.directories",
+    "context_digest": "ff1190d3e578e1235be721373f516ee0be79b664eec6b776ffd8df5839047e15",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Arthur Barry names wife Lillie in Yates, supports retained couple, maiden name not stated.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p156."
+      }
+    ],
+    "coverage": "Printed p156.",
+    "next_step": "Find marriage record and parentage.",
+    "rationale": "",
+    "expected_revision": 31552
+  },
+  {
+    "person_id": "wesley-barry",
+    "question_id": "property.land",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1894 Wesley F with Janette assessed for 3/4 acre $350 in Yates, not proof of legal title.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p157 and key leaf14."
+      }
+    ],
+    "coverage": "Printed p157 and key leaf14.",
+    "next_step": "Compare 1894 assessment roll and later deeds.",
+    "rationale": "",
+    "expected_revision": 52058
+  },
+  {
+    "person_id": "jeanette-aber",
+    "question_id": "residence.directories",
+    "context_digest": "30c59389358753e7dd7ede6e8b0245e731a3758c47002cd037f188ff9e703d74",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Wesley F Barry\u2019s wife Janette, Yates, supports retained Jeanette profile before reported 1895 death.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p157."
+      }
+    ],
+    "coverage": "Printed p157.",
+    "next_step": "Compare death certificate and marriage.",
+    "rationale": "",
+    "expected_revision": 32771
+  },
+  {
+    "person_id": "walter-lewis",
+    "question_id": "property.land",
+    "context_digest": "a87c0f1d7afdc3200ebf1dcf4fa24058cd63054b1ac0d330eacfbfb11511f08c",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1894 Walter Lewis (Ann), farmer, Yates, 18 acres assessed at $600; no deed inspection.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p235 and key leaf14."
+      }
+    ],
+    "coverage": "Printed p235 and key leaf14.",
+    "next_step": "Find underlying tax roll and deeds.",
+    "rationale": "",
+    "expected_revision": 30661
+  },
+  {
+    "person_id": "ann-hile",
+    "question_id": "residence.directories",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Walter Lewis\u2019s wife Ann, Yates, corroborates retained couple but does not establish maiden name.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-lewis-swart.md",
+        "sha256": "4521c7a99b28fe9e5938176071a8bf9038cdd7c743c4cc8604b54db5118c455a",
+        "detail": "Printed p235."
+      }
+    ],
+    "coverage": "Printed p235.",
+    "next_step": "Seek marriage or named-parent vital record.",
+    "rationale": "",
+    "expected_revision": 30367
+  }
+]

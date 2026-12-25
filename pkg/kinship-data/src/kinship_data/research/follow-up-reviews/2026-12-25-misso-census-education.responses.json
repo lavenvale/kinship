@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "john-misso",
+    "question_id": "work.education",
+    "context_digest": "41aac921d3aa4dd6a3765d3fe451d72354f0744aeef75ce0dd175e3ae91759bf",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "partial",
+    "findings": "1940 census line 41 column 14 reports H3 (three years of high school); column 13 No.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-misso-census-education.md",
+        "sha256": "a0309a25a651d715a59ec3c89668d5f9685614e556e3ab4a99441f0e9490714f",
+        "detail": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342."
+      }
+    ],
+    "coverage": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342.",
+    "next_step": "Locate independent school records, if available.",
+    "rationale": "",
+    "expected_revision": 35470
+  },
+  {
+    "person_id": "antina-paolini",
+    "question_id": "work.education",
+    "context_digest": "9b2ad5a71f0c76aee99f391425dd4c0cb4936056009edee5789daaf814e635b5",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "partial",
+    "findings": "1940 census line 42 column 14 reports grade 4; column 13 No.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-misso-census-education.md",
+        "sha256": "a0309a25a651d715a59ec3c89668d5f9685614e556e3ab4a99441f0e9490714f",
+        "detail": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342."
+      }
+    ],
+    "coverage": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342.",
+    "next_step": "Locate independent school records, if available.",
+    "rationale": "",
+    "expected_revision": 35117
+  },
+  {
+    "person_id": "john-misso",
+    "question_id": "residence.addresses",
+    "context_digest": "41aac921d3aa4dd6a3765d3fe451d72354f0744aeef75ce0dd175e3ae91759bf",
+    "question_digest": "06cf514789a6dcd1cba5cb51387fb8eb9093ab380b009ea80657a4e843b6f6dd",
+    "status": "partial",
+    "findings": "Revalidated S13 line 41: same house in 1935 and 1940 Medina household.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-misso-census-education.md",
+        "sha256": "a0309a25a651d715a59ec3c89668d5f9685614e556e3ab4a99441f0e9490714f",
+        "detail": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342."
+      }
+    ],
+    "coverage": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342.",
+    "next_step": "Compare earlier census and directory.",
+    "rationale": "",
+    "expected_revision": 35460
+  },
+  {
+    "person_id": "antina-paolini",
+    "question_id": "residence.addresses",
+    "context_digest": "9b2ad5a71f0c76aee99f391425dd4c0cb4936056009edee5789daaf814e635b5",
+    "question_digest": "06cf514789a6dcd1cba5cb51387fb8eb9093ab380b009ea80657a4e843b6f6dd",
+    "status": "partial",
+    "findings": "Revalidated S13 line 42: same house in 1935 and 1940 Medina household.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-misso-census-education.md",
+        "sha256": "a0309a25a651d715a59ec3c89668d5f9685614e556e3ab4a99441f0e9490714f",
+        "detail": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342."
+      }
+    ],
+    "coverage": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342.",
+    "next_step": "Compare earlier census and directory.",
+    "rationale": "",
+    "expected_revision": 35107
+  },
+  {
+    "person_id": "john-misso",
+    "question_id": "property.land",
+    "context_digest": "41aac921d3aa4dd6a3765d3fe451d72354f0744aeef75ce0dd175e3ae91759bf",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "Revalidated S13 line 41 household ownership O, reported home value $4,000. This is not legal title or separate ownership.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-misso-census-education.md",
+        "sha256": "a0309a25a651d715a59ec3c89668d5f9685614e556e3ab4a99441f0e9490714f",
+        "detail": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342."
+      }
+    ],
+    "coverage": "1940 original census, ED 37-27 sheet 5B, lines 41\u201342.",
+    "next_step": "Inspect deed and historical assessment.",
+    "rationale": "",
+    "expected_revision": 35473
+  }
+]

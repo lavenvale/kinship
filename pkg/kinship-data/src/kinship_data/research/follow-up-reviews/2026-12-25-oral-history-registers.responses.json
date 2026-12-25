@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "hettie-coy",
+    "question_id": "work.education",
+    "context_digest": "ee235a16f6688da113cbc92967395f9504ef39011c4e7744db30ec41f72e6ff0",
+    "question_digest": "7eba8c1087f7614372bddfe6695e133d587ed7c37758f7704643a32d9ac6bc3a",
+    "status": "answered",
+    "findings": "Brockport State Normal School, Class of 1877, Academic / Musical course; alumni list names Hettie E. Coy (Mrs. Allis), Holley. The 1922 locality index confirms class and married name.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-oral-history-registers.md",
+        "sha256": "042b8da2291f4f7413d631d5d5fdf5111f3d66d62fa506868ea8399cb003cc8b",
+        "detail": "Visually inspected original printed alumni statistics p.42 and locality index p.40."
+      }
+    ],
+    "coverage": "Visually inspected original printed alumni statistics p.42 and locality index p.40.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 41325
+  },
+  {
+    "person_id": "hettie-coy",
+    "question_id": "residence.directories",
+    "context_digest": "ee235a16f6688da113cbc92967395f9504ef39011c4e7744db30ec41f72e6ff0",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "answered",
+    "findings": "The school locality index compiled through 1922 lists Hettie Coy Allis (Oliver), class of 1877, in Holley, New York.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-oral-history-registers.md",
+        "sha256": "042b8da2291f4f7413d631d5d5fdf5111f3d66d62fa506868ea8399cb003cc8b",
+        "detail": "Visually inspected p.40 of the 1917\u20131922 supplement; locality heading and matched spouse."
+      }
+    ],
+    "coverage": "Visually inspected p.40 of the 1917\u20131922 supplement; locality heading and matched spouse.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 41316
+  },
+  {
+    "person_id": "hettie-coy",
+    "question_id": "vital.obituary",
+    "context_digest": "ee235a16f6688da113cbc92967395f9504ef39011c4e7744db30ec41f72e6ff0",
+    "question_digest": "a678cf409b6b8b917bab406f2c2d4f469efa4ccd0f88080917a1480333c6c0e4",
+    "status": "partial",
+    "findings": "Newspaper index identifies Hattie Coy Allis, reported April 28, 1924 in Holley; May 1 issue p.5 col.3. NYSL confirms SUNY Brockport film coverage.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-oral-history-registers.md",
+        "sha256": "042b8da2291f4f7413d631d5d5fdf5111f3d66d62fa506868ea8399cb003cc8b",
+        "detail": "Rechecked indexed entry and official holdings; original notice not opened."
+      }
+    ],
+    "coverage": "Rechecked indexed entry and official holdings; original notice not opened.",
+    "next_step": "Inspect May 1, 1924 issue p.5 col.3 on available service microfilm.",
+    "rationale": "",
+    "expected_revision": 41302
+  },
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "vital.burial",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Lynhaven Cemetery, Lyndonville, Orleans County, NY, Section 2 Lot 24 Grave 2, per S66; spouse and parents match. Interment date and original marker/register not verified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-oral-history-registers.md",
+        "sha256": "042b8da2291f4f7413d631d5d5fdf5111f3d66d62fa506868ea8399cb003cc8b",
+        "detail": "Rechecked S66 named transcription, not original burial record."
+      }
+    ],
+    "coverage": "Rechecked S66 named transcription, not original burial record.",
+    "next_step": "Inspect marker or municipal cemetery register.",
+    "rationale": "",
+    "expected_revision": 51947
+  },
+  {
+    "person_id": "ann-hile",
+    "question_id": "vital.burial",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Lynhaven Cemetery, Lyndonville, Orleans County, NY, Section 3 Lot 150 Grave 5, per S66; spouse Walter matches. Interment date and original marker/register not verified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-oral-history-registers.md",
+        "sha256": "042b8da2291f4f7413d631d5d5fdf5111f3d66d62fa506868ea8399cb003cc8b",
+        "detail": "Rechecked S66 named transcription, not original burial record."
+      }
+    ],
+    "coverage": "Rechecked S66 named transcription, not original burial record.",
+    "next_step": "Inspect marker or municipal cemetery register.",
+    "rationale": "",
+    "expected_revision": 51707
+  }
+]

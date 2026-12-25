@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "jonathan-jr",
+    "question_id": "residence.directories",
+    "context_digest": "e2aeaecd4035520706c1a1df66d1e5e0ecdfe169d152fb67062077c295fcc98f",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "Original 1894 Swart lists John P. Faclher, single laborer on Bailey, strong candidate for John Philip Jr.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Compare 1892/1900 original census and 1903 marriage.",
+    "rationale": "",
+    "expected_revision": 38165
+  },
+  {
+    "person_id": "jonathan-jr",
+    "question_id": "work.occupations",
+    "context_digest": "e2aeaecd4035520706c1a1df66d1e5e0ecdfe169d152fb67062077c295fcc98f",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1894 directory John P. Faclher candidate laborer, Bailey.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Corroborate same identity and occupation using 1900 census.",
+    "rationale": "",
+    "expected_revision": 30192
+  },
+  {
+    "person_id": "jonathan-sr",
+    "question_id": "residence.directories",
+    "context_digest": "8736f0ea8f02de48e152e93fe2e3e0338b48fc82417ff26b036d1b8249fe44ec",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 John L. Facler (Elizabeth) laborer, Bailey, candidate for older John Philip; middle initial mismatches.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Compare original census or church/housing record.",
+    "rationale": "",
+    "expected_revision": 40796
+  },
+  {
+    "person_id": "elizabeth-older",
+    "question_id": "residence.directories",
+    "context_digest": "091aaa830f0d8548b946fc3f3a6a18214a451056bb12f6d60e075f9d202a48c9",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 candidate John L. Facler names wife Elizabeth, Bailey; distinct single Elizabeth listed separately. No maiden name or confirmed identity.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Compare older couple\u2019s original census household.",
+    "rationale": "",
+    "expected_revision": 40623
+  },
+  {
+    "person_id": "leonard",
+    "question_id": "residence.directories",
+    "context_digest": "7bd4da311251897a4e3b4aca66f299bb7eaba80f0c90698377734cda2a48af2f",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 directory Leonard Facler laborer, Bailey, marked single despite 1891 marriage evidence. Candidate only; conflict preserved.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Compare 1891 marriage and 1892 original census.",
+    "rationale": "",
+    "expected_revision": 43824
+  },
+  {
+    "person_id": "robert-fackler",
+    "question_id": "residence.directories",
+    "context_digest": "3ec83fde3ceb59bbd901b8ff697fecf64e4fce06f3c596b3925e094f1e0f74aa",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1894 Robert J. Facler (Annie), Hamilton, conflicts with target Robert P. initial. Not a confirmed match.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-swart-directory.md",
+        "sha256": "65d8c11a89213b39f8e0008ca4a21c152df06d96da8904cee87a92f57a377cfd",
+        "detail": "Swart printed p87, PDF leaf85; key leaf14."
+      }
+    ],
+    "coverage": "Printed page and directory abbreviation key visually checked; candidates not resolved.",
+    "next_step": "Find 1895 obituary or death certificate; compare independent residence and spouse evidence.",
+    "rationale": "",
+    "expected_revision": 43948
+  }
+]

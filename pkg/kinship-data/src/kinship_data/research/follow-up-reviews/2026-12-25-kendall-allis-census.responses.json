@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "mary-ann-beach",
+    "question_id": "residence.census",
+    "context_digest": "33c1e4c02f4b54c8bc66bb91cf963642e85e581ad4085954c778b30a9d54b9e6",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 Mary Ann Alice age 46 in Kendall, strong candidate after reported 1848 spousal death.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n95 family672 line20."
+      }
+    ],
+    "coverage": "n95 family672 line20.",
+    "next_step": "Corroborate through later census and probate.",
+    "rationale": "",
+    "expected_revision": 50959
+  },
+  {
+    "person_id": "mary-ann-beach",
+    "question_id": "vital.birth-place",
+    "context_digest": "33c1e4c02f4b54c8bc66bb91cf963642e85e581ad4085954c778b30a9d54b9e6",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "1850 Mary Ann Alice candidate birthplace Pennsylvania; maiden name not stated.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n95 family672 line20."
+      }
+    ],
+    "coverage": "n95 family672 line20.",
+    "next_step": "Seek original marriage or parental evidence.",
+    "rationale": "",
+    "expected_revision": 50940
+  },
+  {
+    "person_id": "mary-ann-beach",
+    "question_id": "property.land",
+    "context_digest": "33c1e4c02f4b54c8bc66bb91cf963642e85e581ad4085954c778b30a9d54b9e6",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1850 Mary Ann Alice candidate reports $2,500 real estate.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n95 family672 line20."
+      }
+    ],
+    "coverage": "n95 family672 line20.",
+    "next_step": "Trace deed or distribution of Oliver estate.",
+    "rationale": "",
+    "expected_revision": 50975
+  },
+  {
+    "person_id": "thomas-allis",
+    "question_id": "residence.census",
+    "context_digest": "725f379a72ddcb4f28e3d8ede262840f95a78e52b6d491eee533b4132dd54d9c",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 Thomas W. Alice age51 farmer, NY, on original Kendall schedule; no parentage.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n96 family677 line1."
+      }
+    ],
+    "coverage": "n96 family677 line1.",
+    "next_step": "Compare 1860 and deed documents.",
+    "rationale": "",
+    "expected_revision": 45599
+  },
+  {
+    "person_id": "thomas-allis",
+    "question_id": "property.land",
+    "context_digest": "725f379a72ddcb4f28e3d8ede262840f95a78e52b6d491eee533b4132dd54d9c",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1850 Thomas W. Alice farmer reports $8,000 real estate.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n96 family677 line1."
+      }
+    ],
+    "coverage": "n96 family677 line1.",
+    "next_step": "Trace property using deed indexes.",
+    "rationale": "",
+    "expected_revision": 45612
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "residence.census",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1850 James Alice age25 farmer $1,000 real estate in Kendall, Sarah age21 same family; consistent later Clarendon.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-kendall-allis-census.md",
+        "sha256": "b39ab5f0ad443b8cd18b551f4adfa43977c04c0b9a0d33ee3831ede855a91332",
+        "detail": "n114 family802 lines35\u201336."
+      }
+    ],
+    "coverage": "n114 family802 lines35\u201336.",
+    "next_step": "Confirm 1860 residence and deed.",
+    "rationale": "",
+    "expected_revision": 44186
+  }
+]

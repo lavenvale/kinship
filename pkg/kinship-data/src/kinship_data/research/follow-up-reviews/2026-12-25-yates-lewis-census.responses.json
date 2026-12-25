@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "vital.birth-date",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "1900 original census reports October 1880, age 19. Exact day unverified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Locate Indiana civil or church birth record.",
+    "rationale": "",
+    "expected_revision": 30865
+  },
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "vital.birth-place",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "1900 original census explicitly records Indiana; town and county are not supplied.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Identify Indiana birth jurisdiction through adult historical records.",
+    "rationale": "",
+    "expected_revision": 30866
+  },
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "residence.census",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "5e7ece3d2c51a2ba069cdce0c3667706c7adbc4b5f2f323d2297d234308da3c6",
+    "status": "partial",
+    "findings": "1900 original census, Yates ED 112 sheet 4B, family 90, identifies Sylvester as son in Walter M. Lewis household.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Review other applicable census years.",
+    "rationale": "",
+    "expected_revision": 30884
+  },
+  {
+    "person_id": "sylvester-lewis",
+    "question_id": "work.occupations",
+    "context_digest": "0d0a05838763b3a29a4e38223622dca3cb18bfe871dbb0d4e485c06c300792f9",
+    "question_digest": "6943888c21b9131275584ed2b9fd6189b6e9a30029fabbb669aa3a8a94c16b60",
+    "status": "partial",
+    "findings": "1900 original census identifies Sylvester as farm laborer in Yates.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Locate later dated occupational records.",
+    "rationale": "",
+    "expected_revision": 30896
+  },
+  {
+    "person_id": "ann-hile",
+    "question_id": "vital.birth-place",
+    "context_digest": "de4b20b2e8a3f75cb746674cad6c6f76353d9c894dacde17b959981957635d9b",
+    "question_digest": "5d990805b45467c6b43e924ee6c1c840090ecbe3fdc8e83ee6f24ec834b23cd6",
+    "status": "partial",
+    "findings": "1900 census wife Annaliza Lewis reports Ohio birth and Pennsylvania-born parents; no town or maiden name recorded.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Confirm exact Ohio locality and civil or church record.",
+    "rationale": "",
+    "expected_revision": 30347
+  },
+  {
+    "person_id": "walter-lewis",
+    "question_id": "vital.birth-date",
+    "context_digest": "a87c0f1d7afdc3200ebf1dcf4fa24058cd63054b1ac0d330eacfbfb11511f08c",
+    "question_digest": "e98ed0595fa026f379a9786923292fad25ed4eafd8d8fc3193f4523624209ec3",
+    "status": "partial",
+    "findings": "1900 original census reports April 1846, age 54; earlier retained sources disagree within 1845\u20131847.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-yates-lewis-census.md",
+        "sha256": "d095499720e91c3651bcddaff080a03d0d050dcfb01d76aa7ea5ad128a9759d0",
+        "detail": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365."
+      }
+    ],
+    "coverage": "NARA T623 roll 1142, ED 112, sheet 4B, family 90, frame n910, lines 63\u201365.",
+    "next_step": "Resolve birth year with contemporary registration or baptism.",
+    "rationale": "",
+    "expected_revision": 24843
+  }
+]

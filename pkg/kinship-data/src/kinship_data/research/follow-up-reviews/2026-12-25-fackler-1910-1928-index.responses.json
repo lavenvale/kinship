@@ -1,0 +1,116 @@
+[
+  {
+    "person_id": "jonathan-sr",
+    "question_id": "vital.death-date",
+    "context_digest": "8736f0ea8f02de48e152e93fe2e3e0338b48fc82417ff26b036d1b8249fe44ec",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "answered",
+    "findings": "The original 1910 state death index gives July 2, 1910, consistent with the Mount Albion cemetery compilation.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1910 n298, left column."
+      }
+    ],
+    "coverage": "1910 n298, left column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 40778
+  },
+  {
+    "person_id": "jonathan-sr",
+    "question_id": "vital.death-place",
+    "context_digest": "8736f0ea8f02de48e152e93fe2e3e0338b48fc82417ff26b036d1b8249fe44ec",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "The original state index names Albion, New York, as the death locality.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1910 n298, left column."
+      }
+    ],
+    "coverage": "1910 n298, left column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 40779
+  },
+  {
+    "person_id": "elizabeth-older",
+    "question_id": "vital.death-date",
+    "context_digest": "091aaa830f0d8548b946fc3f3a6a18214a451056bb12f6d60e075f9d202a48c9",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "partial",
+    "findings": "Candidate Elizabeth Fackler indexed November 24, 1914 at Rch; cemetery reports November 27. Identity/date not resolved.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1914 n340, right column."
+      }
+    ],
+    "coverage": "1914 n340, right column.",
+    "next_step": "Check Rochester and Albion notices and original certificate.",
+    "rationale": "",
+    "expected_revision": 24716
+  },
+  {
+    "person_id": "elizabeth-older",
+    "question_id": "vital.death-record",
+    "context_digest": "091aaa830f0d8548b946fc3f3a6a18214a451056bb12f6d60e075f9d202a48c9",
+    "question_digest": "50f7ca846e7c06d572241ade3dbc358932e0a50c2f2d20fe3b73bcc959ebde93",
+    "status": "partial",
+    "findings": "Candidate index record Elizabeth Fackler, November 24, 1914, Rch, file 62?01; digit blurred.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1914 n340, right column."
+      }
+    ],
+    "coverage": "1914 n340, right column.",
+    "next_step": "Verify identity and exact file number with original certificate.",
+    "rationale": "",
+    "expected_revision": 40607
+  },
+  {
+    "person_id": "elizabeth-dayworker",
+    "question_id": "vital.death-date",
+    "context_digest": "d9fe99659a41d4343853c4efbb2eecee613423a74b779b8ac00eb21c91445385",
+    "question_digest": "7ccf9a1aea675424fe7e839cbed0fc07719c3a7e5f5bf0a539ecb90363ea54b1",
+    "status": "answered",
+    "findings": "Elizabeth D. Fackler state index gives April 12, 1928, agreeing with cemetery and retained married-name records.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1928 n362, right column."
+      }
+    ],
+    "coverage": "1928 n362, right column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 24714
+  },
+  {
+    "person_id": "elizabeth-dayworker",
+    "question_id": "vital.death-place",
+    "context_digest": "d9fe99659a41d4343853c4efbb2eecee613423a74b779b8ac00eb21c91445385",
+    "question_digest": "96d616076242f54be0cdb763920bd738d2a5115c4e4869595605fee62d9eaaf4",
+    "status": "answered",
+    "findings": "The original state index lists Middleport, New York, as the death locality.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-fackler-1910-1928-index.md",
+        "sha256": "948863cc266199da6def5d143b68ebef5aa0b59419a42f80fac807b437551469",
+        "detail": "1928 n362, right column."
+      }
+    ],
+    "coverage": "1928 n362, right column.",
+    "next_step": "",
+    "rationale": "",
+    "expected_revision": 45047
+  }
+]

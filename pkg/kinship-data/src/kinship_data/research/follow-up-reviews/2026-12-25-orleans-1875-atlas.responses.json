@@ -1,0 +1,97 @@
+[
+  {
+    "person_id": "james-allis",
+    "question_id": "property.land",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1875 Clarendon atlas labels J. C. Allis in upper map lot 47, corroborating 1869 directory; no title proved.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1875-atlas.md",
+        "sha256": "e62f5bcea9134ea59168d52e65ed97f99c732b6870960e3624a23674a3578b4e",
+        "detail": "p.89 NYPL 1602513, upper lot 47."
+      }
+    ],
+    "coverage": "p.89 NYPL 1602513, upper lot 47.",
+    "next_step": "Trace county deed for lot 47 township 3.",
+    "rationale": "",
+    "expected_revision": 52036
+  },
+  {
+    "person_id": "james-allis",
+    "question_id": "residence.directories",
+    "context_digest": "f3136433d89b1e329f6d406fc78094c5c6cf1b8fe6d645c9bef13bd0150edd5d",
+    "question_digest": "c37e4e12b5755e95ffdf3280f81b57bec7bb3ae893102ed9e7c6740eac36043e",
+    "status": "partial",
+    "findings": "1875 Clarendon business notice lists J. C. Allis as farmer with Holley post office; corroborates 1869 directory.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1875-atlas.md",
+        "sha256": "e62f5bcea9134ea59168d52e65ed97f99c732b6870960e3624a23674a3578b4e",
+        "detail": "p.89 NYPL 1602513, first business notice."
+      }
+    ],
+    "coverage": "p.89 NYPL 1602513, first business notice.",
+    "next_step": "Trace later address and original obituary.",
+    "rationale": "",
+    "expected_revision": 52034
+  },
+  {
+    "person_id": "james-barry-1799",
+    "question_id": "property.land",
+    "context_digest": "97d830502bd37afd12711a1fad9bdf4eb77a1c70543ac183e49485c34c940532",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1875 Ridgeway atlas business notices and overview did not yield a confident match for the 1869 Knowlesville candidate; no negative conclusion.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1875-atlas.md",
+        "sha256": "e62f5bcea9134ea59168d52e65ed97f99c732b6870960e3624a23674a3578b4e",
+        "detail": "p.99 NYPL 1602518."
+      }
+    ],
+    "coverage": "p.99 NYPL 1602518.",
+    "next_step": "Check deed index and adult census to link candidate.",
+    "rationale": "",
+    "expected_revision": 34007
+  },
+  {
+    "person_id": "wesley-barry",
+    "question_id": "property.land",
+    "context_digest": "c11e182d6713fb8993662752463edc308df0e2b4217b9c034d34161ae4f28041",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1875 Shelby lot 26 shows other labels than 1869 J. F. & W. F. Barry listing; Yates p113 contains ambiguous Barry labels, no confident parcel attribution.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1875-atlas.md",
+        "sha256": "e62f5bcea9134ea59168d52e65ed97f99c732b6870960e3624a23674a3578b4e",
+        "detail": "p.111 NYPL 1602522 and p.113 NYPL 1602523."
+      }
+    ],
+    "coverage": "p.111 NYPL 1602522 and p.113 NYPL 1602523.",
+    "next_step": "Trace deeds and census household to survey parcels.",
+    "rationale": "",
+    "expected_revision": 33005
+  },
+  {
+    "person_id": "jeanette-aber",
+    "question_id": "property.land",
+    "context_digest": "30c59389358753e7dd7ede6e8b0245e731a3758c47002cd037f188ff9e703d74",
+    "question_digest": "f0d438bd60445bd82e8baa3cda74e94cec290004c82d7730171783e6f37a9ba8",
+    "status": "partial",
+    "findings": "1875 Yates map contains ambiguous Barry labels; none can be tied securely to Jeanette Aber Barry from this map.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-orleans-1875-atlas.md",
+        "sha256": "e62f5bcea9134ea59168d52e65ed97f99c732b6870960e3624a23674a3578b4e",
+        "detail": "p.113 NYPL 1602523."
+      }
+    ],
+    "coverage": "p.113 NYPL 1602523.",
+    "next_step": "Look for deed with full names and co-owner.",
+    "rationale": "",
+    "expected_revision": 32783
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "person_id": "lorenzo-aber",
+    "question_id": "vital.burial",
+    "context_digest": "07078caf14e7bc770f6f860d054715079f26187991b561ce96050a13e879f18e",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Lynhaven Cemetery, Lyndonville, Orleans County, NY, Section 3 Lot 99 Grave 1, per S78; spouse Lydia Ann. Original marker/interment date not verified.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-aber-cook-cemetery.md",
+        "sha256": "a76ec41c616e6197c6f122422fe4d0fa820d1361fa5c8a7f3cf67e94231ae900",
+        "detail": "Rechecked S78 named cemetery transcription."
+      }
+    ],
+    "coverage": "Rechecked S78 named cemetery transcription.",
+    "next_step": "Inspect cemetery register or marker.",
+    "rationale": "",
+    "expected_revision": 51870
+  },
+  {
+    "person_id": "lillian-plummer",
+    "question_id": "vital.burial",
+    "context_digest": "ff1190d3e578e1235be721373f516ee0be79b664eec6b776ffd8df5839047e15",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Yates Center Cemetery, Yates, Orleans County, NY, per S64; match spouse James Arthur Barry. Plot and interment date not given.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-aber-cook-cemetery.md",
+        "sha256": "a76ec41c616e6197c6f122422fe4d0fa820d1361fa5c8a7f3cf67e94231ae900",
+        "detail": "Rechecked S64 named cemetery transcription."
+      }
+    ],
+    "coverage": "Rechecked S64 named cemetery transcription.",
+    "next_step": "Inspect individual marker/register, exact plot.",
+    "rationale": "",
+    "expected_revision": 51866
+  },
+  {
+    "person_id": "martha-bullock",
+    "question_id": "vital.burial",
+    "context_digest": "2f762a3b14b3a0a9f5202eb0174ffa2c270063cef05594716bf4f774c62bce46",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Lynhaven Cemetery compilation lists Martha Bullock Barry; exact plot marked not listed. Interment or memorial status requires original evidence.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-aber-cook-cemetery.md",
+        "sha256": "a76ec41c616e6197c6f122422fe4d0fa820d1361fa5c8a7f3cf67e94231ae900",
+        "detail": "Rechecked S65 named cemetery transcription."
+      }
+    ],
+    "coverage": "Rechecked S65 named cemetery transcription.",
+    "next_step": "Inspect cemetery register; no plot inferred.",
+    "rationale": "",
+    "expected_revision": 51884
+  },
+  {
+    "person_id": "mary-cook",
+    "question_id": "vital.burial",
+    "context_digest": "7457b4225b4ffde99e00d05023c30ed546e4edc850302200c5c792b6dd06f2ce",
+    "question_digest": "be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654",
+    "status": "partial",
+    "findings": "Mount Albion Cemetery, Albion, Orleans County, NY, 901 Cactus, per S52; spouse John Philip Jr. Original marker or interment date unknown.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-25-barry-aber-cook-cemetery.md",
+        "sha256": "a76ec41c616e6197c6f122422fe4d0fa820d1361fa5c8a7f3cf67e94231ae900",
+        "detail": "Rechecked S52 named cemetery transcription."
+      }
+    ],
+    "coverage": "Rechecked S52 named cemetery transcription.",
+    "next_step": "Inspect marker/register.",
+    "rationale": "",
+    "expected_revision": 51886
+  }
+]
